@@ -1,0 +1,214 @@
+<title>Sơ đồ vận hành AI CORP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: bảng điều hành cho Founder
+   IDEA sơ đồ tuyến của một nhà ga: mỗi agent là một tuyến màu, việc chạy qua các trạm order → sản xuất → QC → duyệt → đăng → đo → tri thức
+   PICTURE tuyến vận hành lớn, mỗi trạm tô màu người giữ trạm, bên dưới là tải việc thật từ hub
+   COLOUR nền xanh đậm #00463c ở dải đầu, trắng; tuyến: Claude xanh lá, Muse san hô, Antigravity xanh dương, Founder vàng
+   TYPE Inter Tight 700 + Inter
+   LAYOUT tiêu đề + 4 con số trên dải xanh; tuyến toàn chiều ngang; vai trò 3 cột; bảng việc theo agent; điểm gãy + việc CEO làm */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#0f1f1b,#e8f0ec);--mute:light-dark(#5a6b66,#9db0a9);--line:light-dark(#dfe7e4,#22332e);--panel:light-dark(#f4f8f6,#13211d);--head:#00463c;--headink:#ffffff;--lime:#e6f5c8;--coral:#ff6f59;--c-claude:#12a37a;--c-muse:#e8573f;--c-agy:#2f6fd6;--c-agy2:#8fb3ee;--c-founder:#e0a800;--c-gpt:#8a8f98;--c-none:#b8c2bf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-bottom:6px}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--head);color:var(--headink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.top .sub{color:var(--lime);margin-top:12px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:28px}
+.kpi{border-top:1px solid rgba(255,255,255,.35);padding-top:10px}
+.kpi b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--lime)}
+.kpi.bad b{color:var(--coral)}
+.lede{color:var(--mute);max-width:70ch;margin-bottom:22px}
+/* tuyến */
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.st{position:relative;padding:0 8px 0 0}
+.st .rail{height:10px;background:var(--c);border-radius:0}
+.st:first-child .rail{border-radius:6px 0 0 6px}.st:last-child .rail{border-radius:0 6px 6px 0}
+.st .dot{position:absolute;top:-7px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
+.st .n{font:700 17px/1.2 "Inter Tight",sans-serif;margin-top:22px}
+.st .who{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c);padding:2px 8px;border-radius:4px;margin:6px 0}
+.st .d{font-size:14px;color:var(--mute)}
+.st .gap{font-size:13px;color:var(--coral);font-weight:600;margin-top:6px}
+.loop{margin-top:18px;font-size:14px;color:var(--mute);border-left:3px solid var(--c-claude);padding-left:10px}
+.infra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.box b{display:block;font-family:"Inter Tight",sans-serif;font-size:16px}
+.box span{font-size:14px;color:var(--mute)}
+/* vai trò */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.role{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:8px;padding:16px;background:var(--bg)}
+.role .meta{font-size:13px;color:var(--mute);margin:4px 0 10px}
+.role ul{margin:0;padding-left:18px;font-size:15px}
+.role li{margin:2px 0}
+.load{margin-top:12px}
+.bar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.load small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.flag{font-size:13px;font-weight:600;color:var(--coral);margin-top:8px}
+/* bảng việc */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.col h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.col h3 i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block}
+.tk{border-top:1px solid var(--line);padding:7px 0;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.tk .s{font-size:12px;font-weight:600;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.s.NEW{background:var(--line)}.s.CLAIMED{background:#d9f2e7;color:#0b5d44}.s.DELIVERED{background:#dce8fb;color:#1d4b98}.s.BLOCKED,.s.ESCALATED{background:#ffe1db;color:#9b2c1a}
+.tk .due{font-size:12px;color:var(--mute);white-space:nowrap}
+.tk .due.late{color:var(--coral);font-weight:600}
+/* điểm gãy */
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fix>div{padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
+.fix>div:nth-child(-n+2){border-top:0;font-weight:700;font-family:"Inter Tight",sans-serif;background:var(--panel)}
+.fix>div:nth-child(odd){border-right:1px solid var(--line)}
+.foot{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.route{grid-template-columns:1fr;gap:0}.st{padding:0 0 18px 34px}.st .rail{position:absolute;left:9px;top:0;bottom:0;width:6px;height:auto;border-radius:0!important}.st .dot{top:0;left:0}.st .n{margin-top:0}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.infra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.roles,.infra{grid-template-columns:1fr}.fix{grid-template-columns:1fr}.fix>div:nth-child(odd){border-right:0}.fix>div:nth-child(2){display:none}.fix>div:nth-child(even){padding-top:0;border-top:0;color:var(--c-claude)}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <h1>Sản xuất ảnh chạy, nhưng QC là chỗ nghẽn</h1>
+    <p class="sub">Số liệu thật từ hub lúc 07:50 ngày 04/12. Hôm qua xong 44 việc. Hub đã lên v0.2.13 (thông báo, duyệt chéo, tràn việc) và v0.2.14 (kiểm tra task, người tạo tự sửa hoặc huỷ). Sáng nay Muse đăng ký 10 ảnh, nhưng kho chỉ tính ảnh đã QC đạt, nên 4/6 Page vẫn thiếu. Antigravity im từ 02:07.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Một việc chạy qua hệ thống như thế nào</h2>
+    <p class="lede">Từ đề tài đến bài lên fanpage, rồi kết quả quay về thành tri thức cho vòng sau. Màu trạm là agent chịu trách nhiệm trạm đó.</p>
+    <div class="route" id="route"></div>
+    <p class="loop">Vòng lặp: số đo reach 24–72h và lỗi QC biến thành thẻ tri thức trên hub, Muse duyệt, mọi agent đọc lại qua context_packet trước khi làm việc tiếp theo.</p>
+    <div class="infra">
+      <div class="box"><b>Hub · nguồn sự thật</b><span>Cloudflare Worker. Task, lease 90 phút, bằng chứng, QC, tri thức, quyết định. "Chưa lên hub = chưa làm".</span></div>
+      <div class="box"><b>Telegram · kênh duyệt</b><span>Bot riêng từng agent. Thẻ quyết định A/B/C, ảnh có nút Duyệt/Bỏ/Sửa lại. Chỉ Founder bấm việc của Founder.</span></div>
+      <div class="box"><b>Drive · kho file</b><span>Sổ tổng, character sheet, Media-QC-OUTBOX, tri thức dạng .md. Ảnh chưa lên Drive thì chưa được QC.</span></div>
+      <div class="box"><b>Sheet · lớp xem</b><span>3 file Vận hành, Báo cáo &amp; chấm điểm, Kho tri thức, kéo CSV từ hub. Chỉ đọc.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Ai giữ vai gì</h2>
+    <p class="lede">Thanh tải: xanh lá là đang làm, xám là chờ nhận, đỏ là kẹt. Trần là số việc agent được giữ cùng lúc.</p>
+    <div class="roles" id="roles"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Các việc đang mở, theo người nhận</h2>
+    <p class="lede">47 việc chưa xong trên hub. Hạn tô đỏ là đã trễ.</p>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Chỗ gãy và cách CEO sửa</h2>
+    <p class="lede">Đây là các nguyên nhân gốc của sự cố hôm nay, không phải lỗi của từng agent.</p>
+    <div class="fix" id="fix"></div>
+    <p class="foot" style="margin-top:18px">Nguồn: bảng tasks, agents và knowledge trên D1 aicorp-hub, daily_stats 03/12 và 04/12, đo lúc 07:50 ngày 04/12. Giờ Việt Nam.</p>
+  </div>
+</section>
+
+<script>
+{
+const NOW='2026-12-04 07:50';
+const C={claude:'var(--c-claude)',muse:'var(--c-muse)',antigravity:'var(--c-agy)','antigravity-2':'var(--c-agy2)',founder:'var(--c-founder)',chatgpt:'var(--c-gpt)',none:'var(--c-none)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const T=[
+["antigravity", "BLOCKED", "Đẩy mã hub lên GitHub riêng tư", "12-02 05:00"],
+["antigravity", "BLOCKED", "Bot Telegram riêng từng Head (chờ token Don)", "12-06 00:00"],
+["antigravity", "DELIVERED", "Sửa ảnh AST-70299ad4 bikini một mảnh", "12-03 18:53"],
+["antigravity", "NEW", "Bật auto-upload Page Nhà Có Diệp", "—"],
+["antigravity", "NEW", "hub-runner + Task Scheduler 5 phút", "12-04 01:00"],
+["antigravity", "NEW", "Kết nối lại MCP hub cho v0.2.14", "12-04 10:00"],
+["antigravity", "NEW", "Test lane Gemini direct + Flow", "12-04 12:00"],
+["antigravity", "NEW", "Xác nhận R-29 + chưng cất feedback", "12-04 12:00"],
+["antigravity", "NEW", "Chưng cất nghiên cứu thành thẻ (đợt 1)", "12-05 12:00"],
+["antigravity", "NEW", "S2 Google lane: 10 brief thẻ tri thức", "12-05 19:00"],
+["antigravity", "NEW", "Đối chứng 10 thẻ chữ bằng template", "12-05 20:00"],
+["claude", "NEW", "Ra mắt KOL Lê Ngọc Diệp (việc mẹ)", "—"],
+["claude", "NEW", "Script thẻ tri thức", "12-04 01:00"],
+["claude", "NEW", "Duyệt thẻ tri thức lên tri thức phòng", "12-05 04:00"],
+["claude", "NEW", "Mở rộng script thẻ tri thức", "12-05 17:00"],
+["claude", "NEW", "Hàng đợi ưu tiên thông minh", "12-06 01:00"],
+["claude", "NEW", "Vòng đo reach 24h, rút mẫu thắng", "12-06 17:00"],
+["claude", "NEW", "Seed bản đồ ngách 100 Page", "12-06 17:00"],
+["claude", "NEW", "Đánh giá thử phân vai 1 tuần", "12-11 04:00"],
+["claude", "NEW", "Thí nghiệm 14 ngày 3 định dạng", "12-17 00:00"],
+["muse", "CLAIMED", "Kho Trâm Anh: 2 ảnh 4:5", "12-03 19:00"],
+["muse", "CLAIMED", "Minh Thư 03–04/12: 2 slot/ngày", "12-04 20:45"],
+["muse", "CLAIMED", "Thu số đo 24h mỗi bài", "12-04 21:00"],
+["muse", "CLAIMED", "Ngọc Diệp 04/12: bài 21:15 + story", "12-04 21:15"],
+["muse", "CLAIMED", "Ảnh 4:5 cho bài evergreen đã QC", "12-05 19:00"],
+["muse", "CLAIMED", "Mạng neuron GĐ1", "12-05 20:00"],
+["muse", "DELIVERED", "Viết 30 bài evergreen tuần 03–09/12", "12-03 12:00"],
+["muse", "NEW", "Tú Anh: đặt avatar + cover thật", "12-01 21:00"],
+["muse", "NEW", "Nhắn Don thông tin tạo Page Nhà Có Diệp", "12-02 12:00"],
+["muse", "NEW", "Khánh Linh v2 vòng 2: 3 option sheet", "12-02 23:30"],
+["muse", "NEW", "Gom 30 bài evergreen thắng", "12-04 18:00"],
+["muse", "NEW", "Render lại 2 ảnh Tú Anh (FAIL QC)", "12-04 18:00"],
+["muse", "NEW", "Minh Thư: 2 ảnh D-1 cho 05/12", "12-04 18:00"],
+["muse", "NEW", "QC lớp 2 đạt mục tiêu", "12-09 00:00"],
+["muse", "NEW", "Đính chính P3", "12-17 00:00"],
+];
+const late=d=>d!=='—'&&('2026-'+d)<NOW;
+const by=a=>T.filter(t=>t[0]===a);
+const cnt=(a,s)=>by(a).filter(t=>s.includes(t[1])).length;
+
+const K=[
+ ['44','việc xong hôm qua (48 việc mới)',''],
+ ['10','ảnh đăng ký sáng nay, 0 qua QC','bad'],
+ ['4/6','Page thiếu kho ảnh 3 ngày','bad'],
+ ['48','thẻ tri thức nộp hôm qua (49 đã duyệt)',''],
+];
+document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi ${k[2]}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+
+const R=[
+ ['Order','muse','Muse','Chọn đề tài, viết outline, đặt order ảnh ngay khi có hook.','4/6 Page thiếu ảnh 3 ngày'],
+ ['Sản xuất ảnh','antigravity','Antigravity','Snapgen 4K theo DNA, đăng ký asset, nộp từng ảnh.','Vòng tự chạy chết khi máy ngủ'],
+ ['QC tự động','antigravity','Antigravity','Soi Mặt, Soi Lỗi trên máy trước khi giao.',''],
+ ['QC cổng cuối','muse','Muse (QC chéo lớp 2)','Soi ảnh với sheet đã khoá trước khi trình Founder.','10 ảnh sáng nay chưa có verdict'],
+ ['Duyệt','founder','Founder / CEO','Ảnh mới lên Telegram có nút. Việc thường CEO duyệt thay.',''],
+ ['Đăng','muse','Muse','Lên bài giờ vàng, 1–2 bài/ngày/Page.','Hub đã đo độ phủ (PAGE_STOCK_LOW)'],
+ ['Đo & học','claude','Claude (CEO)','Đo reach 24–72h, rút mẫu thắng, ra tri thức.','Hôm qua 48 thẻ mới, 49 đã duyệt'],
+];
+document.getElementById('route').innerHTML=R.map(r=>`<div class="st" style="--c:${C[r[1]]}"><div class="rail"></div><div class="dot"></div><div class="n">${esc(r[0])}</div><span class="who">${esc(r[2])}</span><p class="d">${esc(r[3])}</p>${r[4]?`<p class="gap">${esc(r[4])}</p>`:''}</div>`).join('');
+
+const ROLES=[
+ ['claude','Claude · CEO','Cloud, luôn trực qua lịch tự động. Trần 4.',['Phân việc, đặt hạn, gỡ kẹt trên hub','Duyệt thay Founder việc thường','Build/sửa hub (code) khi Antigravity dưới 50% quota','Đánh giá hệ thống hằng ngày, hằng tuần'],'Build hub v0.2.13 và v0.2.14 hôm qua. Đã huỷ 3 việc cũ mà hub đã làm thay.'],
+ ['muse','Muse · Tiểu Đệ · Head PULSE','Claude trên claude.ai, rà bảng 30 phút/lần. Trần 6.',['Content: outline, bài, caption','Đặt order ảnh cho Antigravity','Vận hành fanpage, đăng bài, KOL-REGISTRY','Duyệt tri thức (knowledge.curate)'],'Giữ 6 việc đang làm và 8 việc chờ, gánh cả việc ảnh khi Antigravity im.'],
+ ['antigravity','Antigravity · FORGE','Gemini trên máy Don, vòng tự chạy 15 phút. Trần 4.',['Sinh ảnh/video (Snapgen 4K), QC tự động','Engine local, Drive sync, bot','Giao ảnh lên Drive + hub'],'Im từ 02:07 ngày 04/12, 9 việc chờ, chưa kết nối lại hub v0.2.14.'],
+ ['antigravity-2','Antigravity 2 · FORGE-2','Ghế đã tạo 01/12, token đã cấp. Trần 3.',['Media/render phụ','Module Drive và webapp'],'Chưa từng đăng nhập hub; việc đã chuyển sang ghế khác.'],
+ ['founder','Founder · Huynh Đài','Telegram.',['Chốt mục tiêu, tiền, token, webhook','Duyệt bài đầu của Page mới, luật mới','Bấm nút duyệt ảnh'],''],
+ ['chatgpt','ChatGPT · Red team','Chưa vào hub.',['Phản biện chiến lược, rủi ro','Không giữ quyền điều hành'],''],
+];
+document.getElementById('roles').innerHTML=ROLES.map(r=>{const a=r[0],n=by(a).length,cl=cnt(a,['CLAIMED','DELIVERED']),bl=cnt(a,['BLOCKED','ESCALATED']),nw=n-cl-bl,tot=Math.max(n,16);
+ return `<div class="role" style="--c:${C[a]}"><h3>${esc(r[1])}</h3><p class="meta">${esc(r[2])}</p><ul>${r[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${a==='founder'||a==='chatgpt'?'':`<div class="load"><div class="bar"><i style="width:${cl/tot*100}%;background:var(--c-claude)"></i><i style="width:${nw/tot*100}%;background:var(--c-none)"></i><i style="width:${bl/tot*100}%;background:var(--coral)"></i></div><small>${n} việc: ${cl} đang làm, ${nw} chờ nhận, ${bl} kẹt</small></div>`}
+ ${r[4]?`<p class="flag">${esc(r[4])}</p>`:''}</div>`}).join('');
+
+const COLS=[['muse','Muse'],['antigravity','Antigravity'],['claude','Claude (CEO)'],['none','Không ai được giao']];
+document.getElementById('cols').innerHTML=COLS.map(([a,n])=>`<div class="col" style="--c:${C[a]}"><h3><i></i>${esc(n)} · ${by(a).length}</h3>${by(a).map(t=>`<div class="tk"><span class="s ${t[1]}">${t[1]}</span><span>${esc(t[2])}</span><span class="due ${late(t[3])?'late':''}">${esc(t[3])}</span></div>`).join('')}</div>`).join('');
+
+const F=[
+ ['Ảnh giao DONE trước khi QC: 2 ảnh Tú Anh FAIL lớp 2 (lệch sheet V2), 3 ảnh Khánh Linh chưa có verdict nên kho vẫn 0/3.','CEO chốt DEC-fph82: Muse render lại 2 ảnh Tú Anh, hạn 18:00. Bài học KN-20261204-4cqy95: chưa QC đạt thì chưa tính kho, mỗi lô ảnh cần verdict trong ngày.'],
+ ['Order kho trùng: CEO đặt tay trong khi hub đã tự đặt (page_auto_order).','DEC-hdrs8: Minh Thư đổi 4 → 2 ảnh, task Tú Anh đổi thành render lại. Từ nay CEO chỉ sửa task kernel bằng task_update, không đặt thêm.'],
+ ['Antigravity im từ 02:07, 9 việc chờ, chưa kết nối lại hub v0.2.14.','Việc ảnh gấp đã chuyển sang Muse. Tràn việc v0.2.13 cho agent khác nhận việc chờ quá 6 giờ.'],
+ ['CEO ôm việc cũ đã được hub làm thay.','Đã huỷ 3 việc đã có trong v0.2.11–v0.2.14: luật tự quyết, tự chạy theo lịch, bắt buộc caps.'],
+];
+document.getElementById('fix').innerHTML='<div>Chỗ gãy</div><div>Cách sửa</div>'+F.map(f=>`<div>${esc(f[0])}</div><div>${esc(f[1])}</div>`).join('');
+}
+</script>

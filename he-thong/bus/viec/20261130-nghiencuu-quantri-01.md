@@ -1,0 +1,9 @@
+- **id:** 20261130-nghiencuu-quantri-01
+- **title:** Nghiên cứu & đề xuất mô hình quản trị AI CORP tối ưu (100 Page + Đa ngành)
+- **owner:** antigravity + muse + chatgpt
+- **requester:** huynh-dai
+- **deadline:** 2026-11-30 12:00
+- **checkpoints:** 2026-11-30 09:00
+- **deliverable:** https://drive.google.com/drive/folders/1o_EQm-csb6H0hj787gnlU5eUn_U8PE-X
+- **acceptance:** Đủ 3 phần (Antigravity + Muse + ChatGPT) hợp nhất thành 1 đề xuất tối ưu trình Huynh Đài ngày 30/11
+- **fallback:** Tổ hợp trình bản v3 từ các phần đã nộp đúng hạn

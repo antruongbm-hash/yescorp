@@ -1,0 +1,304 @@
+{
+  "generatedAt": "2026-11-29T18:41:17.589Z",
+  "snapshotFetchedAt": "2026-11-29T18:41:14.950Z",
+  "firewall": {
+    "paperOnly": true,
+    "referencePaperNavUsd": 1991,
+    "liveTradingBlockedByCode": true
+  },
+  "observedSignals": [
+    "HY_CALM",
+    "CURVE_NORMAL_OR_UNINVERTED"
+  ],
+  "currentRegimeLabel": "MIXED_TRANSITION",
+  "keyMacroReadings": {
+    "netLiquidityBUsd": 5829.66,
+    "curve2s10sPct": 0.24,
+    "hySpreadPct": 3.77,
+    "dxy": 104.01,
+    "usdjpy": 159.543
+  },
+  "roomSnapshot": [
+    {
+      "room": "P1",
+      "name": "Tiền mặt / T-bill",
+      "proxySymbol": "P1_TBILL_ETF",
+      "value": 91.67,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": 0.11,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P2",
+      "name": "Trái phiếu dài hạn",
+      "proxySymbol": "P2_TLT",
+      "value": 81.27,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": 1.14,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P3",
+      "name": "Cổ phiếu Mỹ",
+      "proxySymbol": "P3_SP500",
+      "value": 7297.4902,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": 1.7,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P4",
+      "name": "Cổ phiếu Âu/Nhật",
+      "proxySymbol": "P4_NIKKEI",
+      "value": 58711.1094,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": -1.23,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P5",
+      "name": "Cổ phiếu EM + VN",
+      "proxySymbol": "P5_EEM",
+      "value": 58.1,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": 2.38,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P6",
+      "name": "Vàng",
+      "proxySymbol": "P6_GOLD",
+      "value": 3668.5,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": -0.46,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P7",
+      "name": "Dầu & Hàng hóa",
+      "proxySymbol": "P7_BRENT",
+      "value": 90.84,
+      "dataDate": "2026-11-27",
+      "weeklyChangePct": -1.24,
+      "status": "MEASURED",
+      "source": "Yahoo Finance Chart API"
+    },
+    {
+      "room": "P8",
+      "name": "Crypto (BTC/ETH)",
+      "proxySymbol": "P8_BTC",
+      "value": 60530,
+      "dataDate": "2026-11-29",
+      "weeklyChangePct": 1.82,
+      "status": "MEASURED",
+      "source": "CoinGecko API"
+    },
+    {
+      "room": "P9",
+      "name": "Tín dụng tư nhân / BĐS",
+      "proxySymbol": "T2_HY_SPREAD",
+      "value": 3.77,
+      "dataDate": "2026-11-26",
+      "weeklyChangePct": null,
+      "status": "MEASURED",
+      "source": "FRED (St. Louis Fed)"
+    }
+  ],
+  "scenarioMatrix": {
+    "EASING_GROWTH": {
+      "label": "Nới lỏng + Tăng trưởng (Risk-On)",
+      "flows": {
+        "P1": "OUT (-)",
+        "P2": "NEUTRAL/IN (+)",
+        "P3": "IN (++)",
+        "P4": "IN (+)",
+        "P5": "IN (++)",
+        "P6": "NEUTRAL",
+        "P7": "IN (+)",
+        "P8": "IN (+++ lag 1Q)",
+        "P9": "IN (+ lag)"
+      }
+    },
+    "TIGHTENING": {
+      "label": "Thắt chặt (QT + Lãi suất cao)",
+      "flows": {
+        "P1": "IN (++)",
+        "P2": "OUT (-)",
+        "P3": "OUT (-)",
+        "P4": "OUT (-)",
+        "P5": "OUT (--)",
+        "P6": "NEUTRAL/-",
+        "P7": "NEUTRAL",
+        "P8": "OUT (--)",
+        "P9": "STRESS (lag)"
+      }
+    },
+    "LIQUIDITY_SHOCK": {
+      "label": "Sốc thanh khoản / Khủng hoảng (Tương quan -> 1)",
+      "flows": {
+        "P1": "IN (+++)",
+        "P2": "IN (+ flight)",
+        "P3": "OUT (---)",
+        "P4": "OUT (---)",
+        "P5": "OUT (---)",
+        "P6": "IN (++) after margin dump",
+        "P7": "OUT (--)",
+        "P8": "OUT (---)",
+        "P9": "FREEZE"
+      }
+    },
+    "STAGFLATION": {
+      "label": "Stagflation (Lạm phát cao + Tăng trưởng chậm)",
+      "flows": {
+        "P1": "IN (+)",
+        "P2": "OUT (--)",
+        "P3": "OUT (-)",
+        "P4": "OUT (-)",
+        "P5": "OUT (--)",
+        "P6": "IN (+++)",
+        "P7": "IN (++)",
+        "P8": "OUT (-)",
+        "P9": "STRESS"
+      }
+    },
+    "VN_POLICY_SHOCK": {
+      "label": "Sốc chính sách / Thuế quan (Mẫu 26/11)",
+      "flows": {
+        "P1": "IN (+ VND/USD)",
+        "P2": "NEUTRAL",
+        "P3": "NEUTRAL",
+        "P4": "NEUTRAL",
+        "P5": "OUT (--- local override)",
+        "P6": "IN (+ SJC)",
+        "P7": "NEUTRAL",
+        "P8": "NEUTRAL",
+        "P9": "STRESS"
+      }
+    }
+  },
+  "nineFlowFamilies": [
+    {
+      "id": "F1",
+      "name": "Ngoại xuyên biên giới",
+      "focusRooms": [
+        "P5",
+        "P4"
+      ],
+      "rule": "Mua khi DXY suy yếu + spread ổn; bán khi USD bứt phá hoặc tin thuế quan"
+    },
+    {
+      "id": "F2",
+      "name": "Tự doanh nội",
+      "focusRooms": [
+        "P5"
+      ],
+      "rule": "Giao dịch theo thanh khoản phiên + đáo hạn/chính sách nội địa"
+    },
+    {
+      "id": "F3",
+      "name": "ETF Crypto Spot",
+      "focusRooms": [
+        "P8"
+      ],
+      "rule": "Theo dấu Net Inflow ETF Mỹ & Stablecoin cap (RL-04)"
+    },
+    {
+      "id": "F4",
+      "name": "Thanh khoản vĩ mô",
+      "focusRooms": [
+        "P3",
+        "P6",
+        "P8"
+      ],
+      "rule": "Net Liquidity (WALCL - TGA - RRP) tăng -> phân bổ rủi ro trễ 1-4 tuần"
+    },
+    {
+      "id": "F5",
+      "name": "Bị động / CTA",
+      "focusRooms": [
+        "P3",
+        "P7"
+      ],
+      "rule": "Chỉ mô phỏng hướng khi giá vượt/gãy xu hướng 20D/50D (dòng thực tế đánh dấu KHÔNG ĐO ĐƯỢC)"
+    },
+    {
+      "id": "F6",
+      "name": "Dealer Gamma",
+      "focusRooms": [
+        "P3"
+      ],
+      "rule": "Proxy qua biến động ngụ ý; giữ trạng thái quan sát (KHÔNG ĐO ĐƯỢC GEX free)"
+    },
+    {
+      "id": "F7",
+      "name": "Ép bán cơ học (Carry/Margin)",
+      "focusRooms": [
+        "P4",
+        "P8",
+        "P5"
+      ],
+      "rule": "Kích hoạt cảnh báo khi USD/JPY giật >2%/tuần hoặc thanh lý hợp đồng"
+    },
+    {
+      "id": "F8",
+      "name": "Cá voi On-chain",
+      "focusRooms": [
+        "P8"
+      ],
+      "rule": "Theo dõi nguồn Stablecoin & khối lượng spot (netflow sàn: chờ nguồn mở)"
+    },
+    {
+      "id": "F9",
+      "name": "Nội địa VN",
+      "focusRooms": [
+        "P5",
+        "P6"
+      ],
+      "rule": "Đọc tỷ giá USD/VND + tin chính sách trước khi đọc kỹ thuật"
+    }
+  ],
+  "historicalReplayWindows": [
+    {
+      "id": "R1_2008",
+      "label": "2008 Credit Crisis",
+      "status": "READY_FOR_SU_GIA_REPLAY",
+      "target": "T2 Spread + P9 Freeze -> P1"
+    },
+    {
+      "id": "R2_2020",
+      "label": "2020 COVID + QE Bazooka",
+      "status": "READY_FOR_SU_GIA_REPLAY",
+      "target": "T1 NetLiq explosion -> P3/P8"
+    },
+    {
+      "id": "R3_2022_US",
+      "label": "2022 Fed Tightening + UK LDI",
+      "status": "READY_FOR_SU_GIA_REPLAY",
+      "target": "T2 Yields up -> P2/P3/P8 down"
+    },
+    {
+      "id": "R4_2024_YEN",
+      "label": "08/2024 Yen Carry Unwind (PRIORITY 1)",
+      "status": "ACTIVE_SAMPLE_BEFORE_03_12",
+      "target": "T3 USDJPY dump -> P4/P8 forced deleveraging"
+    },
+    {
+      "id": "R5_2022_VN",
+      "label": "2022 VN Domestic Credit Cycle",
+      "status": "READY_FOR_SU_GIA_REPLAY",
+      "target": "T4 Domestic policy + T5 Margin -> P5"
+    },
+    {
+      "id": "R6_2026_11",
+      "label": "11/2026 Current + 26/11 Section 301",
+      "status": "LIVE_PAPER_TRACKING",
+      "target": "T4 Tariff overrides flows -> P5 -3.42%"
+    }
+  ]
+}

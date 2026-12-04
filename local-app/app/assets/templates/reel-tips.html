@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>reel-tips</title></head><body>
+<div id="stage"></div>
+<script type="application/json" id="content">/*CONTENT*/</script>
+<!--KIT-->
+<script>
+/* KHUNG: Reel dọc "N mẹo" — hook to, thanh tiến độ, mỗi mẹo một thẻ lớn có icon + số, CTA follow */
+const { C, M, PORTRAIT, pal, st, tl } = K;
+const tips = (C.tips || []).slice(0, 5).map(t => typeof t === 'string' ? { title: t } : t);
+const icons = ['idea', 'clock', 'bolt', 'star', 'rocket'];
+const S = K.plan([K.sceneLen(C.vo_hook || C.hook, 2.4), ...tips.map(t => K.sceneLen(t.vo || `${t.title}. ${t.text || ''}`, 2.6)), K.sceneLen(C.vo_cta || C.cta, 2.6)]);
+K.ambient(st, [pal.primary, pal.accent, pal.primary], 5);
+// thanh tiến độ kiểu story
+const prog = K.el('div', '', '', st, { position: 'absolute', top: 4 * M + 'px', left: 5 * M + 'px', right: 5 * M + 'px', display: 'flex', gap: 1.2 * M + 'px' });
+const segs = tips.map(() => { const s = K.el('div', '', '<i></i>', prog, { flex: 1, height: .8 * M + 'px', borderRadius: M + 'px', background: '#ffffff33', overflow: 'hidden' }); Object.assign(s.firstChild.style, { display: 'block', height: '100%', background: pal.text, transformOrigin: 'left', transform: 'scaleX(0)' }); return s.firstChild; });
+const handle = K.el('div', '', K.esc(C.handle || C.brand || ''), st, { position: 'absolute', top: 7 * M + 'px', left: 5 * M + 'px', fontSize: 3.6 * M + 'px', fontWeight: 800, opacity: .85 });
+// HOOK
+const hook = K.el('div', 'layer center', '', st, { padding: `0 ${7 * M}px` });
+const num = K.el('div', 'brandmark', String(tips.length), hook, { fontSize: 46 * M + 'px', lineHeight: .85, color: pal.accent, textShadow: `0 ${1.5 * M}px 0 ${pal.primary}` });
+const hookText = String(C.hook || '').replace(new RegExp('^\\s*' + tips.length + '\\s+'), ''); const hT = K.el('div', 'brandmark', '', hook, { fontSize: (PORTRAIT ? 9.5 : 8) * M + 'px', lineHeight: 1.05, marginTop: 3 * M + 'px' });
+tl.from(num, { scale: 0, rotate: -25, duration: 1, ease: 'elastic.out(1,.55)' }, S[0].at + .05);
+K.wordsIn(hT, hookText, S[0].at + .35);
+tl.to(hook, { scale: .6, opacity: 0, duration: .4, ease: 'power3.in' }, S[0].at + S[0].len - .35);
+K.vo(S[0].at + .2, C.vo_hook || C.hook); K.sfx(S[0].at + .05, 'impact');
+// MẸO
+tips.forEach((t, i) => { const sc = S[1 + i];
+  tl.to(segs[i], { scaleX: 1, duration: sc.len, ease: 'none' }, sc.at);
+  const card = K.el('div', '', '', st, { position: 'absolute', left: 6 * M + 'px', right: 6 * M + 'px', top: '50%', borderRadius: 5 * M + 'px', padding: `${7 * M}px ${6 * M}px`, background: pal.text, color: pal.bg, boxShadow: `0 ${3 * M}px ${8 * M}px #0006` });
+  const badge = K.el('div', 'brandmark', `${i + 1}`, card, { position: 'absolute', top: -7 * M + 'px', left: 5 * M + 'px', width: 14 * M + 'px', height: 14 * M + 'px', borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: 8 * M + 'px', background: pal.accent, color: pal.bg, boxShadow: `0 ${M}px ${3 * M}px #0004` });
+  const ic = K.el('div', '', K.icon(t.icon || icons[i % icons.length], pal.primary), card, { position: 'absolute', top: 4 * M + 'px', right: 5 * M + 'px', fontSize: 12 * M + 'px' });
+  const tt = K.el('div', 'brandmark', '', card, { fontSize: (PORTRAIT ? 9.5 : 7) * M + 'px', lineHeight: 1.05, marginTop: 4 * M + 'px', paddingRight: 12 * M + 'px' });
+  const tx = K.el('div', '', K.esc(t.text || ''), card, { fontSize: (PORTRAIT ? 5.4 : 4.2) * M + 'px', fontWeight: 600, lineHeight: 1.35, marginTop: 3 * M + 'px', opacity: .8 });
+  tl.set(card, { opacity: 0, yPercent: -50 }, 0); tl.set(card, { opacity: 1 }, sc.at);
+  tl.from(card, { y: 60 * M, rotate: i % 2 ? 6 : -6, duration: .7, ease: 'back.out(1.4)' }, sc.at);
+  tl.from(badge, { scale: 0, duration: .6, ease: 'back.out(2.5)' }, sc.at + .3);
+  tl.from(ic, { scale: 0, rotate: -90, duration: .7, ease: 'back.out(2)' }, sc.at + .35);
+  tl.to(ic, { y: -2.5 * M, rotate: 12, duration: .6, yoyo: true, repeat: Math.ceil(sc.len / .6), ease: 'sine.inOut' }, sc.at + .9);
+  tl.to(card, { rotate: i % 2 ? -1.6 : 1.6, scale: 1.035, duration: Math.max(.5, sc.len - 1.3), ease: 'sine.inOut' }, sc.at + .75); tl.to(badge, { scale: 1.12, duration: .5, yoyo: true, repeat: Math.ceil(sc.len / .5), ease: 'sine.inOut' }, sc.at + .9);
+  K.wordsIn(tt, t.title, sc.at + .08, { stagger: .04 });
+  tl.from(tx, { opacity: 0, y: 3 * M, duration: .6 }, sc.at + .35);
+  tl.to(card, { x: -110 * M, rotate: -8, duration: .45, ease: 'power3.in' }, sc.at + sc.len - .45);
+  K.vo(sc.at + .2, t.vo || `${t.title}. ${t.text || ''}`); K.sfx(sc.at, 'swoosh'); K.sfx(sc.at + .3, 'pop');
+});
+// CTA
+const end = S[S.length - 1];
+const cta = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px` });
+const cT = K.el('div', 'brandmark', '', cta, { fontSize: (PORTRAIT ? 9 : 7) * M + 'px', lineHeight: 1.05 });
+const fb = K.el('div', 'chip', `${K.icon('heart', pal.bg)}<span>${K.esc(C.button || 'Theo dõi')}</span>`, cta, { background: pal.accent, color: pal.bg, fontSize: 5 * M + 'px', marginTop: 5 * M + 'px' });
+tl.set(cta, { opacity: 0 }, 0); tl.set(cta, { opacity: 1 }, end.at);
+K.wordsIn(cT, C.cta || '', end.at + .05);
+tl.from(fb, { scale: 0, duration: .8, ease: 'elastic.out(1,.5)' }, end.at + .5);
+tl.to(fb, { scale: 1.08, duration: .4, yoyo: true, repeat: 5, ease: 'sine.inOut' }, end.at + 1.3);
+K.vo(end.at + .15, C.vo_cta || C.cta); K.sfx(end.at + .5, 'ding');
+K.finish();
+</script>
+</body></html>

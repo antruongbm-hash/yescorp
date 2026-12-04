@@ -1,0 +1,5 @@
+- **task_id:** 20261130-hoc-thi-truong-toan-cau-01
+- **state:** DOING
+- **timestamp:** 2026-11-30T01:48:42.264+07:00
+- **progress:** Trục Dữ liệu & Mô phỏng V1 (Antigravity) đã nộp lên 05-trading (ID: 1DgZj25Lp4h_4NjnLS9ptrFsDIwHMng1Z) và bus/baocao (ID: 1g9F8p6X744U-JGxsSypet5mXnsDgeS0n). Đã fetch thành công 27/27 chuỗi vĩ mô & 9 phòng (FRED + Yahoo Finance + CoinGecko + Alternative.me) kèm q6-macro-snapshot.json, q6-sim-report.json và sổ giấy so-lenh.csv; gắn nhãn KHÔNG ĐO ĐƯỢC cho 6 biến thiếu nguồn free (forward T-bill, CME FedWatch API, OTC Carry, GEX/CTA, Margin VN daily, P9 weekly flow). Sẵn sàng đối chiếu chéo với trục lý thuyết K-37 của Muse tại mốc 03/12.
+- **deliverable:** https://drive.google.com/file/d/1DgZj25Lp4h_4NjnLS9ptrFsDIwHMng1Z/view

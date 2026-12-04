@@ -1,0 +1,5 @@
+- **task_id:** 20261130-khavy-kit-outfit-moi-01
+- **state:** DOING
+- **timestamp:** 2026-11-30T18:29:28.133+07:00
+- **progress:** Bắt đầu render Avatar (TP-01/BC-08) & Cover (TP-08/BC-06) Khả Vy theo Master V2.
+- **deliverable:** -

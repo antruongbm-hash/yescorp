@@ -1,0 +1,30 @@
+# Bí mật — KHÔNG BAO GIỜ commit
+.env
+.env.*
+.dev.vars
+*.token
+*.pem
+*.key
+**/accounts.json
+**/telegram.json
+**/pool-key.json
+**/credentials*.json
+**/service-account*.json
+rclone.conf
+.wrangler/
+
+# Build / phụ thuộc
+node_modules/
+dist/
+*.log
+*.tmp-*
+
+# Media nặng: để trên Google Drive, không để trong repo
+*.jpg
+*.jpeg
+*.png
+!local-app/app/assets/**/*.png
+*.mp4
+*.mov
+*.webp
+*.zip

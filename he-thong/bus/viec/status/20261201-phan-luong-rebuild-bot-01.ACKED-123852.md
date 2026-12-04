@@ -1,0 +1,5 @@
+﻿- **task_id:** 20261201-phan-luong-rebuild-bot-01
+- **state:** ACKED
+- **timestamp:** 2026-12-01T12:38:52.718+07:00
+- **progress:** Antigravity (CTO) đã nhận TASK rebuild bot Telegram kiến trúc 1 đầu nhận - 2 đầu đọc (ghi TELEGRAM-FEEDBACK-INBOX trước, confirm offset sau, dedupe update_id, heartbeat claim). Đang đọc PROMPT-PHAN-LUONG để triển khai.
+- **deliverable:** -

@@ -1,0 +1,9 @@
+{
+  // Cổng công khai của hub: phục vụ Board (KV) và chuyển /mcp, /api, /telegram/webhook sang aicorp-hub qua service binding.
+  "name": "rapid-butterfly-b9d2",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-28",
+  "kv_namespaces": [{ "binding": "BOARD_KV", "id": "5efb9af652654663afeb0f0661fd1a7d" }],
+  "services": [{ "binding": "HUB", "service": "aicorp-hub" }]
+  // SYNC_TOKEN: đặt bằng `wrangler secret put SYNC_TOKEN`, KHÔNG ghi vào repo.
+}

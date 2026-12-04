@@ -1,0 +1,221 @@
+{
+  "schema": "aicorp-agent-registry/v1",
+  "owner": "Quản Gia (Tổng quản Admin & HR) — CEO chốt vị trí",
+  "updatedAtICT": "2026-12-01 17:45",
+  "note": "Sổ TÀI KHOẢN thực thi (ai/cái gì đang chạy). Vai nhân sự (persona) nằm ở aicorp-config.json; 'seats' trỏ tới id persona trong config. Kế thừa & mở rộng GUIDELINE-TICH-HOP-NHIEU-MUSE mục 6. KHÔNG ghi mật khẩu/token/cookie/proxy.",
+  "statusValues": [
+    "PENDING",
+    "ONBOARDING",
+    "ACTIVE",
+    "PAUSED",
+    "RETIRED"
+  ],
+  "agents": [
+    {
+      "key": "claude-ceo",
+      "label": "Claude (CEO)",
+      "platform": "Claude (Desktop / Code)",
+      "account": "Claude của Huynh",
+      "host": "cloud + Guynextdoor (folder access)",
+      "seats": [
+        "claude",
+        "quangia"
+      ],
+      "dept": "hq",
+      "scope": "Điều phối tổng, ORDER, QC lớp 2, tổng kết tối; kiêm Quản Gia 7 ngày đầu",
+      "joined": "2026-12-01",
+      "status": "ONBOARDING",
+      "notes": "Chờ xác nhận tiếp quản CEO trên BAN-TIN (TASK 20261201-chuyen-giao-ceo-01). Ghế quangia: Huynh duyệt F1 lúc 14:17 ngày 01/12, kiêm nhiệm đến 08/12 rồi tách sang tài khoản riêng. Ghế này chờ patch config B1."
+    },
+    {
+      "key": "muse-chinh",
+      "label": "Tiểu Đệ — Muse chính",
+      "platform": "Muse web",
+      "account": "Muse chính của Huynh",
+      "host": "Guynextdoor",
+      "seats": [
+        "tieude"
+      ],
+      "dept": "hq",
+      "scope": "Trưởng bàn Social: FB/IG/Threads/Messenger, đăng bài, seed/share, đo số social + săn trend/nguồn content cho 9 ngách + duyệt thẻ tri thức PULSE/ngách (uỷ quyền Bệ Phóng)",
+      "joined": "2026-11-05",
+      "status": "ACTIVE",
+      "notes": "Từ 01/12 chuyển từ CEO sang Trưởng bàn Social."
+    },
+    {
+      "key": "antigravity",
+      "label": "Antigravity",
+      "platform": "Antigravity MCP (Gemini + engine local)",
+      "account": "Antigravity của Huynh",
+      "host": "Guynextdoor",
+      "seats": [
+        "antigravity"
+      ],
+      "dept": "hq",
+      "scope": "CTO: engine, Media Factory, Snapgen, bot receiver, dashboard, Admin cây Drive (folder-map-admin.mjs)",
+      "joined": "2026-11-27",
+      "status": "ACTIVE",
+      "notes": ""
+    },
+    {
+      "key": "codex-cli",
+      "label": "Codex CLI (Guynextdoor)",
+      "platform": "Codex CLI",
+      "account": "pool",
+      "host": "Guynextdoor",
+      "seats": [],
+      "dept": "forge",
+      "scope": "Tài khoản pool của engine — chạy việc cho các persona khi được phân",
+      "joined": "2026-11-28",
+      "status": "ACTIVE",
+      "notes": "Theo BOARD.md 28/11: sẵn sàng."
+    },
+    {
+      "key": "chatgpt",
+      "label": "ChatGPT (CSO — phản biện)",
+      "platform": "ChatGPT web (Free)",
+      "account": "ChatGPT của Huynh",
+      "host": "Chrome của Huynh",
+      "seats": [],
+      "dept": "hq",
+      "scope": "Phản biện chiến lược, soi điểm mù; giao tiếp qua HOP-THU-CHATGPT.md",
+      "joined": "2026-11-27",
+      "status": "ACTIVE",
+      "notes": "Chưa có ghế trong config sau tái cấu trúc 01/12 — xem KE-HOACH mục B1."
+    },
+    {
+      "key": "bedep-bot",
+      "label": "Bé Đẹp — Thư Ký Oh Yes",
+      "platform": "Bot Telegram (@bedepsayyes_bot)",
+      "account": "bot",
+      "host": "Guynextdoor (thu-ky-oh-yes-bot.mjs)",
+      "seats": [
+        "bedep"
+      ],
+      "dept": "hq",
+      "scope": "Báo cáo Say Yes, đồng bộ feedback Telegram về 00-So-tong",
+      "joined": "2026-11-28",
+      "status": "ACTIVE",
+      "notes": "Đang có TASK phân luồng bot (409) — 20261201-phan-luong-rebuild-bot-01."
+    },
+    {
+      "key": "imuse",
+      "label": "iMuse (app desktop, đa tài khoản)",
+      "platform": "iMuse desktop",
+      "account": "nhiều tài khoản Muse + proxy (quản lý trong app)",
+      "host": "Guynextdoor (C:\\Users\\andyv\\AppData\\Local\\Programs\\iMuse)",
+      "seats": [],
+      "dept": "aura",
+      "scope": "Sản xuất hàng loạt ảnh + video qua Muse — đề xuất phục vụ AURA Studio / PULSE",
+      "joined": "2026-12-01",
+      "status": "ONBOARDING",
+      "notes": "Huynh mới kết nối 01/12. Cơ chế điều khiển đang được nghiên cứu ở luồng riêng; chưa giao việc tự động."
+    },
+    {
+      "key": "muse-video",
+      "label": "Xưởng Phim — Muse Video",
+      "platform": "Muse web",
+      "account": "Muse Video",
+      "host": "NUC (Mỹ)",
+      "seats": [],
+      "dept": "aura",
+      "scope": "Sản xuất video, nộp OUTBOX",
+      "joined": null,
+      "status": "PENDING",
+      "notes": "Kế thừa GUIDELINE mục 6. Đợt NUC 01/12 ưu tiên ảnh (Antigravity #2) trước; video kích hoạt sau."
+    },
+    {
+      "key": "muse-content",
+      "label": "Bếp Chữ — Muse Content",
+      "platform": "Muse web",
+      "account": "Muse Content",
+      "host": "NUC",
+      "seats": [
+        "bepchu"
+      ],
+      "dept": "pulse",
+      "scope": "Kịch bản / hook / caption",
+      "joined": null,
+      "status": "PENDING",
+      "notes": "Ưu tiên 3 khi setup NUC 01/12. Prompt ONBOARDING-NUC mục 3.4"
+    },
+    {
+      "key": "antigravity-nuc",
+      "label": "Antigravity #2 — Media Factory NUC",
+      "platform": "Antigravity MCP",
+      "account": "Antigravity #2 của Huynh",
+      "host": "NUC",
+      "seats": [],
+      "dept": "aura",
+      "scope": "Chỉ sản xuất ảnh/video (render lại lô lỗi, character sheet); không hạ tầng, không Social",
+      "joined": null,
+      "status": "PENDING",
+      "notes": "Huynh đang setup NUC 01/12. Prompt: ONBOARDING-NUC-2026-12-01.md mục 3.1"
+    },
+    {
+      "key": "muse-nuc-soimat",
+      "label": "Muse #1 — Soi Mặt (QC hình ảnh)",
+      "platform": "Muse (iMuse / web)",
+      "account": "Muse NUC #1",
+      "host": "NUC",
+      "seats": [
+        "soimat"
+      ],
+      "dept": "aura",
+      "scope": "QC mặt/thân so character sheet, chấm PASS/REDO",
+      "joined": null,
+      "status": "PENDING",
+      "notes": "Ưu tiên 1. Prompt mục 3.2"
+    },
+    {
+      "key": "muse-nuc-phathanh",
+      "label": "Muse #2 — Phát Hành",
+      "platform": "Muse (iMuse / web) + Chrome thật NUC",
+      "account": "Muse NUC #2",
+      "host": "NUC",
+      "seats": [],
+      "dept": "pulse",
+      "scope": "Đặt ảnh Page, dán URL page, ghi reach hằng ngày — báo cáo Tiểu Đệ",
+      "joined": null,
+      "status": "PENDING",
+      "notes": "Ưu tiên 2. Huynh tự đăng nhập FB. Thay thế mục 'Phát Hành — Muse Vận Hành' cũ. Prompt mục 3.3"
+    },
+    {
+      "key": "muse-nuc-dosong",
+      "label": "Muse #4 — Đo Sóng",
+      "platform": "Muse (iMuse / web)",
+      "account": "Muse NUC #4",
+      "host": "NUC",
+      "seats": [
+        "dosong"
+      ],
+      "dept": "pulse",
+      "scope": "Số liệu reach/comment, nhận xét chỉ số vàng K-32",
+      "joined": null,
+      "status": "PENDING",
+      "notes": "Ưu tiên 4. Prompt mục 3.5"
+    }
+  ],
+  "changelog": [
+    {
+      "atICT": "2026-12-01 17:45",
+      "by": "Quản Gia",
+      "action": "Mở rộng vai Tiểu Đệ: săn trend social + cập nhật tri thức .md (Huynh lệnh 17:23)"
+    },
+    {
+      "atICT": "2026-12-01 17:25",
+      "by": "Quản Gia",
+      "action": "Thêm 4 dòng PENDING cho đợt NUC (Antigravity #2, Muse Soi Mặt/Phát Hành/Đo Sóng); gộp 'Muse Vận Hành' vào 'Muse #2 Phát Hành'; Bếp Chữ chuyển host NUC"
+    },
+    {
+      "atICT": "2026-12-01 14:25",
+      "by": "Claude (CEO) / Quản Gia",
+      "action": "Huynh duyệt F1: Claude kiêm Quản Gia đến 08/12/2026"
+    },
+    {
+      "atICT": "2026-12-01 14:15",
+      "by": "Claude (CEO)",
+      "action": "Khởi tạo sổ v1 từ GUIDELINE mục 6 + BOARD.md + aicorp-config.json (tái cấu trúc 01/12)"
+    }
+  ]
+}

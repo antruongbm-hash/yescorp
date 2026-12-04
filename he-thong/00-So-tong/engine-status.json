@@ -1,0 +1,1294 @@
+{
+  "version": 2,
+  "engine": "2.0.0-ACE",
+  "heartbeat": 1795836693042,
+  "host": "Guynextdoor",
+  "hosts": {
+    "Guynextdoor": {
+      "host": "Guynextdoor",
+      "platform": "win32-x64",
+      "heartbeat": 1795836692984,
+      "running": [],
+      "totalAccounts": 3,
+      "readyAccounts": 2,
+      "accounts": {
+        "muse-ace-01": {
+          "label": "Tiểu Đệ (Muse)",
+          "provider": "muse-web",
+          "host": "Guynextdoor",
+          "loggedIn": false,
+          "busy": false,
+          "quota": false,
+          "quotaResetAt": 0,
+          "window": true,
+          "shown": true,
+          "via": "chrome",
+          "launchedAt": 1795784076565,
+          "lastCheck": "2026-11-28T03:31:32.910Z",
+          "error": "",
+          "activity": "",
+          "chars": 0,
+          "doing": ""
+        },
+        "mcp-antigravity-guynextdoor": {
+          "label": "Antigravity MCP (Guynextdoor)",
+          "provider": "mcp-agent",
+          "host": "Guynextdoor",
+          "loggedIn": true,
+          "busy": false,
+          "quota": false,
+          "quotaResetAt": 0,
+          "window": true,
+          "shown": false,
+          "via": "mcp-agent",
+          "launchedAt": 0,
+          "lastCheck": "2026-11-28T03:31:32.907Z",
+          "error": "",
+          "activity": "",
+          "chars": 0,
+          "doing": ""
+        },
+        "codex-main-guynextdoor": {
+          "label": "Codex CLI (Guynextdoor)",
+          "provider": "codex-cli",
+          "host": "Guynextdoor",
+          "loggedIn": true,
+          "busy": false,
+          "quota": false,
+          "quotaResetAt": 0,
+          "window": true,
+          "shown": false,
+          "via": "codex-cli",
+          "launchedAt": 0,
+          "lastCheck": "2026-11-28T03:31:32.907Z",
+          "error": "",
+          "activity": "",
+          "chars": 0,
+          "doing": ""
+        }
+      }
+    }
+  },
+  "boardUrl": "http://127.0.0.1:19480",
+  "officeOn": true,
+  "chromeHidden": true,
+  "runMode": "hidden",
+  "antidetect": null,
+  "chrome": "chrome.exe",
+  "accounts": {
+    "muse-ace-01": {
+      "label": "Tiểu Đệ (Muse)",
+      "provider": "muse-web",
+      "host": "Guynextdoor",
+      "loggedIn": false,
+      "busy": false,
+      "quota": false,
+      "quotaResetAt": 0,
+      "window": true,
+      "shown": true,
+      "via": "chrome",
+      "launchedAt": 1795784076565,
+      "lastCheck": "2026-11-28T03:31:32.910Z",
+      "error": "",
+      "activity": "",
+      "chars": 0,
+      "doing": ""
+    },
+    "mcp-antigravity-guynextdoor": {
+      "label": "Antigravity MCP (Guynextdoor)",
+      "provider": "mcp-agent",
+      "host": "Guynextdoor",
+      "loggedIn": true,
+      "busy": false,
+      "quota": false,
+      "quotaResetAt": 0,
+      "window": true,
+      "shown": false,
+      "via": "mcp-agent",
+      "launchedAt": 0,
+      "lastCheck": "2026-11-28T03:31:32.907Z",
+      "error": "",
+      "activity": "",
+      "chars": 0,
+      "doing": ""
+    },
+    "codex-main-guynextdoor": {
+      "label": "Codex CLI (Guynextdoor)",
+      "provider": "codex-cli",
+      "host": "Guynextdoor",
+      "loggedIn": true,
+      "busy": false,
+      "quota": false,
+      "quotaResetAt": 0,
+      "window": true,
+      "shown": false,
+      "via": "codex-cli",
+      "launchedAt": 0,
+      "lastCheck": "2026-11-28T03:31:32.907Z",
+      "error": "",
+      "activity": "",
+      "chars": 0,
+      "doing": ""
+    }
+  },
+  "running": [],
+  "tasks": {
+    "7cz5pbu5kvu": {
+      "stage": "approved",
+      "step": "done",
+      "stepAt": 1795778093115,
+      "round": 0,
+      "hqRounds": 0,
+      "account": "Antigravity MCP (Guynextdoor)",
+      "at": 1795778093115,
+      "error": "Codex CLI lỗi (mã 1): '\\\"C:\\Users\\andyv\\AppData\\Roaming\\npm\\codex.cmd\\\"' is not recognized as an internal or external command,\r\noperable program or batch file.",
+      "hq": {
+        "ok": true,
+        "by": "QC PIC 86 & MCP",
+        "text": "Nghiệm thu đạt chuẩn.",
+        "summary": "Hoàn thành & đồng bộ đủ 3 tầng .md",
+        "at": 1795778093087
+      },
+      "title": "Rà soát kịch bản xác thực OCR & tồn kho Code 86K",
+      "dept": "dept-brand-86",
+      "project": "Vận Hành Liên Phòng ACE 2026",
+      "staffId": "st-86-2",
+      "staffName": "86 OCR & Xác Thực"
+    }
+  },
+  "error": "",
+  "hq": {
+    "auto": true,
+    "account": "",
+    "directorFinal": false
+  },
+  "inbox": [
+    {
+      "id": "7cz5pbu5kvu",
+      "title": "Rà soát kịch bản xác thực OCR & tồn kho Code 86K",
+      "dept": "dept-brand-86",
+      "staffId": "st",
+      "staffName": "86 OCR & Xác Thực",
+      "project": "Vận Hành Liên Phòng ACE 2026",
+      "source": "MCP · Antigravity-ACE-Test",
+      "brief": "Kiểm tra quy chuẩn kịch bản đăng ký rebrand.ly/86gift, quy tắc OCR 2 cụm bắt buộc và ngưỡng cảnh báo tồn kho <= 20 mã trình Ban Quản Trị ACE.",
+      "mod": 1795777896403.768,
+      "file": "Phong-Brand-86/INBOX-viec-moi/2026-11-27__BRAND-86__ra-soat-kich-ban-xac-thuc-ocr-ton-kho-co__7cz5pbu5kvu__BRIEF.md"
+    }
+  ],
+  "files": {
+    "hq": {
+      "files": [
+        {
+          "p": "NHAN-SU/be-dep-thu-ky-oh-yes.md",
+          "id": "",
+          "mod": 1795796434772.1538,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tieu-de__qc.md",
+          "id": "",
+          "mod": 1795790252376.4304,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/cau-noi.md",
+          "id": "",
+          "mod": 1795790252363.6938,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/can-doi.md",
+          "id": "",
+          "mod": 1795790252357.5918,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/dieu-phoi.md",
+          "id": "",
+          "mod": 1795790252344.4753,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tieu-muoi.md",
+          "id": "",
+          "mod": 1795790252328.7627,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tieu-de.md",
+          "id": "",
+          "mod": 1795790252324.8481,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/huynh-dai.md",
+          "id": "",
+          "mod": 1795790252312.3738,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252296.5417,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "aura": {
+      "files": [
+        {
+          "p": "OUTBOX/fanpage-kits/tuanh/cover.jpg",
+          "id": "",
+          "mod": 1795799645949.0095,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/tuanh/avatar.jpg",
+          "id": "",
+          "mod": 1795799645850.9597,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/tramanh/cover.jpg",
+          "id": "",
+          "mod": 1795799645711.587,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/tramanh/avatar.jpg",
+          "id": "",
+          "mod": 1795799645544.6729,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/minhthu/cover.jpg",
+          "id": "",
+          "mod": 1795799645400.2905,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/minhthu/avatar.jpg",
+          "id": "",
+          "mod": 1795799645266.8152,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/khavy/cover.jpg",
+          "id": "",
+          "mod": 1795799645120.9915,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/khavy/avatar.jpg",
+          "id": "",
+          "mod": 1795799644987.802,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/khanhlinh/cover.jpg",
+          "id": "",
+          "mod": 1795799644860.8628,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/fanpage-kits/khanhlinh/avatar.jpg",
+          "id": "",
+          "mod": 1795799644615.9905,
+          "task": ""
+        },
+        {
+          "p": "QC-HINH-ANH-CONSISTENCY.md",
+          "id": "",
+          "mod": 1795799618712.5989,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tuanh/tuanh-1795797225398.jpg",
+          "id": "",
+          "mod": 1795797225401.4795,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/thu-ky-oh-yes-avatar.jpg",
+          "id": "",
+          "mod": 1795795816208.9734,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/minhthu/minhthu-1795793645711.jpg",
+          "id": "",
+          "mod": 1795793645712.044,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khanhlinh/khanhlinh-1795793539160.jpg",
+          "id": "",
+          "mod": 1795793539162.2576,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tuanh/tuanh-1795793330711.jpg",
+          "id": "",
+          "mod": 1795793330714.8403,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/minhthu/minhthu-1795792980121.jpg",
+          "id": "",
+          "mod": 1795792980129.3333,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/minhthu/minhthu-1795792959979.jpg",
+          "id": "",
+          "mod": 1795792959983.3406,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/character-sheets/minhthu-sheet.jpg",
+          "id": "",
+          "mod": 1795792864501.1162,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khanhlinh/khanhlinh-1795792841461.jpg",
+          "id": "",
+          "mod": 1795792841464.4438,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khanhlinh/khanhlinh-1795792838015.jpg",
+          "id": "",
+          "mod": 1795792838023.1157,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khavy/khavy-1795792729433.jpg",
+          "id": "",
+          "mod": 1795792729435.5833,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khavy/khavy-1795792728947.jpg",
+          "id": "",
+          "mod": 1795792728950.8506,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/soi-loi.md",
+          "id": "",
+          "mod": 1795792709879.907,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/soi-mat.md",
+          "id": "",
+          "mod": 1795792709869.8826,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tramanh/tramanh-1795792627080.jpg",
+          "id": "",
+          "mod": 1795792627083.0757,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tramanh/tramanh-1795792599512.jpg",
+          "id": "",
+          "mod": 1795792599514.6003,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/character-sheets/tuanh-sheet.jpg",
+          "id": "",
+          "mod": 1795790825052.535,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/character-sheets/khanhlinh-sheet.jpg",
+          "id": "",
+          "mod": 1795790580155.9124,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/character-sheets/khavy-sheet.jpg",
+          "id": "",
+          "mod": 1795790461109.6648,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tramanh/tramanh-1795790303795.jpg",
+          "id": "",
+          "mod": 1795790303798.0525,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/gac-cong__qc.md",
+          "id": "",
+          "mod": 1795790252502.2998,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/lumi.md",
+          "id": "",
+          "mod": 1795790252497.7566,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tay-keo.md",
+          "id": "",
+          "mod": 1795790252482.0051,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/pha-mau.md",
+          "id": "",
+          "mod": 1795790252476.3672,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/nhip-chu.md",
+          "id": "",
+          "mod": 1795790252464.7373,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/mat-chu.md",
+          "id": "",
+          "mod": 1795790252461.3823,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/diem-cat.md",
+          "id": "",
+          "mod": 1795790252455.1387,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/chuyen-dong.md",
+          "id": "",
+          "mod": 1795790252442.2961,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/cau-lenh.md",
+          "id": "",
+          "mod": 1795790252432.4846,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/bo-cuc.md",
+          "id": "",
+          "mod": 1795790252426.2847,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/am-vang.md",
+          "id": "",
+          "mod": 1795790252416.2212,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/hau-ky.md",
+          "id": "",
+          "mod": 1795790252410.3118,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/giai-dieu.md",
+          "id": "",
+          "mod": 1795790252397.326,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/my-nhan.md",
+          "id": "",
+          "mod": 1795790252385.7964,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252381.1382,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/character-sheets/tramanh-sheet.jpg",
+          "id": "",
+          "mod": 1795790187147.9038,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tramanh/tramanh-1795789897046.jpg",
+          "id": "",
+          "mod": 1795789897048.0376,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tramanh/tramanh-1795789773133.jpg",
+          "id": "",
+          "mod": 1795789773137.2896,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tuanh/tuanh-1795786950865.jpg",
+          "id": "",
+          "mod": 1795786950867.6145,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khavy/khavy-1795786820151.jpg",
+          "id": "",
+          "mod": 1795786820157.9492,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/minhthu/minhthu-1795786508588.jpg",
+          "id": "",
+          "mod": 1795786508589.884,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khanhlinh/khanhlinh-1795786411448.jpg",
+          "id": "",
+          "mod": 1795786411449.359,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tuanh/tuanh-1795786382268.jpg",
+          "id": "",
+          "mod": 1795786382272.4949,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/khavy/khavy-1795786381676.jpg",
+          "id": "",
+          "mod": 1795786381680.6448,
+          "task": ""
+        },
+        {
+          "p": "OUTBOX/kol-photos/tramanh/tramanh-1795786379481.jpg",
+          "id": "",
+          "mod": 1795786379483.692,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "pulse": {
+      "files": [
+        {
+          "p": "NHAN-SU/soi-long.md",
+          "id": "",
+          "mod": 1795792709909.9854,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/be-phong__qc.md",
+          "id": "",
+          "mod": 1795790252702.8538,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/gia-han.md",
+          "id": "",
+          "mod": 1795790252689.6135,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/khanh-linh.md",
+          "id": "",
+          "mod": 1795790252683.7832,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/kha-vy.md",
+          "id": "",
+          "mod": 1795790252670.6482,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tram-anh.md",
+          "id": "",
+          "mod": 1795790252666.111,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/cot.md",
+          "id": "",
+          "mod": 1795790252647.9004,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/don.md",
+          "id": "",
+          "mod": 1795790252642.7935,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/quan-xa.md",
+          "id": "",
+          "mod": 1795790252626.2766,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/moi-ngon.md",
+          "id": "",
+          "mod": 1795790252622.2146,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/cung-ly.md",
+          "id": "",
+          "mod": 1795790252607.704,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/lang-nghe.md",
+          "id": "",
+          "mod": 1795790252604.4985,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/bep-chu.md",
+          "id": "",
+          "mod": 1795790252588.8633,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/dinh-vi.md",
+          "id": "",
+          "mod": 1795790252585.7031,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/thay-do.md",
+          "id": "",
+          "mod": 1795790252581.0278,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/lan-toa.md",
+          "id": "",
+          "mod": 1795790252570.5525,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/do-song.md",
+          "id": "",
+          "mod": 1795790252565.1797,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/san-trend.md",
+          "id": "",
+          "mod": 1795790252545.0215,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/be-phong.md",
+          "id": "",
+          "mod": 1795790252529.4302,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252516.5334,
+          "task": ""
+        },
+        {
+          "p": "kol-content-list.json",
+          "id": "",
+          "mod": 1795787329403.41,
+          "task": ""
+        },
+        {
+          "p": "INBOX/2026-11-27-kich-hoat-5-ai-kol-live.md",
+          "id": "",
+          "mod": 1795787301627.2058,
+          "task": ""
+        },
+        {
+          "p": "kol-profiles-10.json",
+          "id": "",
+          "mod": 1795787298770.2944,
+          "task": ""
+        },
+        {
+          "p": "kol-content-list.md",
+          "id": "",
+          "mod": 1795786253851.2493,
+          "task": ""
+        },
+        {
+          "p": "content-win-daily.md",
+          "id": "",
+          "mod": 1795786131712.515,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "forge": {
+      "files": [
+        {
+          "p": "NHAN-SU/kiem-chung__qc.md",
+          "id": "",
+          "mod": 1795790252779.8896,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tuong-lua.md",
+          "id": "",
+          "mod": 1795790252766.5518,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/mach-noi.md",
+          "id": "",
+          "mod": 1795790252759.517,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/giao-dien.md",
+          "id": "",
+          "mod": 1795790252747.52,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/loi-thep.md",
+          "id": "",
+          "mod": 1795790252732.0107,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/kien-truc.md",
+          "id": "",
+          "mod": 1795790252713.2432,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252707.6887,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "trading": {
+      "files": [
+        {
+          "p": "NHAN-SU/vi-mo__qc.md",
+          "id": "",
+          "mod": 1795790252888.6802,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/truong-ky.md",
+          "id": "",
+          "mod": 1795790252886.668,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tien-so.md",
+          "id": "",
+          "mod": 1795790252885.157,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/mach-so.md",
+          "id": "",
+          "mod": 1795790252883.0583,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/do-rui.md",
+          "id": "",
+          "mod": 1795790252880.9866,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tai-nghe.md",
+          "id": "",
+          "mod": 1795790252878.9075,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/ca-map-truong.md",
+          "id": "",
+          "mod": 1795790252877.338,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/dong-chay.md",
+          "id": "",
+          "mod": 1795790252875.2632,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/can-nguyen.md",
+          "id": "",
+          "mod": 1795790252872.6223,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/mau-hinh.md",
+          "id": "",
+          "mod": 1795790252799.248,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/su-gia.md",
+          "id": "",
+          "mod": 1795790252794.476,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252782.733,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "deepthinking": {
+      "files": [
+        {
+          "p": "NHAN-SU/nhin-xa__qc.md",
+          "id": "",
+          "mod": 1795790252898.1975,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/dao-sau.md",
+          "id": "",
+          "mod": 1795790252895.6804,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/ban-do.md",
+          "id": "",
+          "mod": 1795790252894.6814,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/nhin-xa.md",
+          "id": "",
+          "mod": 1795790252892.6863,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252890.684,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "recruitment": {
+      "files": [
+        {
+          "p": "NHAN-SU/chieu-hien__qc.md",
+          "id": "",
+          "mod": 1795790252905.1958,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/chieu-hien.md",
+          "id": "",
+          "mod": 1795790252903.1982,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252900.193,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "school": {
+      "files": [
+        {
+          "p": "NHAN-SU/tang-thu__qc.md",
+          "id": "",
+          "mod": 1795790252911.713,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tang-thu.md",
+          "id": "",
+          "mod": 1795790252910.7156,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790252909.199,
+          "task": ""
+        }
+      ],
+      "links": []
+    },
+    "music": {
+      "files": [
+        {
+          "p": "NHAN-SU/tu-van-nhac.md",
+          "id": "",
+          "mod": 1795790405463.4888,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/giong-hat.md",
+          "id": "",
+          "mod": 1795790405460.3403,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/hoa-am.md",
+          "id": "",
+          "mod": 1795790405457.1604,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/tho-van.md",
+          "id": "",
+          "mod": 1795790405450.318,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/nhac-si.md",
+          "id": "",
+          "mod": 1795790405438.8667,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/nhac-truong.md",
+          "id": "",
+          "mod": 1795790405433.486,
+          "task": ""
+        },
+        {
+          "p": "NHAN-SU/nhac-truong__qc.md",
+          "id": "",
+          "mod": 1795790252927.3997,
+          "task": ""
+        },
+        {
+          "p": "TRI-THUC-PHONG.md",
+          "id": "",
+          "mod": 1795790232753.3228,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_NGAY_20_11_TRI_AN_THAY_CO_MASTER_RELEASE.md",
+          "id": "",
+          "mod": 1795172349354.8435,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/TRI_AN_THAY_CO_NGUOI_LAI_DO.md",
+          "id": "",
+          "mod": 1795165419334.237,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/tho_luc_bat_ref_ngon_tu_y_tho.md",
+          "id": "",
+          "mod": 1794550875513.808,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/tho_luc_bat_cach_gieo_van_am_luat.md",
+          "id": "",
+          "mod": 1794550760076.0388,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_ALBUM_DUNG_CU_HOC_DOI_8_TRACKS.md",
+          "id": "",
+          "mod": 1794283274282.8696,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_TOAN_THU_TRI_THUC_VA_TU_TUONG.md",
+          "id": "",
+          "mod": 1793813398993.7043,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_ALBUM_TUOI_30_MASTER_CONCEPT.md",
+          "id": "",
+          "mod": 1793463063185.5728,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_NOT_READY_FOR_LOVE.md",
+          "id": "",
+          "mod": 1793458943279.5947,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_VOI_VANG.md",
+          "id": "",
+          "mod": 1793301523161.2546,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_YEU_SAU_DAM.md",
+          "id": "",
+          "mod": 1793298123735.3184,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_BAI_HAT_GUI_COT_CHAU_THO_TINH_THAT.md",
+          "id": "",
+          "mod": 1793297529200.8115,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/CACH_VIET_NHAC_CA_SI_NU_LUMI.md",
+          "id": "",
+          "mod": 1792995278371.6357,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/CACH_VIET_LOI_BAI_HAT_DON.md",
+          "id": "",
+          "mod": 1792995037629.954,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_Album2_Nhac_Dap_Diu_Full_10_Tracks.md",
+          "id": "",
+          "mod": 1792937603423.7173,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/THU_PHAP_SANG_TAC_HIT_DON_HOOK_TAGLINE.md",
+          "id": "",
+          "mod": 1792666051139.4822,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/14_TRACKS_CON_LAI_DON_PROMPTS_SUNO_V6.md",
+          "id": "",
+          "mod": 1792666043618.052,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/TUYEN_TAP_20_TRACKS_DON_TRINH_CONG_SON_LAO_TU_KHONG_TU.md",
+          "id": "",
+          "mod": 1792666024978.3225,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/6_TRACKS_DON_DEFINITIVE_TRIET_LY_CO_DONG.md",
+          "id": "",
+          "mod": 1792646059893.6797,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/6_TRACKS_DON_PROMPTS_SUNO_V6_CHUAN.md",
+          "id": "",
+          "mod": 1792646046585.607,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/6_TRACKS_DAU_TIEN_DON_SAY_VA_SEX_DEFINITIVE.md",
+          "id": "",
+          "mod": 1792640208464.9966,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/CONG_THUC_WIN_THAI_HOANG_KEN_QUACH_CHO_DON.md",
+          "id": "",
+          "mod": 1792639903950.3667,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/3_BAI_NHAC_SAY_3_BAI_NHAC_SEX_DON.md",
+          "id": "",
+          "mod": 1792639384633.2268,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/CONG_THUC_SANG_TAC_NHAC_SAY_VA_SEX_DON.md",
+          "id": "",
+          "mod": 1792639006414.0088,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/HO_SO_TONG_NHAN_VAT_DON_DEFINITIVE.md",
+          "id": "",
+          "mod": 1792586928636.3594,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/NGHIEN_CUU_CONG_THUC_HIT_PLAYLIST_MIEN_MAN.md",
+          "id": "",
+          "mod": 1792586826776.9272,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/BIEN_BAN_DINH_HUONG_SANG_TAC_DON_NEW.md",
+          "id": "",
+          "mod": 1792585988206.6194,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_5_Masterpiece_Opera_WorldMusic_Yanni.md",
+          "id": "",
+          "mod": 1792260808393.5715,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_VietNam_HighEnd_Giang_Son_Tren_Vai.md",
+          "id": "",
+          "mod": 1792259905925.5098,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_Am_Nhac_Truong_Ton_Manifesto.md",
+          "id": "",
+          "mod": 1792255897151.1245,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/DON_Master_Concept_Symphonic_DeepHouse.md",
+          "id": "",
+          "mod": 1792255565716.2432,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/GIAI_MA_NHAC_BAY_PHONG_HOUSE_LAK_VA_KPOP_GIRLGROUP.md",
+          "id": "",
+          "mod": 1792043574720.9849,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/NGHIEN_CUU_AM_NHAC_QUANG_CAO_VIRAL_TOAN_CAU.md",
+          "id": "",
+          "mod": 1792041774051.2815,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/Ban_Nhac_Grammy_Triet_Hoc_Dan_Ong_Suno.md",
+          "id": "",
+          "mod": 1791991780055.8594,
+          "task": ""
+        },
+        {
+          "p": "ASSETS/Nghien_Cuu_Gieo_Van_Rap_Viet.md",
+          "id": "",
+          "mod": 1791033650848.9539,
+          "task": ""
+        }
+      ],
+      "links": []
+    }
+  },
+  "idle": false,
+  "checkedAt": 1795778743397,
+  "music": null,
+  "wa": null,
+  "public": {
+    "base": "",
+    "err": "Chưa có cloudflared",
+    "links": {}
+  },
+  "mcp": {
+    "claude-desktop": {
+      "ok": true,
+      "at": 1795777807648,
+      "where": "C:\\Users\\andyv\\AppData\\Roaming\\Claude\\claude_desktop_config.json",
+      "detected": false,
+      "after": "Thoát hẳn Claude (⌘Q) rồi mở lại"
+    },
+    "claude-code": {
+      "ok": true,
+      "at": 1795777807669,
+      "where": "C:\\Users\\andyv\\.claude.json",
+      "detected": true,
+      "after": "Mở phiên Claude Code mới, gõ /mcp để kiểm tra"
+    },
+    "antigravity": {
+      "ok": true,
+      "at": 1795777807679,
+      "where": "C:\\Users\\andyv\\.gemini\\config\\mcp_config.json + C:\\Users\\andyv\\.gemini\\antigravity\\mcp_config.json",
+      "detected": true,
+      "after": "Antigravity › Customizations › MCP Servers › Refresh"
+    },
+    "codex": {
+      "ok": true,
+      "at": 1795777807689,
+      "where": "C:\\Users\\andyv\\.codex\\config.toml",
+      "detected": true,
+      "after": "ChatGPT desktop › Settings › MCP servers › Restart (dùng chung cấu hình Codex)"
+    }
+  },
+  "mcpPath": "C:\\Users\\andyv\\OneDrive\\Máy tính\\APP\\AI CORP\\AI-CORP-Ver1\\engine\\engine.mjs",
+  "node": "C:\\Program Files\\nodejs\\node.exe",
+  "chatPending": 0,
+  "gpool": {
+    "ok": false,
+    "at": 1795836692906,
+    "error": "chưa cài Google Pool (không thấy secrets/gateway_api_key)"
+  },
+  "gpoolImport": null,
+  "syncMode": "two-way",
+  "waOff": false,
+  "poolTk": {
+    "keyed": false,
+    "at": 0,
+    "msg": null,
+    "files": []
+  },
+  "storageInfo": {
+    "mode": "local",
+    "where": "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ (trên máy)",
+    "primary": "gdrive",
+    "mirrorAll": false,
+    "clouds": {
+      "gdrive": {
+        "label": "Google Drive",
+        "remote": "aicorp",
+        "on": true,
+        "connected": false
+      },
+      "onedrive": {
+        "label": "OneDrive",
+        "remote": "aicorp-od",
+        "on": false,
+        "connected": false
+      }
+    }
+  },
+  "telegram": {
+    "state": "off",
+    "bot": "",
+    "owner": false,
+    "ownerName": "",
+    "group": "",
+    "pairLink": "",
+    "err": ""
+  },
+  "waWeb": {
+    "state": "off",
+    "err": "",
+    "qr": "",
+    "qrAt": 0,
+    "pairCode": "",
+    "pairAt": 0
+  },
+  "memory": {},
+  "hqAccount": "Antigravity MCP (Guynextdoor)",
+  "storage": "local"
+}

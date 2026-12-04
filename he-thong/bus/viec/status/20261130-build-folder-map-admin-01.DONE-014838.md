@@ -1,0 +1,5 @@
+- **task_id:** 20261130-build-folder-map-admin-01
+- **state:** DONE
+- **timestamp:** 2026-11-30T01:48:38.694+07:00
+- **progress:** Hoàn tất Admin Folder Map V1 + script engine/folder-map-admin.mjs. Central Registry tại 00-So-tong (FOLDER-MAP.md: 1ftdHmASm0rxM3Q2g9m7A_XGNsxVcbn25, folder-map.json: 1nUv6HoqLJn4ugLtvrErFg50o7qlQwmjl) + Derived View tại TRI-THUC-TIEU-DE (1-FgpYikJmAmTUaI9Y5RHJDYJkTolKHeq, 1tqxL1Q6hmf-pdFoHOnIM72ofciECBFrB). Audit thật = 22/22 ACTIVE (Tree Health 100%, 0 drift), lifecycle test (_TEST_LIFECYCLE_ADMIN_MAP_7727) qua trọn 4 bước ACTIVE->DEPRECATED->ARCHIVED->DELETED. Phản biện thiết kế: (1) dùng folder_id làm khóa chính thay path rất đúng vì đổi tên không gãy Map; (2) đề xuất gắn audit tự động vào mốc 21:57 hàng ngày và chỉ dựng BLOCKED khi phát hiện UNREGISTERED/ORPHAN/FILE_DRIFT.
+- **deliverable:** https://drive.google.com/file/d/1ftdHmASm0rxM3Q2g9m7A_XGNsxVcbn25/view

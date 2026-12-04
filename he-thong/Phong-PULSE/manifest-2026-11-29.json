@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T16:57:40.522Z",
+  "approvedCount": 5,
+  "totalOrderPosts": 10,
+  "posts": [
+    {
+      "code": "tramanh-2026-11-29-1",
+      "kol": "Trâm Anh",
+      "kol_id": "tramanh",
+      "page_id": null,
+      "slot": "06:45",
+      "format": "single",
+      "ratio": "4:5",
+      "render_round": 1,
+      "images": [
+        "1ZDYt1tChbeRqv6o9FgoToIg8rKi3l-sn"
+      ],
+      "local_files": [
+        "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\tramanh\\tramanh-1795925323845.jpg"
+      ],
+      "size_bytes": 1471802,
+      "meta_cleaned": true,
+      "caption_final": "15 phút vận động buổi sáng tại nhà cho dân văn phòng\n\nSáng nay Trâm Anh ở Hà Nội giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #tramanh #SongDep",
+      "first_comment": "",
+      "outfit_formula": null,
+      "qc": {
+        "muse": "DAT",
+        "caption_qc": "PASS"
+      }
+    },
+    {
+      "code": "khavy-2026-11-29-1",
+      "kol": "Khả Vy",
+      "kol_id": "khavy",
+      "page_id": null,
+      "slot": "11:30",
+      "format": "single",
+      "ratio": "4:5",
+      "render_round": 1,
+      "images": [
+        "149ZhbA6Ho4O1JZ8wWC-AqpfFSYVHv8Lu"
+      ],
+      "local_files": [
+        "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\khavy\\khavy-1795931520032.jpg"
+      ],
+      "size_bytes": 869812,
+      "meta_cleaned": true,
+      "caption_final": "Thử thách uốn dẻo & mở lưng vai 5 phút mỗi ngày\n\nSáng nay Khả Vy ở Sài Gòn giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #khavy #SongDep",
+      "first_comment": "",
+      "outfit_formula": null,
+      "qc": {
+        "muse": "DAT",
+        "caption_qc": "PASS"
+      }
+    },
+    {
+      "code": "khanhlinh-2026-11-29-1",
+      "kol": "Khánh Linh",
+      "kol_id": "khanhlinh",
+      "page_id": "1494713677055605",
+      "slot": "07:15",
+      "format": "single",
+      "ratio": "4:5",
+      "render_round": 1,
+      "images": [
+        "1Nb6ohrLtDaHFwuxBb3KfHROQCfot_ANF"
+      ],
+      "local_files": [
+        "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\khanhlinh\\khanhlinh-1795925314247.jpg"
+      ],
+      "size_bytes": 1168676,
+      "meta_cleaned": true,
+      "caption_final": "3 dòng chữa lành buổi tối trước khi ngủ\n\nSáng nay Khánh Linh ở Đà Lạt giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #khanhlinh #SongDep",
+      "first_comment": "",
+      "outfit_formula": null,
+      "qc": {
+        "muse": "DAT",
+        "caption_qc": "PASS"
+      }
+    },
+    {
+      "code": "minhthu-2026-11-29-1",
+      "kol": "Minh Thư",
+      "kol_id": "minhthu",
+      "page_id": null,
+      "slot": "07:45",
+      "format": "single",
+      "ratio": "4:5",
+      "render_round": 1,
+      "images": [
+        "1wrpnw5mYCDNAxw7_vlTcbXZA_gMGiqVD"
+      ],
+      "local_files": [
+        "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\minhthu\\minhthu-1795931924779.jpg"
+      ],
+      "size_bytes": 878744,
+      "meta_cleaned": true,
+      "caption_final": "Phối đồ công sở thanh lịch dưới 1 triệu\n\nSáng nay Minh Thư ở Hà Nội giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #minhthu #SongDep",
+      "first_comment": "",
+      "outfit_formula": null,
+      "qc": {
+        "muse": "DAT",
+        "caption_qc": "PASS"
+      }
+    },
+    {
+      "code": "tuanh-2026-11-29-1",
+      "kol": "Tú Anh",
+      "kol_id": "tuanh",
+      "page_id": null,
+      "slot": "11:15",
+      "format": "single",
+      "ratio": "4:5",
+      "render_round": 1,
+      "images": [
+        "1AWpIphGzF_rDElRLwRmL-BdGNGQlpr72"
+      ],
+      "local_files": [
+        "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\tuanh\\tuanh-1795930873379.jpg"
+      ],
+      "size_bytes": 1108390,
+      "meta_cleaned": true,
+      "caption_final": "Quán ngon địa phương dưới 50k đáng thử\n\nSáng nay Tú Anh ở Huế giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #tuanh #SongDep",
+      "first_comment": "",
+      "outfit_formula": null,
+      "qc": {
+        "muse": "DAT",
+        "caption_qc": "PASS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  // AI CORP OS hub — Worker riêng, chạy song song hub rapid-butterfly hiện có.
+  "name": "aicorp-hub",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aicorp-hub",
+      "database_id": "9b9039fc-57a8-4005-b795-5519f6f86f15",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Một cron duy nhất mỗi 5 phút; việc hằng ngày (06:00, 21:57 giờ VN) được hub tự kiểm và chạy đúng một lần.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "TG_CHAT_ID": "-1005600221025",
+    "DRIVE_ROOT": "AI-CORP",
+    // Telegram user id dạng số của Founder (không phải secret). Trống = mọi lần bấm nút bị từ chối.
+    "FOUNDER_TG_USER_ID": "",
+    // v0.2.3: set-webhook luôn trỏ về đây.
+    "HUB_PUBLIC_URL": "https://aicorp-hub.andybrandysuno.workers.dev"
+  },
+  "observability": { "enabled": true }
+}

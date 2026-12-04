@@ -1,0 +1,5 @@
+﻿- **task_id:** 20261130-dash-thong-ke-task-sheet-01
+- **state:** DELIVERED
+- **timestamp:** 2026-11-30T19:17:32.735+07:00
+- **progress:** Đã nối khối THỐNG KÊ TASK đọc trực tiếp từ tab TASK-LEDGER (1N4C9bRanOVTObk7V5EzmWnQb4Ipma3iczXjCOFg3m_Y) lên Dashboard Cloudflare (tổng theo trạng thái, quá hạn, DONE hôm nay/tuần, tỉ lệ đúng hạn, theo Owner, auto-refresh 5p, mỗi dòng bấm về Sheet). Đối chiếu 3 dòng mẫu: 20261130-goi-nhan-ban-tieu-de (DONE · Tiểu Đệ), 20261130-khavy-kit-outfit-moi-01 (DOING · Antigravity), 20261130-kol-figure-ngoai-co-01 (DELIVERED · Antigravity).
+- **deliverable:** https://rapid-butterfly-b9d2.andybrandysuno.workers.dev/

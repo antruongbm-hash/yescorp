@@ -1,0 +1,5 @@
+﻿- **task_id:** 20261130-foldermap-dang-ky-goi-nhan-ban
+- **state:** DONE
+- **timestamp:** 2026-11-30T19:17:32.735+07:00
+- **progress:** Đã đăng ký TIEU-DE-NHAN-BAN (15rDhiYQ9TpkeMadpsWjbMfm6ONTLdu-n) cùng toàn bộ cây con vào FOLDER-MAP.md + folder-map.json và hợp nhất KNOWLEDGE-MAP thành Mục 4.
+- **deliverable:** https://drive.google.com/file/d/1ftdHmASm0rxM3Q2g9m7A_XGNsxVcbn25/view

@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T20:30:00+07:00",
+  "sourceRefDir": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY",
+  "qualityGateNote": "Theo QUY-UOC-PHOI-HOP.md: Trâm Anh là pilot chuyển đổi chính; 9 KOL còn lại đã dựng sẵn hồ sơ, ảnh ref và tuyến nội dung để bật ngay khi đạt Quality Gate hoặc có lệnh trực tiếp từ Huynh Đài.",
+  "kols": [
+    {
+      "id": "tramanh",
+      "name": "Trâm Anh",
+      "city": "Hà Nội",
+      "niche": "Fitness · Wellness · Kỷ luật sáng",
+      "positioning": "Cô gái Hà Nội tập luyện thực tế, không màu mè — biến kỷ luật nhỏ mỗi sáng thành năng lượng sống khỏe.",
+      "refImage": "drive:1GV2QZxhxpIE70eat0tY9P2n2nvsb7Q9K",
+      "qualityGateStatus": "ACTIVE_LIVE",
+      "goldenHours": ["06:45", "20:15"],
+      "auraStyle": "realistic candid lifestyle photo of Vietnamese athletic woman matching master-v3 fair glowing skin with light freckles in Hanoi natural daylight, pastel athletic wear, no yellow tint, no vignette",
+      "contentPillars": [
+        "15 phút vận động buổi sáng tại nhà cho dân văn phòng",
+        "Bữa ăn thực tế & đồ tập đáng tiền (affiliate)",
+        "Tâm sự giữ kỷ luật những ngày lười nhất"
+      ]
+    },
+    {
+      "id": "khavy",
+      "name": "Khả Vy",
+      "city": "Sài Gòn",
+      "niche": "Flexible Girl · Uốn dẻo · Stretching & Pilates",
+      "positioning": "Cô gái Sài Gòn xinh đẹp có cơ thể dẻo dai ấn tượng, biến những bài uốn dẻo và giãn cơ thành nghệ thuật giữ dáng mỗi ngày.",
+      "refImage": "drive:1_2vQ9zVfF3S96cyDPSOR0PaqbcvxN56U",
+      "qualityGateStatus": "ACTIVE_LIVE",
+      "goldenHours": ["11:30", "21:00"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, gorgeous radiant young Vietnamese flexible girl doing graceful backbend stretching pose on yoga mat in sunlit modern Saigon studio, fitted pastel activewear, glowing clear skin, sharp natural facial beauty, no yellow tint, no vignette",
+      "contentPillars": [
+        "Thử thách uốn dẻo & mở lưng vai 5 phút mỗi ngày",
+        "Hành trình xoạc dọc & giữ cơ thể mềm dẻo không đau lưng",
+        "Đồ tập ôm dáng thoáng nhẹ & thảm tập chuẩn (affiliate)"
+      ]
+    },
+    {
+      "id": "khanhlinh",
+      "name": "Khánh Linh",
+      "city": "Đà Lạt",
+      "niche": "Thơ · Chữa lành · Nhịp sống chậm",
+      "positioning": "Người bạn dịu dàng giữa sương Đà Lạt, viết những dòng ngắn giúp người trẻ thở chậm lại.",
+      "refImage": "drive:1MCAmesRRAsGh-3Vb1j21TMoF9SYxIxk4",
+      "qualityGateStatus": "ACTIVE_LIVE",
+      "goldenHours": ["07:15", "22:00"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, warm friendly Vietnamese woman in Da Lat misty morning, cozy knit sweater, natural daylight, no yellow tint",
+      "contentPillars": [
+        "3 dòng chữa lành buổi tối trước khi ngủ",
+        "Góc trà ấm, sách hay & nhật ký Đà Lạt",
+        "Hỏi đáp tâm sự nhẹ nhàng cùng người theo dõi"
+      ]
+    },
+    {
+      "id": "giahan",
+      "name": "Gia Hân",
+      "city": "Sài Gòn",
+      "niche": "Gaming · Cosplay · Công nghệ",
+      "positioning": "Nữ gamer cá tính, review góc setup, đồ công nghệ và hóa thân nhân vật gần gũi.",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\KUTE FACE.png",
+      "qualityGateStatus": "READY_BY_QG",
+      "goldenHours": ["12:15", "21:30"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, cute expressive Vietnamese young woman in cozy modern gaming desk setup, clean natural ambient light, no yellow tint",
+      "contentPillars": [
+        "Góc bàn máy tính & mẹo setup gọn đẹp",
+        "Biến hình trang phục nhân vật cuối tuần",
+        "Review nhanh phụ kiện gaming/tai nghe giá hợp lý"
+      ]
+    },
+    {
+      "id": "minhthu",
+      "name": "Minh Thư",
+      "city": "Hà Nội",
+      "niche": "Quiet Luxury · Công sở · Tài chính cá nhân",
+      "positioning": "Chị gái công sở điềm tĩnh, chia sẻ gu ăn mặc tối giản và thói quen quản lý tiền thông minh.",
+      "refImage": "drive:1ciU0jUw9Lz-kBFNqMqxHhuG4xj5MuLMf",
+      "qualityGateStatus": "ACTIVE_LIVE",
+      "goldenHours": ["07:45", "20:45"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, elegant poised Vietnamese businesswoman in tailored neutral blazer, modern Hanoi cafe, crisp natural daylight, no yellow tint",
+      "contentPillars": [
+        "Phối đồ công sở thanh lịch dưới 1 triệu",
+        "Thói quen chi tiêu & tiết kiệm cho người đi làm",
+        "Bài học giao tiếp tinh tế nơi công sở"
+      ]
+    },
+    {
+      "id": "ngochan",
+      "name": "Ngọc Hân",
+      "city": "Sài Gòn",
+      "niche": "Retro Hong Kong · Cà phê · Phim ảnh",
+      "positioning": "Nàng thơ hoài niệm góc phố cũ, kể chuyện phim hay và những quán cà phê có gu.",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\HONGKONG +.png",
+      "qualityGateStatus": "READY_BY_QG",
+      "goldenHours": ["09:00", "21:45"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, classic retro Hong Kong inspired Vietnamese woman in vintage street cafe, crisp film-like clarity without heavy yellow cast",
+      "contentPillars": [
+        "1 bộ phim cũ đáng xem lại cuối tuần",
+        "Góc cà phê ẩn mình giữa lòng Sài Gòn",
+        "Gu ăn mặc retro thanh lịch dễ ứng dụng"
+      ]
+    },
+    {
+      "id": "baochau",
+      "name": "Bảo Châu",
+      "city": "Đà Nẵng",
+      "niche": "Trưởng thành · Tâm lý · Gia đình",
+      "positioning": "Người phụ nữ mặn mà sâu sắc, chia sẻ góc nhìn thực tế về tình cảm, hôn nhân và bình yên nội tâm.",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\MAN MA.png",
+      "qualityGateStatus": "READY_BY_QG",
+      "goldenHours": ["08:15", "22:15"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, mature graceful Vietnamese woman in relaxed linen dress near Da Nang coastal terrace, soft natural light, no yellow tint",
+      "contentPillars": [
+        "Ranh giới lành mạnh trong các mối quan hệ",
+        "Chuyện nhà cửa, chăm con & giữ mình không kiệt sức",
+        "Câu hỏi mở cuối ngày về sự trưởng thành"
+      ]
+    },
+    {
+      "id": "thaonhi",
+      "name": "Thảo Nhi",
+      "city": "Hà Nội",
+      "niche": "Skincare tối giản · Sống sạch",
+      "positioning": "Cô em gái nhẹ nhàng hướng dẫn chăm da ít bước, ít tốn kém nhưng bền vững.",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\THON QUE BABY.png",
+      "qualityGateStatus": "READY_BY_QG",
+      "goldenHours": ["07:00", "20:00"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, slender natural Vietnamese young woman with fresh bare skin in bright clean bathroom/bedroom light, minimalist outfit, no yellow tint",
+      "contentPillars": [
+        "Chu trình dưỡng da 3 bước buổi sáng/tối",
+        "Đọc bảng thành phần mỹ phẩm bình dân",
+        "Thói quen uống nước & ngủ sớm cải thiện da"
+      ]
+    },
+    {
+      "id": "tuanh",
+      "name": "Tú Anh",
+      "city": "Huế",
+      "niche": "Du lịch · Ẩm thực địa phương · Trải nghiệm",
+      "positioning": "Cô gái tóc xoăn hay đi đây đó, ghi lại món ngon bản địa và những cung đường bình dị.",
+      "refImage": "drive:1tJtR-97BnzP-8JphZ3reoyyagaJPs7RZ",
+      "qualityGateStatus": "ACTIVE_LIVE",
+      "goldenHours": ["11:15", "19:45"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, charming curvy Vietnamese woman with voluminous natural curly dark hair, fuller bust and soft feminine silhouette, dimple smile, wearing fitted scoop-neck top at a local Vietnamese street food stall, natural daylight, no yellow tint",
+      "contentPillars": [
+        "Quán ngon địa phương dưới 50k đáng thử",
+        "Lịch trình đi trốn 2 ngày 1 đêm tiết kiệm",
+        "Mẹo chụp ảnh du lịch bằng điện thoại"
+      ]
+    },
+    {
+      "id": "phuonguyen",
+      "name": "Phương Uyên",
+      "city": "Sài Gòn",
+      "niche": "Modern Lifestyle · Tiếng Anh giao tiếp · Career",
+      "positioning": "Cô gái hiện đại nói tiếng Anh tự nhiên, chia sẻ mẹo học ngoại ngữ và làm việc từ xa.",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\TÂY1.png",
+      "qualityGateStatus": "READY_BY_QG",
+      "goldenHours": ["08:30", "20:30"],
+      "auraStyle": "realistic candid iPhone 9:16 photo, modern confident Vietnamese woman with sharp international features working with laptop in bright coworking space, natural light, no yellow tint",
+      "contentPillars": [
+        "3 mẫu câu tiếng Anh giao tiếp công việc dùng ngay",
+        "Một ngày làm việc từ xa & quản lý thời gian",
+        "Tư duy tự học kỹ năng mới mỗi tuần"
+      ]
+    }
+  ]
+}

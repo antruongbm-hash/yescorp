@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>data-story</title></head><body>
+<div id="stage"></div>
+<script type="application/json" id="content">/*CONTENT*/</script>
+<!--KIT-->
+<script>
+/* KHUNG: Câu chuyện số liệu — tiêu đề, 1–3 con số đếm lên, biểu đồ cột mọc, kết luận + nguồn */
+const { C, M, PORTRAIT, pal, st, tl } = K;
+const stats = (C.stats || []).slice(0, 3), bars = (C.chart || []).slice(0, 7);
+const S = K.plan([K.sceneLen(C.vo_title || C.title, 2.4), ...stats.map(s => K.sceneLen(s.vo || `${s.value}${s.unit || ''} ${s.label}`, 2.2)), ...(bars.length ? [K.sceneLen(C.vo_chart || C.chart_title || '', 3.4)] : []), K.sceneLen(C.vo_end || C.conclusion || '', 2.6)]);
+K.ambient(st, [pal.primary, pal.accent], 4);
+// lưới nền chuyển động nhẹ
+const grid = K.el('div', 'layer', '', st, { backgroundImage: `linear-gradient(${pal.text}11 1px, transparent 1px), linear-gradient(90deg, ${pal.text}11 1px, transparent 1px)`, backgroundSize: `${8 * M}px ${8 * M}px` });
+tl.fromTo(grid, { backgroundPosition: '0px 0px' }, { backgroundPosition: `${16 * M}px ${16 * M}px`, duration: K.total, ease: 'none' }, 0);
+const src = K.el('div', '', C.source ? 'Nguồn: ' + K.esc(C.source) : '', st, { position: 'absolute', left: 5 * M + 'px', bottom: 4 * M + 'px', fontSize: 2.6 * M + 'px', opacity: .6 });
+// TIÊU ĐỀ
+const t0 = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px` });
+const kick = K.el('div', 'chip', `${K.icon('chart', pal.bg)}<span>${K.esc(C.kicker || 'Số liệu')}</span>`, t0, { background: pal.accent, color: pal.bg, fontSize: 3.6 * M + 'px', marginBottom: 3 * M + 'px' });
+const tt = K.el('div', 'brandmark', '', t0, { fontSize: (PORTRAIT ? 9 : 8.5) * M + 'px', lineHeight: 1.05, maxWidth: '88%' });
+tl.from(kick, { y: -6 * M, opacity: 0, duration: .7 }, S[0].at + .05); K.wordsIn(tt, C.title || '', S[0].at + .25);
+tl.to(t0, { opacity: 0, y: -6 * M, duration: .35, ease: 'power3.in' }, S[0].at + S[0].len - .35);
+K.vo(S[0].at + .2, C.vo_title || C.title); K.sfx(S[0].at + .05, 'whoosh');
+// CON SỐ
+stats.forEach((s, i) => { const sc = S[1 + i];
+  const b = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px` });
+  const n = K.el('div', 'brandmark', '0', b, { fontSize: (PORTRAIT ? 28 : 26) * M + 'px', lineHeight: .95, color: i % 2 ? pal.accent : pal.text, fontVariantNumeric: 'tabular-nums' });
+  const lab = K.el('div', '', K.esc(s.label || ''), b, { fontSize: (PORTRAIT ? 5.2 : 4.6) * M + 'px', fontWeight: 600, marginTop: 2 * M + 'px', maxWidth: '80%', opacity: .9 });
+  const line = K.el('div', '', '', b, { width: 30 * M + 'px', height: .6 * M + 'px', background: pal.primary, marginTop: 3 * M + 'px', transformOrigin: 'center' });
+  const val = +String(s.value).replace(/[^\d.\-]/g, '') || 0, dec = (String(s.value).split('.')[1] || '').length, unit = s.unit || '';
+  const o = { v: 0 }; tl.set(b, { opacity: 0 }, 0); tl.set(b, { opacity: 1 }, sc.at);
+  tl.to(o, { v: val, duration: Math.min(1.6, sc.len * .6), ease: 'power2.out', onUpdate: () => { n.textContent = o.v.toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + unit; } }, sc.at + .1);
+  tl.set(o, { v: 0 }, 0); tl.from(n, { scale: .6, duration: .9, ease: 'back.out(1.6)' }, sc.at + .05);
+  tl.from(lab, { opacity: 0, y: 3 * M, duration: .6 }, sc.at + .5); tl.from(line, { scaleX: 0, duration: .8 }, sc.at + .4);
+  tl.to(b, { opacity: 0, scale: .92, duration: .3, ease: 'power2.in' }, sc.at + sc.len - .3);
+  K.vo(sc.at + .15, s.vo || `${s.value}${unit} ${s.label || ''}`); K.sfx(sc.at + .1, 'riser'); K.sfx(sc.at + Math.min(1.6, sc.len * .6), 'ding');
+});
+// BIỂU ĐỒ
+if (bars.length) { const sc = S[1 + stats.length];
+  const b = K.el('div', 'layer', '', st, { display: 'flex', flexDirection: 'column', padding: `${10 * M}px ${8 * M}px ${12 * M}px` });
+  const ct = K.el('div', 'brandmark', '', b, { fontSize: (PORTRAIT ? 6 : 5) * M + 'px', marginBottom: 4 * M + 'px' });
+  const area = K.el('div', '', '', b, { flex: 1, display: 'flex', alignItems: 'flex-end', gap: 3 * M + 'px', borderBottom: `${.3 * M}px solid ${pal.text}55` });
+  const mx = Math.max(...bars.map(x => +x.value || 0), 1);
+  tl.set(b, { opacity: 0 }, 0); tl.set(b, { opacity: 1 }, sc.at); K.wordsIn(ct, C.chart_title || '', sc.at + .05);
+  bars.forEach((x, k) => { const col = K.el('div', '', '', area, { flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: '100%' });
+    const v = K.el('div', 'brandmark', K.esc(String(x.value) + (x.unit || C.chart_unit || '')), col, { fontSize: 3.6 * M + 'px', marginBottom: M + 'px' });
+    const bar = K.el('div', '', '', col, { width: '100%', height: ((+x.value || 0) / mx * 78) + '%', borderRadius: `${1.5 * M}px ${1.5 * M}px 0 0`, background: k === bars.length - 1 || x.highlight ? pal.accent : pal.primary, transformOrigin: 'bottom' });
+    const l = K.el('div', '', K.esc(x.label || ''), col, { position: 'absolute', transform: `translateY(${4 * M}px)`, fontSize: 3 * M + 'px', fontWeight: 600, opacity: .8, bottom: 8 * M + 'px', display: 'none' });
+    const lb = K.el('div', '', K.esc(x.label || ''), col, { fontSize: 3 * M + 'px', fontWeight: 600, opacity: .85, marginTop: 1.2 * M + 'px', whiteSpace: 'nowrap', marginBottom: -5 * M + 'px', height: 4 * M + 'px' });
+    tl.from(bar, { scaleY: 0, duration: .9, ease: 'expo.out' }, sc.at + .4 + k * .12); tl.from(v, { opacity: 0, y: 2 * M, duration: .5 }, sc.at + .8 + k * .12); K.sfx(sc.at + .4 + k * .12, 'click'); });
+  tl.to(b, { opacity: 0, duration: .25 }, sc.at + sc.len - .15);
+  K.vo(sc.at + .2, C.vo_chart || C.chart_title || ''); }
+// KẾT LUẬN
+const end = S[S.length - 1];
+const e = K.el('div', 'layer center', '', st, { padding: `0 ${9 * M}px` });
+const et = K.el('div', 'brandmark', '', e, { fontSize: (PORTRAIT ? 7.5 : 7) * M + 'px', lineHeight: 1.08, maxWidth: '88%' });
+const eb = K.el('div', 'brandmark', K.esc(C.brand || ''), e, { fontSize: 3.6 * M + 'px', letterSpacing: '.25em', textTransform: 'uppercase', color: pal.accent, marginTop: 4 * M + 'px' });
+tl.set(e, { opacity: 0 }, 0); tl.set(e, { opacity: 1 }, end.at);
+K.wordsIn(et, C.conclusion || '', end.at + .05); tl.from(eb, { opacity: 0, letterSpacing: '.8em', duration: 1.1 }, end.at + .6);
+K.vo(end.at + .15, C.vo_end || C.conclusion || ''); K.sfx(end.at, 'swoosh');
+K.finish();
+</script>
+</body></html>

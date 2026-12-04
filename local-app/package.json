@@ -1,0 +1,23 @@
+{
+  "name": "ai-corp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A.I CORP — văn phòng AI sản xuất video (Engine + App). Không có thư viện ngoài, chỉ cần Node >= 22.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "engine": "node engine/engine.mjs",
+    "digest": "node engine/aicorp-cli.mjs digest",
+    "pull": "node engine/aicorp-cli.mjs pull",
+    "board": "node engine/aicorp-cli.mjs board",
+    "app": "node engine/aicorp-cli.mjs serve",
+    "bot": "node engine/thu-ky-oh-yes-bot.mjs listen",
+    "qc": "node engine/caption-qc.mjs",
+    "manifest": "node engine/aicorp-cli.mjs manifest",
+    "knowledge": "node engine/knowledge-sync.mjs",
+    "folder-map": "node engine/folder-map-admin.mjs",
+    "q6-feed": "node engine/q6-macro-feed.mjs",
+    "q6-sim": "node engine/q6-ecosystem-sim.mjs",
+    "auto-run": "node engine/auto-task-runner.mjs"
+  }
+}

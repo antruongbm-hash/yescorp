@@ -1,0 +1,236 @@
+{
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T05:58:46.233Z",
+  "activeKolCount": 5,
+  "totalPosts": 10,
+  "qcPassed": 10,
+  "targetPhotos": 5,
+  "photosGenerated": 5,
+  "snapgenErrors": [],
+  "statusSummary": {
+    "doing": [
+      "Duy trì sản xuất & QC cho 5 KOL thử nghiệm (Trâm Anh, Khả Vy, Khánh Linh, Minh Thư, Tú Anh)",
+      "Order 2026-11-29: 10 bài (2 bài/KOL), 10/10 caption đạt PASS (>=80/100), 5/5 ảnh Snapgen mới đã xóa metadata"
+    ],
+    "stuck": [
+      "Auto-post Fanpage Meta/IG/TikTok chưa có token page live (chờ nạp hoặc duyệt tay)",
+      "Google Drive CLI (`gdrive`) đang cần xác thực lại phiên đăng nhập trên máy chủ"
+    ],
+    "waitingDecision": [
+      "Các anh QC duyệt bộ ảnh mới vừa đẩy lên room Telegram \"Thư Ký Oh Yes\"",
+      "Chốt khung giờ chạy tự động daily (đề xuất 06:00 sáng Antigravity xuất ảnh+QC, 06:30 Muse duyệt nội dung, 07:00 nộp Order)"
+    ]
+  },
+  "posts": [
+    {
+      "id": "tramanh-2026-11-29-1",
+      "kolId": "tramanh",
+      "kolName": "Trâm Anh",
+      "city": "Hà Nội",
+      "slot": "SÁNG",
+      "goldenHour": "06:45",
+      "pillar": "15 phút vận động buổi sáng tại nhà cho dân văn phòng",
+      "caption": "15 phút vận động buổi sáng tại nhà cho dân văn phòng\n\nSáng nay Trâm Anh ở Hà Nội giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #tramanh #SongDep",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "15 phút vận động buổi sáng tại nhà cho dân văn phòng, cozy minimalist cafe in Hà Nội, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\SPORTY NGĂM ĐEN.jpeg",
+      "generatedImagePath": "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\tramanh\\tramanh-1795925323845.jpg",
+      "metaCleaned": true,
+      "needsSnapgen": true,
+      "qcVerdict": "DAT",
+      "driveId": "1ZDYt1tChbeRqv6o9FgoToIg8rKi3l-sn"
+    },
+    {
+      "id": "tramanh-2026-11-29-2",
+      "kolId": "tramanh",
+      "kolName": "Trâm Anh",
+      "city": "Hà Nội",
+      "slot": "TỐI",
+      "goldenHour": "20:15",
+      "pillar": "Bữa ăn thực tế & đồ tập đáng tiền (affiliate)",
+      "caption": "Bữa ăn thực tế & đồ tập đáng tiền (affiliate)\n\nTối về Trâm Anh thường dành ít phút ghi lại một điều làm mình nhẹ lòng trong ngày. Chúc bạn tối nay ngủ thật sâu nhé.\n\n#ChuaLanh #tramanh #SayYes",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "Bữa ăn thực tế & đồ tập đáng tiền (affiliate), golden hour balcony in Hà Nội, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\SPORTY NGĂM ĐEN.jpeg",
+      "generatedImagePath": null,
+      "metaCleaned": false,
+      "needsSnapgen": false
+    },
+    {
+      "id": "khavy-2026-11-29-1",
+      "kolId": "khavy",
+      "kolName": "Khả Vy",
+      "city": "Sài Gòn",
+      "slot": "SÁNG",
+      "goldenHour": "11:30",
+      "pillar": "Thử thách uốn dẻo & mở lưng vai 5 phút mỗi ngày",
+      "caption": "Thử thách uốn dẻo & mở lưng vai 5 phút mỗi ngày\n\nSáng nay Khả Vy ở Sài Gòn giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #khavy #SongDep",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "graceful morning yoga stretching on mat by sunlit window in modern Saigon apartment, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\MAT XINh.png",
+      "generatedImagePath": "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\khavy\\khavy-1795931520032.jpg",
+      "metaCleaned": true,
+      "needsSnapgen": true,
+      "qcVerdict": "DAT",
+      "driveId": "149ZhbA6Ho4O1JZ8wWC-AqpfFSYVHv8Lu"
+    },
+    {
+      "id": "khavy-2026-11-29-2",
+      "kolId": "khavy",
+      "kolName": "Khả Vy",
+      "city": "Sài Gòn",
+      "slot": "TỐI",
+      "goldenHour": "21:00",
+      "pillar": "Hành trình xoạc dọc & giữ cơ thể mềm dẻo không đau lưng",
+      "caption": "Hành trình xoạc dọc & giữ cơ thể mềm dẻo không đau lưng\n\nTối về Khả Vy thường dành ít phút ghi lại một điều làm mình nhẹ lòng trong ngày. Chúc bạn tối nay ngủ thật sâu nhé.\n\n#ChuaLanh #khavy #SayYes",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "Hành trình xoạc dọc & giữ cơ thể mềm dẻo không đau lưng, golden hour balcony in Sài Gòn, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\MAT XINh.png",
+      "generatedImagePath": null,
+      "metaCleaned": false,
+      "needsSnapgen": false
+    },
+    {
+      "id": "khanhlinh-2026-11-29-1",
+      "kolId": "khanhlinh",
+      "kolName": "Khánh Linh",
+      "city": "Đà Lạt",
+      "slot": "SÁNG",
+      "goldenHour": "07:15",
+      "pillar": "3 dòng chữa lành buổi tối trước khi ngủ",
+      "caption": "3 dòng chữa lành buổi tối trước khi ngủ\n\nSáng nay Khánh Linh ở Đà Lạt giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #khanhlinh #SongDep",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "3 dòng chữa lành buổi tối trước khi ngủ, cozy minimalist cafe in Đà Lạt, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\TƯƠI THÂN THIỆN.png",
+      "generatedImagePath": "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\khanhlinh\\khanhlinh-1795925314247.jpg",
+      "metaCleaned": true,
+      "needsSnapgen": true,
+      "qcVerdict": "DAT",
+      "driveId": "1Nb6ohrLtDaHFwuxBb3KfHROQCfot_ANF"
+    },
+    {
+      "id": "khanhlinh-2026-11-29-2",
+      "kolId": "khanhlinh",
+      "kolName": "Khánh Linh",
+      "city": "Đà Lạt",
+      "slot": "TỐI",
+      "goldenHour": "22:00",
+      "pillar": "Góc trà ấm, sách hay & nhật ký Đà Lạt",
+      "caption": "Góc trà ấm, sách hay & nhật ký Đà Lạt\n\nTối về Khánh Linh thường dành ít phút ghi lại một điều làm mình nhẹ lòng trong ngày. Chúc bạn tối nay ngủ thật sâu nhé.\n\n#ChuaLanh #khanhlinh #SayYes",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "Góc trà ấm, sách hay & nhật ký Đà Lạt, calm night lifestyle setup in Đà Lạt, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\TƯƠI THÂN THIỆN.png",
+      "generatedImagePath": null,
+      "metaCleaned": false,
+      "needsSnapgen": false
+    },
+    {
+      "id": "minhthu-2026-11-29-1",
+      "kolId": "minhthu",
+      "kolName": "Minh Thư",
+      "city": "Hà Nội",
+      "slot": "SÁNG",
+      "goldenHour": "07:45",
+      "pillar": "Phối đồ công sở thanh lịch dưới 1 triệu",
+      "caption": "Phối đồ công sở thanh lịch dưới 1 triệu\n\nSáng nay Minh Thư ở Hà Nội giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #minhthu #SongDep",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "elegant tailored neutral blazer at a bright minimalist Hanoi morning cafe, authentic candid lifestyle moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\SANG CHANH.png",
+      "generatedImagePath": "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\minhthu\\minhthu-1795931924779.jpg",
+      "metaCleaned": true,
+      "needsSnapgen": true,
+      "qcVerdict": "DAT",
+      "driveId": "1wrpnw5mYCDNAxw7_vlTcbXZA_gMGiqVD"
+    },
+    {
+      "id": "minhthu-2026-11-29-2",
+      "kolId": "minhthu",
+      "kolName": "Minh Thư",
+      "city": "Hà Nội",
+      "slot": "TỐI",
+      "goldenHour": "20:45",
+      "pillar": "Thói quen chi tiêu & tiết kiệm cho người đi làm",
+      "caption": "Thói quen chi tiêu & tiết kiệm cho người đi làm\n\nTối về Minh Thư thường dành ít phút ghi lại một điều làm mình nhẹ lòng trong ngày. Chúc bạn tối nay ngủ thật sâu nhé.\n\n#ChuaLanh #minhthu #SayYes",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "Thói quen chi tiêu & tiết kiệm cho người đi làm, golden hour balcony in Hà Nội, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\SANG CHANH.png",
+      "generatedImagePath": null,
+      "metaCleaned": false,
+      "needsSnapgen": false
+    },
+    {
+      "id": "tuanh-2026-11-29-1",
+      "kolId": "tuanh",
+      "kolName": "Tú Anh",
+      "city": "Huế",
+      "slot": "SÁNG",
+      "goldenHour": "11:15",
+      "pillar": "Quán ngon địa phương dưới 50k đáng thử",
+      "caption": "Quán ngon địa phương dưới 50k đáng thử\n\nSáng nay Tú Anh ở Huế giữ thói quen nhỏ 15 phút trước khi bắt đầu công việc. Không cần hoàn hảo ngay, chỉ cần đều đặn hơn hôm qua một chút.\n\n#SayYes #tuanh #SongDep",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "Quán ngon địa phương dưới 50k đáng thử, cozy minimalist cafe in Huế, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\TÓC XOĂN THU HÚT.png",
+      "generatedImagePath": "C:\\Users\\andyv\\AI-CORP\\AI-AGENCY-HQ\\Phong-AURA-Studio\\OUTBOX\\kol-photos\\tuanh\\tuanh-1795930873379.jpg",
+      "metaCleaned": true,
+      "needsSnapgen": true,
+      "qcVerdict": "DAT",
+      "driveId": "1AWpIphGzF_rDElRLwRmL-BdGNGQlpr72"
+    },
+    {
+      "id": "tuanh-2026-11-29-2",
+      "kolId": "tuanh",
+      "kolName": "Tú Anh",
+      "city": "Huế",
+      "slot": "TỐI",
+      "goldenHour": "19:45",
+      "pillar": "Lịch trình đi trốn 2 ngày 1 đêm tiết kiệm",
+      "caption": "Lịch trình đi trốn 2 ngày 1 đêm tiết kiệm\n\nTối về Tú Anh thường dành ít phút ghi lại một điều làm mình nhẹ lòng trong ngày. Chúc bạn tối nay ngủ thật sâu nhé.\n\n#ChuaLanh #tuanh #SayYes",
+      "captionQc": {
+        "status": "PASS",
+        "score": 100,
+        "warnings": []
+      },
+      "photoPrompt": "Lịch trình đi trốn 2 ngày 1 đêm tiết kiệm, calm night lifestyle setup in Huế, authentic candid moment",
+      "refImage": "C:\\Users\\andyv\\OneDrive\\Máy tính\\IDEA\\KOL KEY\\TÓC XOĂN THU HÚT.png",
+      "generatedImagePath": null,
+      "metaCleaned": false,
+      "needsSnapgen": false
+    }
+  ]
+}

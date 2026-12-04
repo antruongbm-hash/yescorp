@@ -1,0 +1,5 @@
+- **task_id:** 20261130-kol-figure-ngoai-co-01
+- **state:** DOING
+- **timestamp:** 2026-11-30T18:10:03.345+07:00
+- **progress:** Bắt đầu nghiên cứu & sản xuất 3 Option Character Sheet + 3 Lifestyle KOL figure ngoại cỡ (cup E/F) + Vision QC khóa tỉ lệ.
+- **deliverable:** -

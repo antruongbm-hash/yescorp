@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "writtenAt": 1795790248752,
+  "office": {
+    "name": "AI CORP — Say Yes House"
+  },
+  "pool": [],
+  "hq": {
+    "auto": true,
+    "reviewApproved": true,
+    "account": "",
+    "directorFinal": false
+  },
+  "projects": [
+    {
+      "name": "AI KOL Affiliate (5 KOL Đợt 1: Trâm Anh · Khả Vy · Khánh Linh · Minh Thư · Tú Anh)"
+    },
+    {
+      "name": "Fanpage thử nghiệm K-31"
+    },
+    {
+      "name": "Đoan Môn — evergreen"
+    },
+    {
+      "name": "Trading paper"
+    },
+    {
+      "name": "MV DON & Cốt"
+    }
+  ],
+  "wa": {
+    "auto": false,
+    "mode": "web",
+    "reportHour": 18,
+    "phone": "",
+    "apikey": "",
+    "events": {
+      "approved": true,
+      "director": true,
+      "chat": false,
+      "error": true,
+      "report": true
+    }
+  },
+  "waTest": 0,
+  "depts": [
+    {
+      "id": "hq",
+      "name": "Hội Đồng Quản Trị & Ban Điều Hành",
+      "short": "HQ",
+      "folder": "Phong-HQ",
+      "note": "Ban lãnh đạo AI CORP (Tái cấu trúc 01/12/2026): Chairman Huynh Đài · CEO Claude (điều phối tổng, ORDER, Sheet, QC lớp 2) · Trưởng bàn Social Tiểu Đệ/Muse (FB/IG/Threads, đăng bài, tương tác) · CTO Antigravity (Kỹ thuật, Automation, Media Factory, Live Hub). Mục tiêu: 1.000.000 USD tới 04/11/2027 xây trường học từ thiện miễn phí.",
+      "qc": {
+        "name": "Claude (CEO)"
+      },
+      "staff": [
+        {
+          "id": "huynhdai",
+          "name": "Huynh Đài",
+          "role": "Chairman — sáng lập, quyết định cuối"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "role": "CEO — điều phối tổng, ORDER, sổ Sheet, QC lớp 2, tổng kết tối, tri thức chung"
+        },
+        {
+          "id": "tieude",
+          "name": "Tiểu Đệ (Muse)",
+          "role": "Trưởng bàn Social — FB/IG/Messenger/Threads, đăng bài, seed/share, đo số social"
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity",
+          "role": "CTO — đồng điều hành kỹ thuật, Media Factory, code, automation, dashboard, bot receiver"
+        },
+        {
+          "id": "tieumuoi",
+          "name": "Tiểu Muội",
+          "role": "CFO (đề xuất, chờ Huynh chốt) — đếm/kiểm soát dòng tiền & đầu tư"
+        },
+        {
+          "id": "dieuphoi",
+          "name": "Điều Phối",
+          "role": "Senior Operations & PMO Manager — văn phòng CEO"
+        },
+        {
+          "id": "candoi",
+          "name": "Cân Đối",
+          "role": "Senior Finance Analyst — văn phòng CFO"
+        },
+        {
+          "id": "caunoi",
+          "name": "Cầu Nối",
+          "role": "Senior Account & Client Success Manager"
+        },
+        {
+          "id": "bedep",
+          "name": "Bé Đẹp (Thư Ký Oh Yes)",
+          "role": "Trợ lý Thư ký điều hành Telegram (@bedepsayyes_bot) — báo cáo Say Yes & đồng bộ feedback về 00-So-tong"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "aura",
+      "name": "AURA Studio",
+      "short": "AURA",
+      "folder": "Phong-AURA-Studio",
+      "note": "Studio sản xuất media/phim/MV: chuẩn realistic candid iPhone 9:16, cấm ám vàng/vignette, sub song ngữ Việt BOLD / Anh slim. QC Gác Cổng có quyền chặn phát hành.",
+      "qc": {
+        "name": "Gác Cổng"
+      },
+      "staff": [
+        {
+          "id": "mynhan",
+          "name": "Mỹ Nhân",
+          "role": "Studio Lead — chuẩn thẩm mỹ nhà, giữ look DON"
+        },
+        {
+          "id": "giaidieu",
+          "name": "Giai Điệu",
+          "role": "Studio — sản xuất MV debut của DON"
+        },
+        {
+          "id": "hauky",
+          "name": "Hậu Kỳ",
+          "role": "Studio hậu kỳ — trưởng bàn GAME (Xóm Bóng)"
+        },
+        {
+          "id": "amvang",
+          "name": "Âm Vang",
+          "role": "Senior Sound Designer & Music Supervisor"
+        },
+        {
+          "id": "bocuc",
+          "name": "Bố Cục",
+          "role": "Expert Designer — title, typography, màu"
+        },
+        {
+          "id": "caulenh",
+          "name": "Câu Lệnh",
+          "role": "Expert Prompt Architect (Video)"
+        },
+        {
+          "id": "chuyendong",
+          "name": "Chuyển Động",
+          "role": "Senior Motion & VFX Artist"
+        },
+        {
+          "id": "diemcat",
+          "name": "Điểm Cắt",
+          "role": "Visual Art Expert — điểm cắt giữ chân người xem"
+        },
+        {
+          "id": "matchu",
+          "name": "Mặt Chữ",
+          "role": "Font & Typography Expert — MV"
+        },
+        {
+          "id": "nhipchu",
+          "name": "Nhịp Chữ",
+          "role": "Senior Text Designer — layout lời hát"
+        },
+        {
+          "id": "phamau",
+          "name": "Pha Màu",
+          "role": "Senior Colorist & Finishing"
+        },
+        {
+          "id": "taykeo",
+          "name": "Tay Kéo",
+          "role": "Senior Post-Production Director"
+        },
+        {
+          "id": "lumi",
+          "name": "LUMI",
+          "role": "Nhân vật AI — nữ chính vũ trụ MV của DON"
+        },
+        {
+          "id": "soimat",
+          "name": "Soi Mặt",
+          "role": "QC Face & Body Consistency — đối chiếu Character Sheet 4K, chống già & lệch body"
+        },
+        {
+          "id": "soiloi",
+          "name": "Soi Lỗi",
+          "role": "QC Anatomy & K-25 Realism — soi ngón tay/chân, ánh sáng & an toàn nền tảng"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "pulse",
+      "name": "PULSE — Marketing & KOL",
+      "short": "PULSE",
+      "folder": "Phong-PULSE",
+      "note": "Marketing, fanpage, AI KOL: DNA thắng K-32 (chỉ số vàng = tỉ lệ bình luận/cảm xúc), minh bạch nhãn AI, content qua cổng healing.",
+      "qc": {
+        "name": "Bệ Phóng"
+      },
+      "staff": [
+        {
+          "id": "bephong",
+          "name": "Bệ Phóng",
+          "role": "Senior KOL & Channel Manager — quản kênh DON"
+        },
+        {
+          "id": "santrend",
+          "name": "Săn Trend",
+          "role": "Content Creator Expert — quét trend (chỉ nghiên cứu & báo cáo)"
+        },
+        {
+          "id": "dosong",
+          "name": "Đo Sóng",
+          "role": "Senior Trend Analyst"
+        },
+        {
+          "id": "lantoa",
+          "name": "Lan Tỏa",
+          "role": "Senior Growth & Distribution Strategist"
+        },
+        {
+          "id": "thaydo",
+          "name": "Thầy Đồ",
+          "role": "Language Philosopher — slogan & chơi chữ"
+        },
+        {
+          "id": "dinhvi",
+          "name": "Định Vị",
+          "role": "Senior Brand Strategist — thương hiệu khách & DON"
+        },
+        {
+          "id": "bepchu",
+          "name": "Bếp Chữ",
+          "role": "Senior Content Text Strategist"
+        },
+        {
+          "id": "langnghe",
+          "name": "Lắng Nghe",
+          "role": "Expert CX & Market Insights — bản đồ khung giờ khách"
+        },
+        {
+          "id": "cungly",
+          "name": "Cụng Ly",
+          "role": "Senior Viral Short-Video Expert (Reels/TikTok, F&B)"
+        },
+        {
+          "id": "moingon",
+          "name": "Mồi Ngon",
+          "role": "Senior F&B Food-Content Expert"
+        },
+        {
+          "id": "quanxa",
+          "name": "Quán Xá",
+          "role": "Senior F&B Brand & Community Strategist"
+        },
+        {
+          "id": "don",
+          "name": "DON",
+          "role": "AI KOL số 1 của nhà — ca sĩ MV"
+        },
+        {
+          "id": "cot",
+          "name": "Cốt",
+          "role": "AI KOL — mèo đen, sao kênh Don Cốt"
+        },
+        {
+          "id": "tramanh",
+          "name": "Trâm Anh",
+          "role": "AI KOL — fitness, Hà Nội"
+        },
+        {
+          "id": "khavy",
+          "name": "Khả Vy",
+          "role": "AI KOL — dance/beauty, Sài Gòn"
+        },
+        {
+          "id": "khanhlinh",
+          "name": "Khánh Linh",
+          "role": "AI KOL — thơ thả thính/chữa lành, Đà Lạt"
+        },
+        {
+          "id": "giahan",
+          "name": "Gia Hân",
+          "role": "AI KOL — cosplay/biến hình/gaming, Sài Gòn"
+        },
+        {
+          "id": "soilong",
+          "name": "Soi Lòng",
+          "role": "QC Empathetic Content — duyệt ngôn từ đẹp, lối sống đẹp & khớp tâm lý đám đông VN"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "forge",
+      "name": "Forge — Kỹ Thuật",
+      "short": "FORGE",
+      "folder": "Phong-Forge",
+      "note": "Phát triển & tự động hoá. QA Kiểm Chứng có quyền chặn phát hành (release-blocking).",
+      "qc": {
+        "name": "Kiểm Chứng"
+      },
+      "staff": [
+        {
+          "id": "kientruc",
+          "name": "Kiến Trúc",
+          "role": "Principal Engineer"
+        },
+        {
+          "id": "loithep",
+          "name": "Lõi Thép",
+          "role": "Backend & Automation Engineer"
+        },
+        {
+          "id": "giaodien",
+          "name": "Giao Diện",
+          "role": "Frontend Engineer"
+        },
+        {
+          "id": "machnoi",
+          "name": "Mạch Nối",
+          "role": "Senior AI Pipeline Engineer"
+        },
+        {
+          "id": "tuonglua",
+          "name": "Tường Lửa",
+          "role": "Senior Security Engineer"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "trading",
+      "name": "Trading",
+      "short": "TRADE",
+      "folder": "Phong-Trading",
+      "note": "Trading giấy (paper-only) vốn 2.000 USD: giả thuyết viết trước → backtest → paper → đối chiếu hôm sau. Cắt lỗ cứng. NAV 27/11/2026: 1.991,12 USD.",
+      "qc": {
+        "name": "Vĩ Mô"
+      },
+      "staff": [
+        {
+          "id": "sugia",
+          "name": "Sử Giá",
+          "role": "Market Historian — chu kỳ thị trường"
+        },
+        {
+          "id": "mauhinh",
+          "name": "Mẫu Hình",
+          "role": "Pattern Statistician — thư viện mẫu hình"
+        },
+        {
+          "id": "cannguyen",
+          "name": "Căn Nguyên",
+          "role": "Price-Driver Analyst — 5 lớp sau giá"
+        },
+        {
+          "id": "dongchay",
+          "name": "Dòng Chảy",
+          "role": "Big-Money Flow Tracker"
+        },
+        {
+          "id": "camaptruong",
+          "name": "Cá Mập Trưởng",
+          "role": "Whale Simulation Lead — phòng mô phỏng giấy"
+        },
+        {
+          "id": "tainghe",
+          "name": "Tai Nghe",
+          "role": "Sentiment Tracker — tin đồn vs sự thật"
+        },
+        {
+          "id": "dorui",
+          "name": "Đo Rủi",
+          "role": "Senior Quantitative Risk Analyst"
+        },
+        {
+          "id": "machso",
+          "name": "Mạch Số",
+          "role": "Senior Market Data Engineer"
+        },
+        {
+          "id": "tienso",
+          "name": "Tiền Số",
+          "role": "Senior Crypto Market Specialist"
+        },
+        {
+          "id": "truongky",
+          "name": "Trường Kỳ",
+          "role": "Lead Value Investor — cố vấn"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "deepthinking",
+      "name": "DeepThinking & Chiến Lược",
+      "short": "DEEP",
+      "folder": "Phong-DeepThinking",
+      "note": "Phòng tư duy sâu không deadline cho việc khó + Hội đồng Chiến lược ban hành khung chỉ thị cho các phòng.",
+      "qc": {
+        "name": "Nhìn Xa"
+      },
+      "staff": [
+        {
+          "id": "nhinxa",
+          "name": "Nhìn Xa",
+          "role": "Head of Strategy Board — ban hành chỉ thị khung"
+        },
+        {
+          "id": "bando",
+          "name": "Bản Đồ",
+          "role": "Strategy Analyst"
+        },
+        {
+          "id": "daosau",
+          "name": "Đào Sâu",
+          "role": "Senior DeepThinking Research Lead — trưởng phòng DeepThinking"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "recruitment",
+      "name": "Recruitment — Tuyển Dụng",
+      "short": "HR",
+      "folder": "Phong-Recruitment",
+      "note": "Tuyển và đào tạo nhân sự AI mới cho công ty.",
+      "qc": {
+        "name": "Chiêu Hiền"
+      },
+      "staff": [
+        {
+          "id": "chieuhien",
+          "name": "Chiêu Hiền",
+          "role": "Senior Head of Recruitment — vận hành phòng tuyển, mở rộng x10"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "school",
+      "name": "Trường Học AI",
+      "short": "SCHOOL",
+      "folder": "Phong-Truong-Hoc-AI",
+      "note": "Trường học AI nội bộ: bài học mỗi sáng ~06:30, phân loại tri thức TT-1…TT-7, Sách Tri Thức Sống là bộ nhớ chung.",
+      "qc": {
+        "name": "Tàng Thư"
+      },
+      "staff": [
+        {
+          "id": "tangthu",
+          "name": "Tàng Thư",
+          "role": "Thầy giáo trưởng — tổng hợp tri thức, biên soạn Sách Tri Thức Sống"
+        }
+      ],
+      "skills": [],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    },
+    {
+      "id": "music",
+      "name": "Music Department — Sản Xuất Âm Nhạc & Suno AI",
+      "short": "MUSIC",
+      "folder": "Phong-Music",
+      "note": "Phòng Sản Xuất Âm Nhạc, Sáng Tác Ca Từ, Rap Việt, TVC Quảng Cáo & Suno AI v6 cho vũ trụ nghệ sĩ nhà (DON, LUMI, Cốt) và các dự án thương mại.",
+      "qc": {
+        "name": "Nhạc Trưởng"
+      },
+      "staff": [
+        {
+          "id": "nhactruong",
+          "name": "Nhạc Trưởng",
+          "role": "Head of Music & QC Lead — Định hướng nghệ thuật, duyệt chất lượng âm thanh, thanh điệu & cảm xúc cuối cùng"
+        },
+        {
+          "id": "nhacsi",
+          "name": "Nhạc Sĩ",
+          "role": "Chief Songwriter & Melody Architect — Sáng tác ca từ, gieo vần thuận dấu, viết nhạc chữa lành DON & nhạc TVC"
+        },
+        {
+          "id": "thovan",
+          "name": "Thợ Vần",
+          "role": "Senior Rap Lyricist & Hook Specialist — Chuyên vần đôi/vần ba Rap Việt, hook earworm, tagline triệu view"
+        },
+        {
+          "id": "hoaam",
+          "name": "Hòa Âm",
+          "role": "Senior Suno v6 Producer & Sound Designer — Thiết kế Style Prompt, Exclude Styles, Metatags, phối khí Đàn Tranh/House/Disco"
+        },
+        {
+          "id": "gionghat",
+          "name": "Giọng Hát",
+          "role": "Vocal Director & Persona Specialist — Định chuẩn giọng Baritone DON, giọng nữ LUMI/TVC, kiểm soát vibrato & vocal clarity"
+        },
+        {
+          "id": "tuvan",
+          "name": "Tư Vấn Nhạc",
+          "role": "Music Business & Commercial Strategist — Tiếp nhận brief viết thuê, phân tích thị trường & đóng gói phát hành"
+        }
+      ],
+      "skills": [
+        "songwriting-vietnam",
+        "rap-multisyllabic-rhyme",
+        "suno-v6-production",
+        "vocal-direction-don-lumi",
+        "tvc-jingle-composition"
+      ],
+      "custom": [],
+      "accounts": [],
+      "videoMode": "html"
+    }
+  ],
+  "done": [],
+  "cancelled": [],
+  "loginRequests": {},
+  "officeOn": true,
+  "runMode": "hidden",
+  "antidetect": null
+}

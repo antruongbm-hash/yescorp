@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>kinetic</title></head><body>
+<div id="stage"></div>
+<script type="application/json" id="content">/*CONTENT*/</script>
+<!--KIT-->
+<script>
+/* KHUNG: Chữ động (kinetic typography) — mỗi câu một kiểu chuyển động, nền đổi màu theo nhịp, chốt bằng logo */
+const { C, M, PORTRAIT, pal, st, tl } = K;
+const lines = (C.lines || []).slice(0, 10).map(l => typeof l === 'string' ? { text: l } : l);
+const S = K.plan([...lines.map(l => K.sceneLen(l.vo || l.text, 1.8)), K.sceneLen(C.vo_end || C.end || C.brand || '', 2.6)]);
+const bgs = [pal.bg, pal.primary, pal.bg, pal.accent];
+const inks = [pal.text, pal.text, pal.accent, pal.bg];
+const bg = K.el('div', 'layer', '', st, { background: pal.bg });
+K.ambient(st, [pal.primary, pal.accent], 4);
+const bar = K.el('div', '', '', st, { position: 'absolute', left: 0, bottom: 0, height: .8 * M + 'px', width: '100%', background: pal.accent, transformOrigin: 'left' });
+tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: K.total, ease: 'none' }, 0);
+const STY = ['rise', 'punch', 'type', 'wipe', 'tilt', 'stack'];
+lines.forEach((l, i) => {
+  const sc = S[i], style = l.style || STY[i % STY.length], b = bgs[i % bgs.length], ink = inks[i % inks.length];
+  tl.to(bg, { backgroundColor: b, duration: .5, ease: 'power2.inOut' }, sc.at - .1);
+  const box = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px` });
+  const t = K.el('div', 'brandmark', '', box, { color: ink, fontSize: (l.size || (K.words(l.text) <= 3 ? 21 : K.words(l.text) <= 6 ? 15 : 11)) * M * (PORTRAIT ? .95 : 1) + 'px', lineHeight: 1.02, maxWidth: '92%' });
+  const em = l.highlight ? String(l.highlight).toLowerCase() : '';
+  let parts;
+  if (style === 'type') { parts = K.splitChars(t, l.text); tl.from(parts, { opacity: 0, duration: .01, stagger: Math.min(.05, (sc.len * .5) / parts.length), ease: 'none' }, sc.at + .1);
+    const cur = K.el('span', '', '', t, { display: 'inline-block', width: .08 * M * 10 + 'px', height: '.9em', background: pal.accent, verticalAlign: 'middle', marginLeft: .5 * M + 'px' }); tl.fromTo(cur, { opacity: 1 }, { opacity: 0, duration: .25, repeat: Math.ceil(sc.len / .5), yoyo: true, ease: 'steps(1)' }, sc.at); K.sfx(sc.at + .1, 'typing'); }
+  else { parts = K.splitWords(t, l.text);
+    if (style === 'rise') tl.from(parts, { yPercent: 115, duration: .9, stagger: .08 }, sc.at + .05);
+    if (style === 'punch') tl.from(parts, { scale: 2.6, opacity: 0, duration: .6, stagger: .1, ease: 'back.out(2)' }, sc.at + .05);
+    if (style === 'wipe') { tl.from(parts, { xPercent: -105, duration: .8, stagger: .06 }, sc.at + .05); const sw = K.el('div', '', '', box, { position: 'absolute', inset: 0, background: pal.accent, transformOrigin: 'left' }); tl.fromTo(sw, { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power3.in' }, sc.at - .05); tl.to(sw, { scaleX: 0, transformOrigin: 'right', duration: .35, ease: 'power3.out' }, sc.at + .3); }
+    if (style === 'tilt') tl.from(parts, { rotationX: -95, yPercent: 60, transformOrigin: '50% 100%', duration: .9, stagger: .07 }, sc.at + .05);
+    if (style === 'stack') tl.from(parts, { y: (k) => (k % 2 ? -1 : 1) * 30 * M, opacity: 0, duration: .8, stagger: .07, ease: 'expo.out' }, sc.at + .05);
+    K.sfx(sc.at + .02, style === 'punch' ? 'impact' : 'whoosh'); }
+  if (em) t.querySelectorAll('.word').forEach(w => { if (em.includes(w.textContent.toLowerCase().replace(/[.,!?]/g, ''))) Object.assign(w.style, { color: b === pal.accent ? pal.primary : b === pal.primary ? pal.accent : (ink === pal.accent ? pal.text : pal.accent) }); });
+  tl.fromTo(t, { scale: 1 }, { scale: 1.06, duration: sc.len, ease: 'none' }, sc.at);
+  tl.set(box, { opacity: 0 }, 0); tl.set(box, { opacity: 1 }, sc.at); tl.to(box, { opacity: 0, y: -4 * M, filter: 'blur(8px)', duration: .3, ease: 'power2.in' }, sc.at + sc.len - .3);
+  K.vo(sc.at + .12, l.vo || l.text);
+});
+const end = S[S.length - 1];
+tl.to(bg, { backgroundColor: pal.bg, duration: .5 }, end.at - .1);
+const endBox = K.el('div', 'layer center', '', st);
+const ring = K.el('div', '', '', endBox, { position: 'absolute', width: 60 * M + 'px', height: 60 * M + 'px', borderRadius: '50%', border: `${.6 * M}px solid ${pal.accent}` });
+const brand = K.el('div', 'brandmark', '', endBox, { fontSize: 14 * M + 'px', color: pal.text, lineHeight: 1 });
+const sub = K.el('div', '', K.esc(C.end || ''), endBox, { fontSize: 4.4 * M + 'px', fontWeight: 600, color: pal.accent, marginTop: 2.5 * M + 'px', maxWidth: '80%' });
+tl.set(endBox, { opacity: 0 }, 0); tl.set(endBox, { opacity: 1 }, end.at);
+tl.fromTo(ring, { scale: 0, opacity: 1 }, { scale: 1.4, opacity: 0, duration: 1.6, ease: 'expo.out' }, end.at);
+tl.from(K.splitChars(brand, C.brand || ''), { yPercent: 120, opacity: 0, stagger: .05, duration: .8, ease: 'back.out(1.8)' }, end.at + .1);
+tl.from(sub, { opacity: 0, y: 3 * M, duration: .8 }, end.at + .6);
+K.vo(end.at + .15, C.vo_end || C.end || ''); K.sfx(end.at, 'riser'); K.sfx(end.at + .5, 'ding');
+K.finish();
+</script>
+</body></html>

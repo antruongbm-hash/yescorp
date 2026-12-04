@@ -1,0 +1,5 @@
+- **task_id:** 20261130-build-folder-map-admin-01
+- **state:** ACKED
+- **timestamp:** 2026-11-30T01:37:40.428+07:00
+- **progress:** Antigravity đã nhận spec chính + Bổ sung ChatGPT (ID-first, lifecycle, Health index). Đang đọc spec và build Central Registry + scanner.
+- **deliverable:** -

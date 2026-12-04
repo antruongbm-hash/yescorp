@@ -1,0 +1,505 @@
+{
+  "office": {
+    "name": "ACE AI CORP",
+    "color": "#D6B37A",
+    "logo": "",
+    "mode": "dark",
+    "theme": "space",
+    "museUrl": "https://muse.ai/",
+    "created": 1795785198868,
+    "startHidden": true,
+    "profile": {
+      "legal": "Hệ Thống Điều Hành Đa Tác Tử — Ban Quản Trị ACE",
+      "industry": "Multi-Brand Operations & AI Automation (VI · FO · 86)",
+      "rep": "Ban Quản Trị ACE",
+      "about": "Một công ty hợp nhất trên Google Drive: Đa nguồn AI Agent, chia sẻ tri thức qua 3 tầng file .md (Nhân sự · Dự án · Tri thức phòng), linh hoạt chuyển đổi tài khoản khi hết quota mà không đổi cấu trúc dữ liệu."
+    },
+    "projects": [
+      {
+        "id": "pj-ru7fg",
+        "name": "Vận Hành Liên Phòng ACE 2026",
+        "client": "Ban Quản Trị ACE",
+        "due": "",
+        "note": "Dự án trung tâm kết nối các phòng ban VI, FO, 86, Media và Tech-AI trên cùng 1 Board Google Drive.",
+        "status": "active",
+        "created": 1795785198868
+      }
+    ],
+    "drive": {
+      "rootId": "L:AI-AGENCY-HQ",
+      "rootUrl": "",
+      "soTong": "L:AI-AGENCY-HQ/00-So-tong",
+      "owner": "Google Drive Sync (ACE)",
+      "syncedAt": 1795785198868,
+      "depts": {
+        "dept-hq-ops": {
+          "folder": "Phong-Dieu-Hanh-HQ",
+          "id": "L:AI-AGENCY-HQ/Phong-Dieu-Hanh-HQ",
+          "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Dieu-Hanh-HQ",
+          "inbox": "L:AI-AGENCY-HQ/Phong-Dieu-Hanh-HQ/INBOX-viec-moi",
+          "inboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Dieu-Hanh-HQ%2FINBOX-viec-moi",
+          "outbox": "L:AI-AGENCY-HQ/Phong-Dieu-Hanh-HQ/OUTBOX-bao-cao",
+          "outboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Dieu-Hanh-HQ%2FOUTBOX-bao-cao",
+          "qc": "L:AI-AGENCY-HQ/Phong-Dieu-Hanh-HQ/QC-noi-bo",
+          "qcUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Dieu-Hanh-HQ%2FQC-noi-bo",
+          "assets": "L:AI-AGENCY-HQ/Phong-Dieu-Hanh-HQ/ASSETS",
+          "assetsUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Dieu-Hanh-HQ%2FASSETS"
+        },
+        "dept-brand-vi": {
+          "folder": "Phong-Brand-VI",
+          "id": "L:AI-AGENCY-HQ/Phong-Brand-VI",
+          "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-VI",
+          "inbox": "L:AI-AGENCY-HQ/Phong-Brand-VI/INBOX-viec-moi",
+          "inboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-VI%2FINBOX-viec-moi",
+          "outbox": "L:AI-AGENCY-HQ/Phong-Brand-VI/OUTBOX-bao-cao",
+          "outboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-VI%2FOUTBOX-bao-cao",
+          "qc": "L:AI-AGENCY-HQ/Phong-Brand-VI/QC-noi-bo",
+          "qcUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-VI%2FQC-noi-bo",
+          "assets": "L:AI-AGENCY-HQ/Phong-Brand-VI/ASSETS",
+          "assetsUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-VI%2FASSETS"
+        },
+        "dept-brand-fo": {
+          "folder": "Phong-Brand-FO",
+          "id": "L:AI-AGENCY-HQ/Phong-Brand-FO",
+          "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-FO",
+          "inbox": "L:AI-AGENCY-HQ/Phong-Brand-FO/INBOX-viec-moi",
+          "inboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-FO%2FINBOX-viec-moi",
+          "outbox": "L:AI-AGENCY-HQ/Phong-Brand-FO/OUTBOX-bao-cao",
+          "outboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-FO%2FOUTBOX-bao-cao",
+          "qc": "L:AI-AGENCY-HQ/Phong-Brand-FO/QC-noi-bo",
+          "qcUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-FO%2FQC-noi-bo",
+          "assets": "L:AI-AGENCY-HQ/Phong-Brand-FO/ASSETS",
+          "assetsUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-FO%2FASSETS"
+        },
+        "dept-brand-86": {
+          "folder": "Phong-Brand-86",
+          "id": "L:AI-AGENCY-HQ/Phong-Brand-86",
+          "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-86",
+          "inbox": "L:AI-AGENCY-HQ/Phong-Brand-86/INBOX-viec-moi",
+          "inboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-86%2FINBOX-viec-moi",
+          "outbox": "L:AI-AGENCY-HQ/Phong-Brand-86/OUTBOX-bao-cao",
+          "outboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-86%2FOUTBOX-bao-cao",
+          "qc": "L:AI-AGENCY-HQ/Phong-Brand-86/QC-noi-bo",
+          "qcUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-86%2FQC-noi-bo",
+          "assets": "L:AI-AGENCY-HQ/Phong-Brand-86/ASSETS",
+          "assetsUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Brand-86%2FASSETS"
+        },
+        "dept-media": {
+          "folder": "Phong-Content-Media",
+          "id": "L:AI-AGENCY-HQ/Phong-Content-Media",
+          "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Content-Media",
+          "inbox": "L:AI-AGENCY-HQ/Phong-Content-Media/INBOX-viec-moi",
+          "inboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Content-Media%2FINBOX-viec-moi",
+          "outbox": "L:AI-AGENCY-HQ/Phong-Content-Media/OUTBOX-bao-cao",
+          "outboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Content-Media%2FOUTBOX-bao-cao",
+          "qc": "L:AI-AGENCY-HQ/Phong-Content-Media/QC-noi-bo",
+          "qcUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Content-Media%2FQC-noi-bo",
+          "assets": "L:AI-AGENCY-HQ/Phong-Content-Media/ASSETS",
+          "assetsUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Content-Media%2FASSETS"
+        },
+        "dept-tech": {
+          "folder": "Phong-Tech-Automation",
+          "id": "L:AI-AGENCY-HQ/Phong-Tech-Automation",
+          "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Tech-Automation",
+          "inbox": "L:AI-AGENCY-HQ/Phong-Tech-Automation/INBOX-viec-moi",
+          "inboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Tech-Automation%2FINBOX-viec-moi",
+          "outbox": "L:AI-AGENCY-HQ/Phong-Tech-Automation/OUTBOX-bao-cao",
+          "outboxUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Tech-Automation%2FOUTBOX-bao-cao",
+          "qc": "L:AI-AGENCY-HQ/Phong-Tech-Automation/QC-noi-bo",
+          "qcUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Tech-Automation%2FQC-noi-bo",
+          "assets": "L:AI-AGENCY-HQ/Phong-Tech-Automation/ASSETS",
+          "assetsUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2FPhong-Tech-Automation%2FASSETS"
+        }
+      },
+      "configId": "L:AI-AGENCY-HQ/00-So-tong/aicorp-config-1795785217470.json",
+      "configAt": 1795785217470,
+      "presenceId": "L:AI-AGENCY-HQ/00-So-tong/app-presence-1795785261211.json",
+      "backupId": "L:AI-AGENCY-HQ/00-So-tong/BACKUP",
+      "backupUrl": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2F00-So-tong%2FBACKUP"
+    },
+    "hq": {
+      "auto": true,
+      "account": "",
+      "reviewApproved": false,
+      "directorFinal": false
+    },
+    "run": {
+      "mode": "hidden",
+      "provider": "dolphin",
+      "api": "",
+      "token": "",
+      "profiles": {}
+    },
+    "music": {
+      "vol": 0.5,
+      "links": []
+    },
+    "wa": {
+      "recipients": [],
+      "group": false
+    },
+    "backup": {
+      "at": 1795834251315,
+      "id": "L:AI-AGENCY-HQ/00-So-tong/BACKUP/aicorp-backup-20261128-0950.json",
+      "url": "/api/aicorp/open-file?path=AI-AGENCY-HQ%2F00-So-tong%2FBACKUP%2Faicorp-backup-20261128-0950.json",
+      "size": 13606,
+      "reason": "tự động",
+      "count": 4
+    }
+  },
+  "pool": [
+    {
+      "id": "muse-ace-01",
+      "label": "Tiểu Đệ (Muse)",
+      "via": "engine",
+      "confirmedAt": null
+    },
+    {
+      "id": "mcp-antigravity-guynextdoor",
+      "label": "Antigravity MCP (Guynextdoor)",
+      "via": "engine",
+      "confirmedAt": 1795785213449
+    },
+    {
+      "id": "codex-main-guynextdoor",
+      "label": "Codex CLI (Guynextdoor)",
+      "via": "engine",
+      "confirmedAt": 1795785213449
+    }
+  ],
+  "depts": [
+    {
+      "id": "dept-hq-ops",
+      "name": "Ban Điều Hành & Chiến Lược HQ",
+      "short": "HQ-Ops",
+      "folder": "Phong-Dieu-Hanh-HQ",
+      "output": "doc",
+      "note": "Tham mưu trực tiếp cho Ban Quản Trị ACE, điều phối dự án liên phòng, tổng hợp số liệu KPI và giám sát cảnh báo tồn kho toàn hệ thống.",
+      "qc": {
+        "id": "qc-hq",
+        "name": "Tổng Tham Mưu"
+      },
+      "staff": [
+        {
+          "id": "st-hq-1",
+          "name": "Chiến Lược Gia",
+          "role": "Hoạch định kế hoạch & OKR liên phòng"
+        },
+        {
+          "id": "st-hq-2",
+          "name": "Điều Phối Dự Án",
+          "role": "Quản trị tiến độ & Handoff đa phòng ban"
+        },
+        {
+          "id": "st-hq-3",
+          "name": "Kiểm Toán Tồn Kho",
+          "role": "Giám sát Giftcode VI/FO/86 & Đối soát số liệu"
+        },
+        {
+          "id": "st-hq-4",
+          "name": "Thư Ký Điều Hành",
+          "role": "Tổng hợp báo cáo chuẩn trình Ban Quản Trị ACE"
+        }
+      ],
+      "skills": [
+        "executive-briefing",
+        "cross-dept-coordination",
+        "inventory-audit"
+      ],
+      "custom": [],
+      "accounts": []
+    },
+    {
+      "id": "dept-brand-vi",
+      "name": "Khối Vận Hành Brand VI (VIC88)",
+      "short": "Brand-VI",
+      "folder": "Phong-Brand-VI",
+      "output": "doc",
+      "note": "Phụ trách Brand VI (VIC88) trên 4 Fanpage Chợ Live. Kịch bản Follow page nhận Code 50K. Cảnh báo tồn kho khi <= 20 mã.",
+      "qc": {
+        "id": "qc-vi",
+        "name": "Saki"
+      },
+      "staff": [
+        {
+          "id": "st-vi-1",
+          "name": "VI Fanpage Ops",
+          "role": "Vận hành 4 Page Chợ Live (Quà Khủng, Chợ Live, Phát Quà, Official)"
+        },
+        {
+          "id": "st-vi-2",
+          "name": "VI Giftcode 50K",
+          "role": "Kiểm duyệt ảnh theo dõi & cấp phát Code 50K, cảnh báo <= 20 mã"
+        },
+        {
+          "id": "st-vi-3",
+          "name": "VI CSKH Messenger",
+          "role": "Tư vấn khách hàng & xử lý khiếu nại hộp thư"
+        },
+        {
+          "id": "st-vi-4",
+          "name": "VI Data & Báo Cáo",
+          "role": "Báo cáo hiệu suất phễu & tồn kho trình PIC Saki / Ban Quản Trị ACE"
+        }
+      ],
+      "skills": [
+        "fanpage-engagement",
+        "giftcode-ops-vi",
+        "customer-care"
+      ],
+      "custom": [],
+      "accounts": []
+    },
+    {
+      "id": "dept-brand-fo",
+      "name": "Khối Vận Hành Brand FO (FO88)",
+      "short": "Brand-FO",
+      "folder": "Phong-Brand-FO",
+      "output": "doc",
+      "note": "Phụ trách Brand FO (FO88) trên Fanpage Chửi thuê (FB ID: 1310451972143344, SO9 ID: 6adbbe74175fc9855c08d575). Kịch bản Code 68K mã dùng chung độc quyền.",
+      "qc": {
+        "id": "qc-fo",
+        "name": "Zoeyy"
+      },
+      "staff": [
+        {
+          "id": "st-fo-1",
+          "name": "FO Fanpage Chửi Thuê",
+          "role": "Quản trị nội dung & tương tác Page Chửi thuê"
+        },
+        {
+          "id": "st-fo-2",
+          "name": "FO Code 68K Ops",
+          "role": "Triển khai kịch bản Code 68K dùng chung (không áp cảnh báo cạn kho)"
+        },
+        {
+          "id": "st-fo-3",
+          "name": "FO Viral & Seeding",
+          "role": "Tối ưu bình luận, giữ nhiệt bài đăng & kéo tương tác tự nhiên"
+        },
+        {
+          "id": "st-fo-4",
+          "name": "FO CSKH & Báo Cáo",
+          "role": "Chăm sóc hội thoại khách hàng & tổng hợp báo cáo cho PIC Zoeyy"
+        }
+      ],
+      "skills": [
+        "viral-community",
+        "giftcode-ops-fo",
+        "customer-care"
+      ],
+      "custom": [],
+      "accounts": []
+    },
+    {
+      "id": "dept-brand-86",
+      "name": "Khối Vận Hành Brand 86 (86BET)",
+      "short": "Brand-86",
+      "folder": "Phong-Brand-86",
+      "output": "doc",
+      "note": "Phụ trách Brand 86 (86BET) trên 3 Fanpage. Kịch bản đăng ký rebrand.ly/86gift, xác thực ngân hàng OCR 2 cụm từ bắt buộc nhận Code 86K. Cảnh báo <= 20 mã.",
+      "qc": {
+        "id": "qc-86",
+        "name": "PIC 86"
+      },
+      "staff": [
+        {
+          "id": "st-86-1",
+          "name": "86 Fanpage & Traffic",
+          "role": "Vận hành 3 Page 86BET, domain special text chống chặn & hướng dẫn 1.1.1.1"
+        },
+        {
+          "id": "st-86-2",
+          "name": "86 OCR & Xác Thực",
+          "role": "Kiểm định ảnh chụp \"quản lý ngân hàng\" + \"đã xác thực\" (không bắt tên bank)"
+        },
+        {
+          "id": "st-86-3",
+          "name": "86 Giftcode 86K",
+          "role": "Phát mã 86K, giám sát ngưỡng <= 20 mã & rollback an toàn khi Meta chặn gửi"
+        },
+        {
+          "id": "st-86-4",
+          "name": "86 Đối Soát",
+          "role": "Thống kê tỷ lệ chuyển đổi đăng ký & báo cáo Ban Quản Trị ACE"
+        }
+      ],
+      "skills": [
+        "anti-spam-copy",
+        "ocr-verification-86",
+        "giftcode-ops-86"
+      ],
+      "custom": [],
+      "accounts": []
+    },
+    {
+      "id": "dept-media",
+      "name": "Phòng Content, Thiết Kế & Media",
+      "short": "Media",
+      "folder": "Phong-Content-Media",
+      "output": "doc",
+      "note": "Sản xuất nội dung truyền thông, kịch bản viral, thiết kế ấn phẩm banner/key visual và video ngắn cho toàn bộ các Brand.",
+      "qc": {
+        "id": "qc-media",
+        "name": "Creative Lead"
+      },
+      "staff": [
+        {
+          "id": "st-md-1",
+          "name": "Copywriter Chủ Lực",
+          "role": "Sáng tạo bài viết quảng cáo, kịch bản minigame & thông điệp chiến dịch"
+        },
+        {
+          "id": "st-md-2",
+          "name": "Visual Designer",
+          "role": "Thiết kế hình ảnh truyền thông, keyframe, banner chuẩn nhận diện"
+        },
+        {
+          "id": "st-md-3",
+          "name": "Motion & Video",
+          "role": "Dựng video ngắn, Reel/TikTok, animation HTML/GSAP"
+        },
+        {
+          "id": "st-md-4",
+          "name": "Content Researcher",
+          "role": "Phân tích insight tệp khách hàng & bắt trend mạng xã hội"
+        }
+      ],
+      "skills": [
+        "copywriting-vietnam",
+        "visual-direction",
+        "gsap-timeline",
+        "motion-graphics"
+      ],
+      "custom": [],
+      "accounts": []
+    },
+    {
+      "id": "dept-tech",
+      "name": "Phòng Công Nghệ & Tự Động Hoá AI",
+      "short": "Tech-AI",
+      "folder": "Phong-Tech-Automation",
+      "output": "doc",
+      "note": "Phát triển & vận hành hạ tầng AI Multi-Agent, Bot tự động, Webapp Dashboard Port 8090, Cloudflare Tunnel, tích hợp Drive & MCP.",
+      "qc": {
+        "id": "qc-tech",
+        "name": "Tech Lead"
+      },
+      "staff": [
+        {
+          "id": "st-tc-1",
+          "name": "AI Systems Architect",
+          "role": "Thiết kế luồng Multi-Agent, MCP Server, tối ưu Prompt & bộ nhớ .md"
+        },
+        {
+          "id": "st-tc-2",
+          "name": "Automation Engineer",
+          "role": "Vận hành Dispatcher, Webapp 8090, OCR pipeline & Cloudflare Tunnel"
+        },
+        {
+          "id": "st-tc-3",
+          "name": "Integration Specialist",
+          "role": "Đồng bộ Google Drive, rclone, Telegram/WhatsApp & API đa nguồn"
+        },
+        {
+          "id": "st-tc-4",
+          "name": "QA & Reliability",
+          "role": "Kiểm thử luồng lỗi, failover hết quota token & bảo mật tài khoản"
+        }
+      ],
+      "skills": [
+        "multi-agent-architecture",
+        "nodejs-automation",
+        "qa-verification"
+      ],
+      "custom": [],
+      "accounts": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "7cz5pbu5kvu",
+      "deptId": "dept-brand-86",
+      "title": "Rà soát kịch bản xác thực OCR & tồn kho Code 86K",
+      "brief": "Kiểm tra quy chuẩn kịch bản đăng ký rebrand.ly/86gift, quy tắc OCR 2 cụm bắt buộc và ngưỡng cảnh báo tồn kho <= 20 mã trình Ban Quản Trị ACE.",
+      "project": "Vận Hành Liên Phòng ACE 2026",
+      "source": "MCP · Antigravity-ACE-Test",
+      "staffId": "st",
+      "staffName": "86 OCR & Xác Thực",
+      "status": "reported",
+      "round": 0,
+      "created": 1795777896403.768,
+      "updated": 1795785213506,
+      "submission": {
+        "done": "Đã hoàn thành. Xem bản nộp QC.",
+        "link": "",
+        "missing": "",
+        "tokens": "Không đo được từ Muse",
+        "by": "engine"
+      },
+      "engine": true,
+      "history": [
+        {
+          "t": 1795785213505,
+          "a": "Giao việc (MCP · Antigravity-ACE-Test)"
+        },
+        {
+          "t": 1795785213506,
+          "a": "Nộp QC"
+        },
+        {
+          "t": 1795785213506,
+          "a": "QC duyệt · Đã báo HQ"
+        }
+      ],
+      "eng": {
+        "step": "done",
+        "stepAt": 1795778093115,
+        "stage": "approved",
+        "account": "Antigravity MCP (Guynextdoor)",
+        "error": "Codex CLI lỗi (mã 1): '\\\"C:\\Users\\andyv\\AppData\\Roaming\\npm\\codex.cmd\\\"' is not recognized as an internal or external command,\r\noperable program or batch file.",
+        "round": 0,
+        "hq": {
+          "ok": true,
+          "by": "QC PIC 86 & MCP",
+          "summary": "Hoàn thành & đồng bộ đủ 3 tầng .md"
+        }
+      }
+    }
+  ],
+  "feed": [
+    {
+      "id": "u1jd28c5ete",
+      "t": 1795785213506,
+      "deptId": "dept-brand-86",
+      "kind": "reported",
+      "text": "QC PIC 86 & MCP duyệt cuối “Rà soát kịch bản xác thực OCR & tồn kho Code 86K” — đã báo HQ",
+      "taskId": "7cz5pbu5kvu"
+    },
+    {
+      "id": "fovr3t45ete",
+      "t": 1795785213506,
+      "deptId": "dept-brand-86",
+      "kind": "qc",
+      "text": "86 OCR & Xác Thực nộp “Rà soát kịch bản xác thực OCR & tồn kho Code 86K” — chờ QC duyệt",
+      "taskId": "7cz5pbu5kvu"
+    },
+    {
+      "id": "4i9yhzi5etd",
+      "t": 1795785213505,
+      "deptId": "dept-brand-86",
+      "kind": "doing",
+      "text": "MCP · Antigravity-ACE-Test giao “Rà soát kịch bản xác thực OCR & tồn kho Code 86K”",
+      "taskId": "7cz5pbu5kvu"
+    },
+    {
+      "id": "fd-s19do",
+      "t": 1795785198868,
+      "deptId": "dept-hq-ops",
+      "kind": "reported",
+      "text": "Khởi tạo thành công ACE AI CORP — Hệ thống 3 tầng file .md & Multi-Agent sẵn sàng phục vụ Ban Quản Trị ACE",
+      "taskId": ""
+    }
+  ],
+  "chats": []
+}

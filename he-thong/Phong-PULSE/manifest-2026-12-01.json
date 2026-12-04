@@ -1,0 +1,156 @@
+{
+  "version": "2.1",
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T11:12:09.582+07:00",
+  "deliveredCount": 10,
+  "posts": [
+    {
+      "code": "TA-0112-1",
+      "kol": "Tram-Anh",
+      "slot": "11:30 THA-THINH",
+      "pixel": "3584x4480",
+      "sizeMB": 7.82,
+      "driveId": "1jEKQaCNx93ArBxXB4qHF69lkDiM2_jxZ",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Tram-Anh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "skipped": true
+      }
+    },
+    {
+      "code": "KV-0112-1",
+      "kol": "Kha-Vy",
+      "slot": "11:30 THA-THINH",
+      "pixel": "3584x4480",
+      "sizeMB": 8.23,
+      "driveId": "1mRDZI8oFKrQjcXhfQzKLqp6cXddLOP42",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Kha-Vy/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "faceMatchScore": 95,
+        "anatomyPass": true,
+        "reason": "Khớp mặt cao, giải phẫu tự nhiên, đúng trang phục pastel hồng và bối cảnh ở nhà theo yêu cầu.",
+        "fixHint": "No fixes needed. Image meets all requirements."
+      }
+    },
+    {
+      "code": "KL-0112-1",
+      "kol": "Khanh-Linh",
+      "slot": "12:00 THA-THINH",
+      "pixel": "3584x4480",
+      "sizeMB": 7.94,
+      "driveId": "1A5y9V_vAadHv5ue8BtiaptL7SPd7JJU-",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Khanh-Linh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "faceMatchScore": 95,
+        "anatomyPass": true,
+        "reason": "Khớp mặt cao, đúng bối cảnh bàn trà gỗ Đà Lạt, tóc tối buông tự nhiên, hoa sứ trắng tai phải, tay nâng tách trà ấm, ánh sáng chiều muộn và giải phẫu tự nhiên.",
+        "fixHint": ""
+      }
+    },
+    {
+      "code": "TUANH-0112-1",
+      "kol": "Tu-Anh",
+      "slot": "12:15 THA-THINH (ĐIỀU KIỆN)",
+      "pixel": "3584x4480",
+      "sizeMB": 8.3,
+      "driveId": "1ZNZhObsj5GCLTWE1gcSGWmgzOXdic2SJ",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Tu-Anh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "faceMatchScore": 92,
+        "anatomyPass": true,
+        "reason": "Khớp mặt cao, tóc đúng yêu cầu (nâu sóng nhẹ ngang vai), bối cảnh quán ăn vỉa hè Việt Nam và hành động (cầm bún, nhìn ống kính) chuẩn xác.",
+        "fixHint": "N/A"
+      }
+    },
+    {
+      "code": "TA-0112-2",
+      "kol": "Tram-Anh",
+      "slot": "20:00 THƯỜNG",
+      "pixel": "3456x4320",
+      "sizeMB": 8.66,
+      "driveId": "1tZGXJc_awDigRwrRjIkqFi2E5kOUDutC",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Tram-Anh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "faceMatchScore": 95,
+        "anatomyPass": true,
+        "reason": "Khớp mặt cao, giải phẫu tự nhiên, đúng outfit và bối cảnh yêu cầu.",
+        "fixHint": ""
+      }
+    },
+    {
+      "code": "KV-0112-2",
+      "kol": "Kha-Vy",
+      "slot": "20:15 THƯỜNG",
+      "pixel": "3584x4480",
+      "sizeMB": 7.85,
+      "driveId": "1O5etKabDGw_p0oCxHMeCxu_Fw9rtlTKS",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Kha-Vy/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "skipped": true
+      }
+    },
+    {
+      "code": "KL-0112-2",
+      "kol": "Khanh-Linh",
+      "slot": "20:30 THƯỜNG",
+      "pixel": "3456x4320",
+      "sizeMB": 9.08,
+      "driveId": "136IUPcNI4-8R412oFV2tYKsgcecow3HX",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Khanh-Linh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "faceMatchScore": 92,
+        "anatomyPass": true,
+        "reason": "Đạt yêu cầu: Khớp mặt cao, giải phẫu tự nhiên, bối cảnh và chi tiết đúng quy tắc (hoa sứ, sách, đèn bàn).",
+        "fixHint": ""
+      }
+    },
+    {
+      "code": "TA-0112-STORY",
+      "kol": "Tram-Anh",
+      "slot": "STORY 9:16",
+      "pixel": "3072x5504",
+      "sizeMB": 7.45,
+      "driveId": "1kf6RypjD5JUZHAbIMKyyMOT578i4mGK-",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Tram-Anh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "skipped": true
+      }
+    },
+    {
+      "code": "KV-0112-STORY",
+      "kol": "Kha-Vy",
+      "slot": "STORY 9:16",
+      "pixel": "3024x5376",
+      "sizeMB": 8.54,
+      "driveId": "1e470OXla9OTWTLRl5vuRN7yfnK2HBSMA",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Kha-Vy/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "faceMatchScore": 95,
+        "anatomyPass": true,
+        "reason": "Ảnh ứng viên khớp mặt, giải phẫu tự nhiên, đúng outfit pastel hồng và tỷ lệ 9:16 theo yêu cầu.",
+        "fixHint": "Image meets all specified requirements."
+      }
+    },
+    {
+      "code": "KL-0112-STORY",
+      "kol": "Khanh-Linh",
+      "slot": "STORY 9:16",
+      "pixel": "3024x5376",
+      "sizeMB": 10.57,
+      "driveId": "1YT3UTp4sK6xb45FmiiqVjxEzS8ne1Wn7",
+      "pathLabel": "Media-QC-OUTBOX/AI-KOL-Affiliate/Khanh-Linh/2026-12/2026-12-01",
+      "qc": {
+        "pass": true,
+        "skipped": true
+      }
+    }
+  ]
+}

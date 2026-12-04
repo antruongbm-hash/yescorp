@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>isometric</title></head><body>
+<div id="stage"></div>
+<script type="application/json" id="content">/*CONTENT*/</script>
+<!--KIT-->
+<script>
+/* KHUNG: Isometric explainer — thành phố khối isometric mọc lên theo từng cảnh, camera lia giữa các cụm, nhãn bật lên */
+const { C, M, PORTRAIT, pal, st, tl } = K;
+const scenes = (C.scenes || []).slice(0, 5).map(s => typeof s === 'string' ? { label: s } : s);
+const S = K.plan([K.sceneLen(C.vo_title || C.title, 2.6), ...scenes.map(s => K.sceneLen(s.vo || `${s.label}. ${s.caption || ''}`, 2.8)), K.sceneLen(C.vo_end || C.end || '', 2.6)]);
+const bg = K.el('div', 'layer', '', st, { background: `linear-gradient(180deg, ${pal.bg}, ${pal.bg} 55%, ${pal.primary}33)` });
+K.ambient(st, [pal.primary, pal.accent], 3);
+const NS = 'http://www.w3.org/2000/svg', VW = 1600, VH = 1000;
+const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); Object.assign(svg.style, { position: 'absolute', inset: 0, width: '100%', height: '100%' }); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); st.appendChild(svg);
+const world = document.createElementNS(NS, 'g'); svg.appendChild(world);
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.min(255, Math.max(0, r * k)); g = Math.min(255, Math.max(0, g * k)); b = Math.min(255, Math.max(0, b * k)); return `rgb(${r | 0},${g | 0},${b | 0})`; };
+const ISO = (x, y, z) => [(x - y) * 52, (x + y) * 30 - z * 60]; // 1 ô lưới
+function cube(parent, x, y, w, d, h, col) { const g = document.createElementNS(NS, 'g'); parent.appendChild(g);
+  const P = (a, b, c) => ISO(a, b, c).join(',');
+  const top = `${P(x, y, h)} ${P(x + w, y, h)} ${P(x + w, y + d, h)} ${P(x, y + d, h)}`, left = `${P(x, y + d, 0)} ${P(x + w, y + d, 0)} ${P(x + w, y + d, h)} ${P(x, y + d, h)}`, right = `${P(x + w, y, 0)} ${P(x + w, y + d, 0)} ${P(x + w, y + d, h)} ${P(x + w, y, h)}`;
+  g.innerHTML = `<polygon points="${left}" fill="${shade(col, .78)}"/><polygon points="${right}" fill="${shade(col, .6)}"/><polygon points="${top}" fill="${shade(col, 1.08)}"/>` +
+    (h > 1.2 ? Array.from({ length: Math.floor(h * 2) - 1 }, (_, k) => `<polygon points="${P(x + w, y + .25, (k + 1) * .5)} ${P(x + w, y + d - .25, (k + 1) * .5)} ${P(x + w, y + d - .25, (k + 1) * .5 + .22)} ${P(x + w, y + .25, (k + 1) * .5 + .22)}" fill="#FFE9A8" opacity=".55"/>`).join('') : '');
+  return g; }
+// nền: một tấm sàn lớn
+const floor = document.createElementNS(NS, 'g'); world.appendChild(floor);
+floor.innerHTML = `<polygon points="${[ISO(-2, -2, 0), ISO(22, -2, 0), ISO(22, 22, 0), ISO(-2, 22, 0)].map(p => p.join(',')).join(' ')}" fill="${shade(pal.bg, 1.6)}" opacity=".9"/>`;
+// mỗi cảnh một cụm khối ở vị trí khác nhau trên sàn
+const spots = [[2, 2], [12, 3], [4, 12], [13, 13], [8, 7]], cols = [pal.primary, pal.accent, '#7FB7FF', '#FF8FA3', '#9BE3B5'];
+const clusters = scenes.map((s, i) => { const [cx, cy] = spots[i % spots.length], g = document.createElementNS(NS, 'g'); world.appendChild(g); const blocks = [];
+  const n = 4 + (i % 3); for (let k = 0; k < n; k++) { const w = 1 + (k % 2), d = 1 + ((k + i) % 2), h = .6 + ((k * 7 + i * 3) % 5) * .55; blocks.push({ el: cube(g, cx + (k % 3) * 1.6, cy + Math.floor(k / 3) * 1.8, w, d, h, s.color || cols[i % cols.length]), h }); }
+  const [lx, ly] = ISO(cx + 2, cy + 1, 4.6); return { g, blocks, lx, ly, cx, cy }; });
+// camera
+const cam = (cx, cy, zoom) => { const [x, y] = ISO(cx + 1.5, cy + 1.5, 1); return { x: VW / 2 - x * zoom, y: VH / 2 - y * zoom, scale: zoom }; };
+world.style.transformOrigin = '0 0';
+const ov = cam(8, 9.5, PORTRAIT ? .7 : .6); tl.set(world, { x: ov.x, y: ov.y, scale: ov.scale }, 0);
+clusters.forEach(c => c.blocks.forEach(b => tl.set(b.el, { opacity: 0 }, 0)));
+// TIÊU ĐỀ
+const t0 = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px`, justifyContent: 'flex-start', paddingTop: (PORTRAIT ? 14 : 9) * M + 'px' });
+const tt = K.el('div', 'brandmark', '', t0, { fontSize: (PORTRAIT ? 9 : 9) * M + 'px', lineHeight: 1.04, maxWidth: '86%', textShadow: `0 ${.6 * M}px ${2 * M}px #0008` });
+K.wordsIn(tt, C.title || '', S[0].at + .1);
+clusters.forEach((c, i) => c.blocks.forEach((b, k) => tl.fromTo(b.el, { opacity: 0, y: 40 }, { opacity: .55, y: 0, duration: .6, ease: 'back.out(2)' }, S[0].at + .3 + i * .15 + k * .05)));
+tl.to(t0, { opacity: 0, y: -5 * M, duration: .35, ease: 'power3.in' }, S[0].at + S[0].len - .35);
+K.vo(S[0].at + .2, C.vo_title || C.title); K.sfx(S[0].at + .3, 'whoosh');
+// CẢNH
+const cap = K.el('div', '', '', st, { position: 'absolute', left: 6 * M + 'px', right: 6 * M + 'px', bottom: (PORTRAIT ? 14 : 7) * M + 'px', display: 'flex', flexDirection: 'column', alignItems: PORTRAIT ? 'center' : 'flex-start', textAlign: PORTRAIT ? 'center' : 'left' });
+scenes.forEach((s, i) => { const sc = S[1 + i], c = clusters[i], v = cam(c.cx, c.cy, PORTRAIT ? 1.25 : 1.05);
+  tl.to(world, { x: v.x, y: v.y, scale: v.scale, duration: 1.1, ease: 'power3.inOut' }, sc.at - .2);
+  c.blocks.forEach((b, k) => { tl.to(b.el, { opacity: 1, duration: .3 }, sc.at + .2 + k * .06); tl.fromTo(b.el, { y: 0 }, { y: -14, duration: .35, ease: 'power2.out', yoyo: true, repeat: 1 }, sc.at + .3 + k * .08); });
+  clusters.forEach((o, j) => { if (j !== i) o.blocks.forEach(b => tl.to(b.el, { opacity: .3, duration: .4 }, sc.at)); });
+  const pin = document.createElementNS(NS, 'g'); world.appendChild(pin); pin.innerHTML = `<circle r="26" fill="${pal.text}"/><text y="10" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="900" font-size="30" fill="${pal.bg}">${i + 1}</text><line y1="26" y2="120" stroke="${pal.text}" stroke-width="4" stroke-dasharray="6 6"/>`;
+  pin.setAttribute('transform', `translate(${c.lx},${c.ly})`); tl.set(pin, { opacity: 0 }, 0); tl.fromTo(pin, { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(2.5)' }, sc.at + .6);
+  const row = K.el('div', '', '', cap); const lab = K.el('div', 'brandmark', '', row, { fontSize: (PORTRAIT ? 8.5 : 8) * M + 'px', lineHeight: 1.05, textShadow: `0 ${.5 * M}px ${2 * M}px #000a` }); const cp = K.el('div', '', K.esc(s.caption || ''), row, { fontSize: (PORTRAIT ? 5 : 4.4) * M + 'px', fontWeight: 600, opacity: .9, marginTop: 1.5 * M + 'px', maxWidth: PORTRAIT ? '100%' : '75%', textShadow: `0 ${.4 * M}px ${1.6 * M}px #000a` });
+  Object.assign(row.style, { position: 'absolute', bottom: 0, left: PORTRAIT ? 0 : 0, right: PORTRAIT ? 0 : 'auto' });
+  tl.set(row, { opacity: 0 }, 0); tl.set(row, { opacity: 1 }, sc.at + .3); K.wordsIn(lab, s.label, sc.at + .35, { stagger: .05 }); tl.from(cp, { opacity: 0, y: 2 * M, duration: .6 }, sc.at + .8);
+  tl.to(row, { opacity: 0, duration: .3 }, sc.at + sc.len - .3);
+  K.vo(sc.at + .3, s.vo || `${s.label}. ${s.caption || ''}`); K.sfx(sc.at - .1, 'swoosh'); K.sfx(sc.at + .6, 'pop');
+});
+// KẾT
+const end = S[S.length - 1];
+tl.to(world, { x: ov.x, y: ov.y, scale: ov.scale, duration: 1.2, ease: 'power3.inOut' }, end.at - .2);
+clusters.forEach(c => c.blocks.forEach(b => tl.to(b.el, { opacity: 1, duration: .5 }, end.at)));
+const e = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px`, justifyContent: 'flex-start', paddingTop: (PORTRAIT ? 14 : 8) * M + 'px' });
+const et = K.el('div', 'brandmark', '', e, { fontSize: 8 * M + 'px', lineHeight: 1.05, maxWidth: '86%', textShadow: `0 ${.6 * M}px ${2 * M}px #0008` });
+const eb = K.el('div', 'chip', K.esc(C.brand || ''), e, { background: pal.accent, color: pal.bg, fontSize: 4 * M + 'px', marginTop: 3 * M + 'px' });
+tl.set(e, { opacity: 0 }, 0); tl.set(e, { opacity: 1 }, end.at); K.wordsIn(et, C.end || '', end.at + .2); tl.from(eb, { scale: 0, duration: .7, ease: 'back.out(2)' }, end.at + .8);
+K.vo(end.at + .2, C.vo_end || C.end || ''); K.sfx(end.at + .8, 'ding');
+K.finish();
+</script>
+</body></html>

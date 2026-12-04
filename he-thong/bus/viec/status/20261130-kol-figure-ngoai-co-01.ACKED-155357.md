@@ -1,0 +1,5 @@
+﻿- **task_id:** 20261130-kol-figure-ngoai-co-01
+- **state:** ACKED
+- **timestamp:** 2026-11-30T15:53:57.834+07:00
+- **progress:** Antigravity đã nhận task nghiên cứu + làm 3 option character sheet KOL mới có ký tên figure ngực ngoại cỡ (cup E/F) theo lệnh Huynh Đài. Bắt đầu nghiên cứu prompt anatomy/body ratio lock và render 3 options A (Ngọt ngào), B (Sang chảnh), C (Sporty).
+- **deliverable:** -

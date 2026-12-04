@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>tvc-product</title></head><body>
+<div id="stage"></div>
+<script type="application/json" id="content">/*CONTENT*/</script>
+<!--KIT-->
+<script>
+/* KHUNG: TVC sản phẩm — hook → lộ sản phẩm → 3 lợi ích → CTA + logo */
+const { C, M, PORTRAIT, pal, st, tl } = K;
+const benefits = (C.benefits || []).slice(0, 4).map(b => typeof b === 'string' ? { text: b } : b);
+const icons = ['bolt', 'leaf', 'heart', 'star'];
+const voHook = C.vo_hook || C.hook, voProd = C.vo_product || `${C.product || ''}${C.tagline ? '. ' + C.tagline : ''}`, voCta = C.vo_cta || C.cta;
+const S = K.plan([K.sceneLen(voHook, 2.6), K.sceneLen(voProd, 3), ...benefits.map(b => K.sceneLen(b.vo || b.text, 1.9)), K.sceneLen(voCta, 3)]);
+K.ambient(st, [pal.primary, pal.accent, pal.primary]);
+
+/* sân khấu sản phẩm: chai vẽ bằng SVG theo màu thương hiệu (hoặc ảnh nếu có) */
+const prodBox = K.el('div', 'layer center', '', st);
+const prodWrap = K.el('div', '', '', prodBox, { position: 'relative', width: (PORTRAIT ? 60 : 38) * M + 'px', height: (PORTRAIT ? 92 : 78) * M + 'px', marginTop: PORTRAIT ? -18 * M + 'px' : 0, marginLeft: PORTRAIT ? 0 : 44 * M + 'px' });
+const rays = K.el('div', '', `<svg viewBox="-50 -50 100 100" width="100%" height="100%">${Array.from({ length: 16 }, (_, i) => `<path d="M0 0 L${Math.cos(i / 16 * 6.283 - .08) * 70} ${Math.sin(i / 16 * 6.283 - .08) * 70} L${Math.cos(i / 16 * 6.283 + .08) * 70} ${Math.sin(i / 16 * 6.283 + .08) * 70}Z" fill="${pal.accent}" opacity=".18"/>`).join('')}</svg>`, prodWrap, { position: 'absolute', inset: -40 * M + 'px' });
+const glow = K.el('div', '', '', prodWrap, { position: 'absolute', left: '50%', top: '55%', width: 70 * M + 'px', height: 70 * M + 'px', transform: 'translate(-50%,-50%)', borderRadius: '50%', background: `radial-gradient(circle, ${pal.accent}88, transparent 65%)` });
+const prod = K.el('div', '', C.image ? `<img src="${K.esc(C.image)}" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 ${3 * M}px ${5 * M}px #0006)">` : `
+  <svg viewBox="0 0 100 200" width="100%" height="100%" style="filter:drop-shadow(0 ${2.5 * M}px ${4 * M}px rgba(0,0,0,.45))">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="${pal.primary}"/><stop offset=".55" stop-color="${pal.primary}" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="cl"><path d="M38 8h24v22c0 6 16 14 16 30v122a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V60c0-16 16-24 16-30z"/></clipPath></defs>
+    <rect x="36" y="0" width="28" height="14" rx="3" fill="${pal.accent}"/>
+    <path d="M38 8h24v22c0 6 16 14 16 30v122a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V60c0-16 16-24 16-30z" fill="url(#g1)"/>
+    <g clip-path="url(#cl)"><rect class="liq" x="0" y="70" width="100" height="140" fill="${pal.accent}" opacity=".35"/><rect class="shine" x="-60" y="0" width="40" height="200" fill="url(#g2)" transform="skewX(-15)"/></g>
+    <rect x="26" y="92" width="48" height="56" rx="6" fill="#fff" opacity=".95"/>
+    <text x="50" y="118" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="900" font-size="12" fill="${pal.primary}">${K.esc((C.brand || C.product || '').slice(0, 10))}</text>
+    <text x="50" y="134" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="600" font-size="6.5" fill="#333">${K.esc((C.product_short || C.product || '').slice(0, 18))}</text>
+  </svg>`, prodWrap, { position: 'absolute', inset: 0 });
+
+/* chữ */
+const txt = K.el('div', 'layer', '', st, { display: 'flex', flexDirection: 'column', justifyContent: PORTRAIT ? 'flex-end' : 'center', alignItems: PORTRAIT ? 'center' : 'flex-start', padding: PORTRAIT ? `0 ${7 * M}px ${16 * M}px` : `0 ${8 * M}px`, textAlign: PORTRAIT ? 'center' : 'left' });
+const lineBox = K.el('div', '', '', txt, { width: PORTRAIT ? '100%' : '50%', position: 'relative', minHeight: PORTRAIT ? 'auto' : '60%', display: 'flex', flexDirection: 'column', justifyContent: 'center' });
+
+// 1. HOOK — chữ lớn giữa khung, sản phẩm chưa xuất hiện
+const hook = K.el('div', 'layer center', '', st, { padding: `0 ${8 * M}px` });
+const hookT = K.el('div', 'brandmark', '', hook, { fontSize: (PORTRAIT ? 12 : 11.5) * M + 'px', lineHeight: 1.02, maxWidth: '90%' });
+const hw = K.wordsIn(hookT, C.hook || '', S[0].at + .15, { stagger: .09 });
+tl.from(hook, { scale: 1.12, duration: S[0].len, ease: 'power1.out' }, S[0].at);
+K.vo(S[0].at + .2, voHook); K.sfx(S[0].at + .1, 'whoosh');
+tl.to(hookT, { yPercent: -40, opacity: 0, filter: 'blur(12px)', duration: .55, ease: 'power3.in' }, S[1].at - .3);
+tl.set([prodBox, txt], { opacity: 0 }, 0);
+
+// 2. SẢN PHẨM lộ diện
+tl.set([prodBox, txt], { opacity: 1 }, S[1].at - .05);
+tl.from(prodWrap, { y: 60 * M, rotate: -8, scale: .6, duration: 1.2, ease: 'back.out(1.6)' }, S[1].at);
+tl.from(glow, { scale: 0, opacity: 0, duration: 1.4 }, S[1].at + .1);
+tl.fromTo(rays, { rotate: 0, opacity: 0 }, { rotate: 60, opacity: 1, duration: K.total, ease: 'none' }, S[1].at);
+tl.to(prodWrap, { y: -2.2 * M, duration: 1.6, yoyo: true, repeat: Math.ceil(K.total / 1.6), ease: 'sine.inOut' }, S[1].at + 1.2);
+tl.fromTo(prod.querySelector('.shine'), { attr: { x: -60 } }, { attr: { x: 140 }, duration: 1.1, ease: 'power2.inOut' }, S[1].at + .7);
+const pName = K.el('div', 'brandmark', '', lineBox, { fontSize: (PORTRAIT ? 10 : 10) * M + 'px', lineHeight: 1, color: pal.text });
+const pTag = K.el('div', '', '', lineBox, { fontSize: (PORTRAIT ? 4.8 : 4.4) * M + 'px', fontWeight: 600, color: pal.accent, marginTop: 2 * M + 'px' });
+const pw = K.wordsIn(pName, C.product || C.brand || '', S[1].at + .35);
+const tw = K.wordsIn(pTag, C.tagline || '', S[1].at + .75, { stagger: .04 });
+K.vo(S[1].at + .3, voProd); K.sfx(S[1].at + .05, 'impact'); K.sfx(S[1].at + .7, 'sparkle');
+K.wordsOut([...pw, ...tw], S[2] ? S[2].at - .35 : S[S.length - 1].at - .35);
+
+// 3. LỢI ÍCH — danh sách cộng dồn: ý mới bay vào, ý cũ mờ đi; số lớn chạy nền
+const list = K.el('div', '', '', lineBox, { position: 'absolute', display: 'flex', flexDirection: 'column', gap: 2.4 * M + 'px', ...(PORTRAIT ? { left: 7 * M + 'px', right: 7 * M + 'px', bottom: 14 * M + 'px', alignItems: 'center' } : { left: 0, right: 0, top: '50%', transform: 'translateY(-50%)', alignItems: 'flex-start' }) });
+const bigNum = K.el('div', 'brandmark', '', txt, { position: 'absolute', fontSize: 34 * M + 'px', lineHeight: 1, color: pal.text, opacity: 0, ...(PORTRAIT ? { right: 4 * M + 'px', top: 6 * M + 'px' } : { left: 4 * M + 'px', top: 2 * M + 'px' }) });
+const rows = benefits.map((b, i) => { const r = K.el('div', 'chip', `<span style="display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:${pal.bg};flex:none">${K.icon(b.icon || icons[i % icons.length], pal.accent)}</span><span></span>`, list, { background: pal.accent, color: pal.bg, fontSize: (PORTRAIT ? 5.2 : 4.6) * M + 'px', padding: `${1.2 * M}px ${3.4 * M}px ${1.2 * M}px ${1.2 * M}px`, boxShadow: `0 ${M}px ${3 * M}px #0004` }); r.lastChild.textContent = b.text; tl.set(r, { opacity: 0 }, 0); return r; });
+benefits.forEach((b, i) => { const sc = S[2 + i], r = rows[i];
+  tl.fromTo(r, { opacity: 0, x: PORTRAIT ? 0 : -30 * M, y: PORTRAIT ? 12 * M : 0, scale: .7 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: .75, ease: 'back.out(1.7)' }, sc.at + .05);
+  tl.from(r.querySelector('.ico'), { rotate: -200, scale: 0, duration: .8, ease: 'back.out(2)' }, sc.at + .2);
+  if (i) tl.to(rows.slice(0, i), { opacity: .45, scale: .94, transformOrigin: 'left center', duration: .4 }, sc.at);
+  tl.set(bigNum, { textContent: String(i + 1).padStart(2, '0') }, sc.at); tl.fromTo(bigNum, { opacity: 0, yPercent: 30 }, { opacity: .07, yPercent: 0, duration: .7 }, sc.at);
+  tl.to(prodWrap, { rotate: i % 2 ? -5 : 5, duration: .5, ease: 'back.out(3)' }, sc.at + .1);
+  K.vo(sc.at + .15, b.vo || b.text); K.sfx(sc.at + .05, 'pop');
+});
+if (benefits.length) { const last = S[2 + benefits.length - 1]; tl.to(rows, { opacity: 0, x: PORTRAIT ? 0 : -20 * M, stagger: .05, duration: .35, ease: 'power3.in' }, last.at + last.len - .4); tl.to(bigNum, { opacity: 0, duration: .3 }, last.at + last.len - .3); }
+// chữ thương hiệu khổng lồ trôi chậm phía sau
+const marquee = K.el('div', 'brandmark', K.esc(((C.brand || C.product || '') + ' · ').repeat(6)), st, { position: 'absolute', top: PORTRAIT ? '40%' : '62%', left: 0, whiteSpace: 'nowrap', fontSize: 26 * M + 'px', color: 'transparent', WebkitTextStroke: `${.18 * M}px ${pal.text}`, opacity: .1, zIndex: 0 });
+st.insertBefore(marquee, st.children[1]); tl.fromTo(marquee, { x: 0 }, { x: -120 * M, duration: K.total, ease: 'none' }, 0);
+
+// 4. CTA + logo
+const end = S[S.length - 1];
+tl.to(prodWrap, { rotate: 0, scale: PORTRAIT ? .8 : .9, x: PORTRAIT ? 0 : 6 * M, y: PORTRAIT ? -6 * M : 0, duration: .9, ease: 'expo.inOut' }, end.at - .2);
+const cta = K.el('div', '', '', lineBox);
+const ctaT = K.el('div', 'brandmark', '', cta, { fontSize: (PORTRAIT ? 9 : 8.5) * M + 'px', lineHeight: 1.02 });
+const btn = K.el('div', 'chip', `${K.icon('cart', pal.text)}<span>${K.esc(C.button || C.cta_button || 'Mua ngay')}</span>`, cta, { background: pal.primary, color: pal.text, fontSize: (PORTRAIT ? 5 : 4.4) * M + 'px', marginTop: 3.5 * M + 'px', boxShadow: `0 ${M}px ${3 * M}px ${pal.primary}66` });
+const brandT = K.el('div', 'brandmark', K.esc(C.brand || ''), cta, { fontSize: (PORTRAIT ? 4.4 : 3.6) * M + 'px', opacity: .85, marginTop: 5 * M + 'px', letterSpacing: '.2em', textTransform: 'uppercase' });
+K.wordsIn(ctaT, C.cta || '', end.at + .1);
+tl.from(btn, { scale: 0, duration: .8, ease: 'elastic.out(1,.5)' }, end.at + .6);
+tl.to(btn, { scale: 1.06, duration: .45, yoyo: true, repeat: 5, ease: 'sine.inOut' }, end.at + 1.4);
+tl.from(brandT, { opacity: 0, letterSpacing: '.8em', duration: 1.2 }, end.at + .8);
+K.vo(end.at + .15, voCta); K.sfx(end.at + .6, 'ding');
+K.finish();
+</script>
+</body></html>

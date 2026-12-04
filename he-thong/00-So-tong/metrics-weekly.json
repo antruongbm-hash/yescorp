@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "auditRule": "AUDIT-002 Quality Gate: daysTracked >= 28 AND profitVnd > 0 (or profitUsd > 0) AND verifiedSource != ''",
+  "updatedAt": "2026-11-27T21:27:00+07:00",
+  "pages": [
+    {
+      "id": "don-cot",
+      "name": "Don Cốt (Character Media)",
+      "owner": "Tiểu Đệ / PULSE",
+      "daysTracked": 0,
+      "audienceFollowers": null,
+      "engagementCommentSaveRate": null,
+      "conversionLeadsOrClicks": null,
+      "revenueUsd": 0,
+      "costUsd": 0,
+      "profitUsd": 0,
+      "verifiedSource": "Chờ Tiểu Đệ điền số liệu thật từ Meta Insights",
+      "status": "HOLD_COLLECTING_DATA"
+    },
+    {
+      "id": "that-ra-la",
+      "name": "Thật Ra Là (Cảm xúc / Chữa lành)",
+      "owner": "Tiểu Đệ / PULSE",
+      "daysTracked": 0,
+      "audienceFollowers": null,
+      "engagementCommentSaveRate": null,
+      "conversionLeadsOrClicks": null,
+      "revenueUsd": 0,
+      "costUsd": 0,
+      "profitUsd": 0,
+      "verifiedSource": "Chờ Tiểu Đệ điền số liệu thật từ Meta Insights",
+      "status": "HOLD_COLLECTING_DATA"
+    },
+    {
+      "id": "tram-anh",
+      "name": "Trâm Anh (AI KOL Fitness / Affiliate)",
+      "owner": "Tiểu Đệ + Antigravity",
+      "daysTracked": 0,
+      "audienceFollowers": null,
+      "engagementCommentSaveRate": null,
+      "conversionLeadsOrClicks": null,
+      "revenueUsd": 0,
+      "costUsd": 0,
+      "profitUsd": 0,
+      "verifiedSource": "Chờ Tiểu Đệ điền số liệu thật sau khi lên bài",
+      "status": "HOLD_COLLECTING_DATA"
+    },
+    {
+      "id": "doan-mon",
+      "name": "Đoan Môn (Evergreen Case)",
+      "owner": "Tiểu Đệ",
+      "daysTracked": 0,
+      "audienceFollowers": null,
+      "engagementCommentSaveRate": null,
+      "conversionLeadsOrClicks": null,
+      "revenueUsd": 0,
+      "costUsd": 0,
+      "profitUsd": 0,
+      "verifiedSource": "Case ngoài tạm gác theo HUB.md",
+      "status": "PAUSED_EVERGREEN"
+    }
+  ]
+}

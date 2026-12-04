@@ -1,0 +1,80 @@
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--text);background:var(--bg);--u:calc(var(--m) * 1px)}
+.layer{position:absolute;inset:0}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.word{display:inline-block;white-space:pre;will-change:transform}
+.ch{display:inline-block;white-space:pre}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-repeat:repeat}
+.vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.35))}
+.chip{display:inline-flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:999px;font-weight:800}
+.ico{width:1em;height:1em;flex:none}
+.brandmark{font-weight:900;letter-spacing:-.02em}
+</style>
+<script>
+/* A.I CORP motion kit — dùng chung cho mọi khung mẫu. Khung đọc nội dung từ window.C (JSON Muse điền) */
+(function () {
+  const C = window.C = JSON.parse(document.getElementById('content').textContent || '{}');
+  const R = String(C.ratio || '16:9').replace(/\s/g, '');
+  const SZ = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350] }[R] || [1920, 1080];
+  const [W, H] = SZ, M = Math.min(W, H) / 100, PORTRAIT = H > W;
+  const pal = Object.assign({ bg: '#0E1220', primary: '#FF5A36', accent: '#FFD23F', text: '#FFFFFF', soft: '#9AA3B8' }, C.colors || {});
+  const st = document.getElementById('stage');
+  Object.assign(st.style, { width: W + 'px', height: H + 'px' }); st.dataset.width = W; st.dataset.height = H;
+  st.style.setProperty('--m', M); for (const k in pal) st.style.setProperty('--' + k, pal[k]);
+  const tl = window.__tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .8 } });
+  const AUD = window.__audio = { vo: [], sfx: [], music: C.music || 'upbeat' };
+  const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+  const K = window.K = {
+    C, W, H, M, PORTRAIT, pal, st, tl, AUD,
+    u: n => n * M + 'px',
+    el(tag, cls, html, parent, style) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (style) Object.assign(e.style, style); (parent || st).appendChild(e); return e; },
+    esc: s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
+    splitWords(e, text) { e.innerHTML = String(text || '').split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="mask"><span class="word">${K.esc(w)}</span></span>`).join(''); return [...e.querySelectorAll('.word')]; },
+    splitChars(e, text) { e.innerHTML = [...String(text || '')].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : K.esc(c)}</span>`).join(''); return [...e.querySelectorAll('.ch')]; },
+    fit(e, maxPx, minPx) { let s = maxPx; e.style.fontSize = s + 'px'; const box = e.parentElement; let n = 0; while (n++ < 40 && s > minPx && (e.scrollWidth > box.clientWidth * .98 || e.scrollHeight > box.clientHeight * .98)) { s *= .93; e.style.fontSize = s + 'px'; } return s; },
+    vo(t, text) { if (text && String(text).trim()) AUD.vo.push({ t: +t.toFixed(2), text: String(text).trim() }); },
+    sfx(t, type) { AUD.sfx.push({ t: +Math.max(0, t).toFixed(2), type }); },
+    /* độ dài một cảnh: đủ để giọng đọc xong câu (~2,7 chữ/giây) */
+    sceneLen: (text, min) => Math.max(min || 2, words(text) / 2.7 + .7),
+    words,
+    /* chia lại thời lượng các cảnh cho khớp thời lượng brief (nếu có) */
+    plan(lens) { const tot = lens.reduce((a, b) => a + b, 0), want = +C.duration || 0; const k = want ? Math.max(.75, Math.min(1.6, want / tot)) : 1; let t = 0; const out = lens.map(l => { const s = { at: t, len: l * k }; t += l * k; return s; }); K.total = t; return out; },
+    finish(total) { const T = total || K.total; st.dataset.duration = T.toFixed(2); window.__duration = T; tl.set({}, {}, T); if (!AUD.vo.length) delete AUD.vo; },
+    icon(name, color) {
+      const P = {
+        bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', check: '<path d="M4 12.5 9.5 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+        star: '<path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/>', heart: '<path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/>',
+        clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+        leaf: '<path d="M20 4C9 4 4 9 4 16c0 2 .6 3.4 1 4 1-6 5-10 11-12-5 3-8 7-9 12 9 1 13-6 13-16z"/>', rocket: '<path d="M14 3c4 0 7 3 7 7l-5 5-6-6zM9 10l5 5-2 4-2-1-3-3-1-2zM5 15c-2 1-2 4-2 6 2 0 5 0 6-2z"/>',
+        idea: '<path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/>', chat: '<path d="M4 4h16v12H8l-4 4z"/>',
+        chart: '<path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/>', phone: '<rect x="6" y="2" width="12" height="20" rx="3"/>', coffee: '<path d="M4 8h13v6a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM17 10h2a2 2 0 0 1 0 4h-2"/>',
+        gift: '<path d="M3 9h18v4H3zM5 13h14v8H5zM11 9h2v12h-2zM12 9C9 9 7 4 10 4c1.5 0 2 2 2 5 0-3 .5-5 2-5 3 0 1 5-2 5z"/>', shield: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/>',
+        sun: '<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+        money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3" fill="#0003"/>', user: '<circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/>',
+        cart: '<path d="M2 3h3l2.4 11h11L21 6H6.2"/><circle cx="9" cy="19.5" r="1.8"/><circle cx="17" cy="19.5" r="1.8"/>', play: '<path d="M7 4v16l13-8z"/>', sparkle: '<path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z"/>'
+      };
+      const key = P[name] ? name : 'sparkle';
+      return `<svg class="ico" viewBox="0 0 24 24" fill="${color || 'currentColor'}" style="color:${color || 'currentColor'}">${P[key]}</svg>`;
+    },
+    /* nền chuyển động: các khối tròn mờ trôi + hạt — giúp khung không bao giờ đứng yên */
+    ambient(parent, colors, n = 5) {
+      const box = K.el('div', 'layer', '', parent || st); const T = Math.max(6, +C.duration || 20) / 2;
+      for (let i = 0; i < n; i++) { const s = (30 + (i * 37) % 40) * M, b = K.el('div', '', '', box, { position: 'absolute', width: s + 'px', height: s + 'px', borderRadius: '50%', background: `radial-gradient(circle, ${colors[i % colors.length]}, transparent 68%)`, opacity: .6, left: ((i * 29) % 90) + '%', top: ((i * 47) % 85) + '%' });
+        tl.fromTo(b, { x: 0, y: 0, scale: 1 }, { x: ((i % 2 ? 1 : -1) * (22 + i * 5)) * M, y: ((i % 3 ? -1 : 1) * (18 + i * 4)) * M, scale: 1.25, duration: T, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 0); }
+      // hạt sáng bay lên liên tục — khung không bao giờ đứng yên
+      for (let i = 0; i < 26; i++) { const sz = (.5 + (i % 4) * .35) * M, p = K.el('div', '', '', box, { position: 'absolute', width: sz + 'px', height: sz + 'px', borderRadius: '50%', background: colors[i % colors.length], opacity: .55, left: ((i * 37) % 100) + '%', top: ((i * 53) % 100) + '%' }); const dur = 4 + (i % 5); tl.fromTo(p, { y: 6 * M, x: 0, opacity: 0 }, { y: -(30 + i % 20) * M, x: ((i % 2 ? 1 : -1) * (4 + i % 6)) * M, opacity: .7, duration: dur, ease: 'sine.inOut', yoyo: true, repeat: Math.ceil(80 / dur) }, (i % 7) * .15); }
+      const g = K.el('div', 'grain', '', parent || st); if (!K._noise) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), im = x.createImageData(128, 128); let sd = 7; for (let i = 0; i < im.data.length; i += 4) { sd = (sd * 16807) % 2147483647; const v = sd % 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); K._noise = c.toDataURL(); } g.style.backgroundImage = `url(${K._noise})`; K.el('div', 'vign', '', parent || st); return box;
+    },
+    /* chữ xuất hiện từng từ trượt lên trong mặt nạ */
+    wordsIn(e, text, at, o = {}) { const ws = K.splitWords(e, text); tl.from(ws, { yPercent: 110, rotate: o.rot || 4, duration: o.dur || .9, stagger: o.stagger || .07, ease: 'expo.out' }, at); return ws; },
+    wordsOut(ws, at) { tl.to(ws, { yPercent: -110, duration: .5, stagger: .03, ease: 'power3.in' }, at); },
+  };
+  window.addEventListener('error', e => { window.__err = String(e.message || e); });
+})();
+</script>

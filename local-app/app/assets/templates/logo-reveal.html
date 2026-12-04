@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>logo-reveal</title></head><body>
+<div id="stage"></div>
+<script type="application/json" id="content">/*CONTENT*/</script>
+<!--KIT-->
+<script>
+/* KHUNG: Logo reveal — hạt hội tụ, vòng sáng bùng, ký hiệu xoay vào, chữ thương hiệu bật từng ký tự, quét sáng, slogan */
+const { C, M, pal, st, tl } = K;
+const sym = (C.symbol || (C.brand || 'A').trim()[0] || 'A').toUpperCase();
+const S = K.plan([2.2, Math.max(3, K.sceneLen(C.vo || C.tagline || '', 3))]);
+K.ambient(st, [pal.primary, pal.accent], 3);
+const box = K.el('div', 'layer center', '', st);
+// hạt bay từ ngoài vào tâm
+const dots = Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, r = (30 + (i * 13) % 40) * M; const d = K.el('div', '', '', box, { position: 'absolute', width: (1.4 + i % 3) * M + 'px', height: (1.4 + i % 3) * M + 'px', boxShadow: `0 0 ${2 * M}px ${pal.accent}`, borderRadius: '50%', background: i % 2 ? pal.accent : pal.primary }); tl.fromTo(d, { x: Math.cos(a) * r, y: Math.sin(a) * r, opacity: 0, scale: .3 }, { x: 0, y: 0, opacity: 1, scale: 1, duration: 1.4, ease: 'power3.in' }, (i % 8) * .03); tl.to(d, { opacity: 0, duration: .1 }, 1.6); return d; });
+const flash = K.el('div', '', '', box, { position: 'absolute', width: 40 * M + 'px', height: 40 * M + 'px', borderRadius: '50%', background: `radial-gradient(circle, ${pal.text}, ${pal.accent}55 40%, transparent 70%)` });
+tl.fromTo(flash, { scale: 0, opacity: 0 }, { scale: 2.4, opacity: 1, duration: .5, ease: 'expo.out' }, 1.55); tl.to(flash, { opacity: 0, duration: .8 }, 1.9);
+const rings = [0, 1, 2].map(k => { const r = K.el('div', '', '', box, { position: 'absolute', width: 30 * M + 'px', height: 30 * M + 'px', borderRadius: '50%', border: `${.4 * M}px solid ${k % 2 ? pal.primary : pal.accent}` }); tl.fromTo(r, { scale: .2, opacity: 1 }, { scale: 2.2 + k * .5, opacity: 0, duration: 1.6, ease: 'expo.out' }, 1.6 + k * .12); return r; });
+const lock = K.el('div', '', '', box, { display: 'flex', alignItems: 'center', gap: 4 * M + 'px', flexDirection: K.PORTRAIT ? 'column' : 'row' });
+const mark = K.el('div', 'brandmark', K.esc(sym), lock, { width: 32 * M + 'px', height: 32 * M + 'px', borderRadius: 8 * M + 'px', display: 'grid', placeItems: 'center', fontSize: 21 * M + 'px', background: `linear-gradient(135deg, ${pal.primary}, ${pal.accent})`, color: pal.bg, boxShadow: `0 ${2 * M}px ${6 * M}px ${pal.primary}66` });
+const words = K.el('div', '', '', lock, { textAlign: K.PORTRAIT ? 'center' : 'left' });
+const name = K.el('div', 'brandmark', '', words, { fontSize: 17 * M + 'px', lineHeight: 1.05, position: 'relative', overflow: 'hidden', paddingTop: .1 * 17 * M + 'px' });
+const chars = K.splitChars(name, C.brand || '');
+const shine = K.el('div', '', '', name, { position: 'absolute', top: 0, bottom: 0, width: '30%', background: 'linear-gradient(90deg, transparent, #ffffffaa, transparent)', transform: 'skewX(-20deg)' });
+const tag = K.el('div', '', '', words, { fontSize: 5.2 * M + 'px', fontWeight: 600, color: pal.accent, marginTop: 1.5 * M + 'px', letterSpacing: '.06em' });
+tl.from(mark, { scale: 0, rotate: -180, duration: 1, ease: 'back.out(1.6)' }, 1.6);
+tl.from(chars, { yPercent: 110, opacity: 0, rotate: 10, duration: .7, stagger: .045, ease: 'back.out(2)' }, S[1].at + .1);
+tl.fromTo(shine, { left: '-40%' }, { left: '120%', duration: .9, ease: 'power2.inOut' }, S[1].at + .9);
+K.wordsIn(tag, C.tagline || '', S[1].at + .8, { stagger: .05 });
+tl.to(lock, { scale: 1.08, duration: S[1].len, ease: 'sine.inOut' }, S[1].at);
+tl.to(mark, { rotate: 8, y: -1.5 * M, duration: .9, yoyo: true, repeat: Math.ceil(S[1].len / .9) + 2, ease: 'sine.inOut' }, 2.6);
+tl.fromTo(shine, { left: '-40%' }, { left: '120%', duration: .9, ease: 'power2.inOut', repeat: 3, repeatDelay: .5 }, S[1].at + 2.2);
+const orbit = K.el('div', '', '', box, { position: 'absolute', width: 70 * M + 'px', height: 70 * M + 'px', borderRadius: '50%', border: `${.25 * M}px dashed ${pal.accent}66` }); tl.fromTo(orbit, { rotate: 0, opacity: 0, scale: .8 }, { rotate: 120, opacity: 1, scale: 1, duration: K.total, ease: 'none' }, 1.6);
+K.sfx(.1, 'riser'); K.sfx(1.55, 'impact'); K.sfx(S[1].at + .9, 'sparkle');
+K.vo(S[1].at + .6, C.vo || '');
+K.finish();
+</script>
+</body></html>
