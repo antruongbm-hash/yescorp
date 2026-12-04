@@ -139,6 +139,24 @@
 | Hard-fail (sai ký tên · sai lane · lỗi giải phẫu · trôi mặt) | Không qua EMA: combo `w ← max(0.05, w − 0.40)` ngay; pattern lần 1 −0.20 · lần 2 −0.40 + chặn blockset gây lỗi · lần 3 `blocked` toàn scope tới khi sửa ở tầng thư viện và CEO/Founder gỡ bằng `manual_adjust` |
 | Metrics bài đăng (24–72h) | **Hiện TẮT (S3 GĐ1)** — sự kiện `metric` bị bỏ qua khi tính weights. Chỉ bật lại khi CEO/Founder chốt riêng ở GĐ3. |
 
+**(e) SYNAPSE ĐIỀU TIẾT TIỀN KỲ + SYNAPSE QC CHỮ (Founder lệnh thiết kế WhatsApp 23:00, 04/12/2026 — flow tiền kỳ Mục 10.9 được chính thức hoá thành synapse của hệ, để hệ TỰ ÁP trong mọi lô sau, không phụ thuộc nhắc tay):**
+
+Chuỗi sản xuất là một **chuỗi nút có cổng nối tiếp** trong đồ thị kích hoạt — mỗi nút chỉ kích hoạt khi cổng của nút trước đã pass:
+
+`node-khoa-chu ──gate──► node-sinh-ref ──gate──► node-prompt-dong-bo ──gate──► node-sinh-anh ──► node-qc`
+
+| Nút | Cổng (hard-gate — chặn là trọng số cạnh = 0, không kích hoạt được) | Sự kiện khi chặn |
+|---|---|---|
+| `node-khoa-chu` | Câu chữ qua cổng lựa chọn theo đích (Mục 10.3) + đạt TC7 text ngắn (K-74); lô tự làm bắt buộc có ✅ Founder; xác định được cụm trục | `prepro_gate_blocked{gate: "chu", ly_do}` |
+| `node-sinh-ref` | Đủ 4 ref có nhãn theo thứ tự cố định (sheet khóa · quần áo · bối cảnh · ánh sáng); ref chỉ lấy từ kho refs-win/sheet đã khóa | `prepro_gate_blocked{gate: "ref", thieu: [...]}` |
+| `node-prompt-dong-bo` | Prompt chứa TRỌN 5 trường spec: nhân vật + ký tên · trang phục + chất liệu · bối cảnh + ánh sáng · câu chữ nguyên văn + cách nhấn từ trục · chất liệu bề mặt chở chữ (+ thiết bị tạo hình nếu dùng). Thiếu 1 trường = chặn | `prepro_gate_blocked{gate: "prompt", thieu_truong: [...]}` |
+| `node-sinh-anh` | Chỉ kích hoạt khi cả 3 cổng trên đã pass trong cùng một asset; sinh hoàn chỉnh 1 lần, chữ đi cùng ảnh | — |
+| `node-qc` | QC 5 lớp (Mục 10.9) — là nút cuối của chuỗi, sau nó chỉ có đóng gói | — |
+
+- **Không tồn tại nút hậu kỳ trong đồ thị:** sau `node-qc` không có cạnh nào dẫn tới một nút "sửa/ghép trên ảnh". Cạnh quay lui DUY NHẤT từ `node-qc` dẫn về `node-prompt-dong-bo` (lỗi spec) / `node-sinh-ref` (lỗi ref) / `node-khoa-chu` (lỗi chữ) — "không vá hậu kỳ" là tính chất của ĐỒ THỊ, không phải kỷ luật tự giác của ghế chạy.
+- **Synapse QC chữ — pattern `CHU-KHONG-DONG-BO`:** mã lỗi "chữ không đồng bộ với ảnh" được đăng ký là một `negative_pattern` chính thức trong `neural-weights.json` (cùng họ `mole-missing` · `short-proportions`): 3 dấu hiệu — (i) lệch tông trắng viền bảng · (ii) lệch phối cảnh/bề mặt · (iii) dấu hiệu ghép sau (không bám ánh sáng/chất liệu). Phát hiện → phát sự kiện `text_desync_detected{dau_hieu}` + quay lui về `node-prompt-dong-bo` + trừ trọng số theo thang hard-fail sẵn có của (d): pattern lần 1 −0.20 · lần 2 −0.40 + chặn blockset prompt gây lỗi · lần 3 `blocked` toàn scope tới khi sửa ở tầng prompt mẫu và CEO/Founder gỡ bằng `manual_adjust`. Combo/prompt-pattern nào sinh chữ đồng bộ ổn định được cộng tín hiệu PASS như các pattern tốt khác qua EMA.
+- **Tự áp, không nhắc tay:** mọi lô sản xuất (bảng cầm · in áo · overlay) đều chạy qua chuỗi synapse này theo mặc định của hệ; bản người-đọc của chuỗi là flow tại Mục 10.9. Ghế chạy không cần lệnh nhắc từng lô — cổng nằm ngay trên đường kích hoạt.
+
 **Kiểm chứng nó hoạt động:** KPI N3 (độ lệch phân việc/quá tải) + KPI sản xuất ở Mục 5; tiêu chí GĐ2 của thiết kế neuron V1 giữ nguyên: tỉ lệ PASS của phần khai thác phải cao hơn phần khám phá ≥10 điểm % — bằng chứng trọng số có tác dụng thật.
 
 ### 2.3. TÍNH CHẤT 3 — CÁC GHẾ THÔNG BÁO CHO NHAU (sự kiện lan truyền liên hệ)
@@ -159,6 +177,8 @@
 | `lease_expired` / `node_stale` | Lease hết hạn hoặc heartbeat nút quá 15 phút | Watchdog → ghế rảnh kế tiếp nhặt việc; báo chủ động nếu là sự cố hạ tầng | Watchdog + system_log |
 | `incident` | Sự cố (Page mất · poller chết · credit cạn…) | Cả hệ qua system_log + room báo cáo; **Founder không bao giờ là người đầu tiên phát hiện** | system_log hub + room Telegram |
 | `decision_answered` | CEO/Founder trả lời 1 DEC | Ghế đề xuất: triển khai trong phạm vi ngay, không giữ chờ | Hub (heartbeat `decisions_answered`) |
+| `prepro_gate_blocked` | Một cổng tiền kỳ chặn asset (chữ chưa qua cổng · thiếu ref · prompt thiếu trường spec) | Ghế sở hữu asset: bổ sung đúng trường thiếu ở tiền kỳ, không lách cổng | File trạng thái asset + events.jsonl |
+| `text_desync_detected` | QC phát hiện pattern CHU-KHONG-DONG-BO trên ảnh có chữ | Vòng học trọng số (trừ pattern theo thang hard-fail) + ghế sở hữu asset quay lui tiền kỳ sinh lại | neural-events.jsonl + file trạng thái asset |
 
 **(b) FLOW CLAIM nằm ở đâu trong mô hình synapse:** FLOW CLAIM là **synapse đầu vào duy nhất của tín hiệu verdict Founder**:
 
@@ -173,6 +193,14 @@ sự kiện đã có claim thì không báo/claim lại) ──► 1 claim = 1 c
 Lên GitHub: claims.json được mirror thành `state/claims.json` + mỗi chuyển trạng thái claim nối 1 dòng vào `state/events.jsonl` (Mục 4d) — synapse không đổi hành vi, chỉ có thêm bộ nhớ bền phía sau. Telegram giữ vai trò kênh báo cáo + duyệt (luật kênh đã chốt), KHÔNG phải nơi lưu trạng thái.
 
 **(c) Độ trễ lan truyền là số đo được:** mỗi sự kiện ghi `ts` phát và `ts` ghế nghe xử lý xong (trong claim/task tương ứng) → KPI N4 ở Mục 5. Sự kiện quá ngưỡng trễ mà chưa có xử lý = watchdog báo, tối đa 3 lần/mục/ngày, leo thang sau 2 giờ.
+
+**(d) SYNAPSE LẮNG NGHE SNAPGEN (Founder lệnh WhatsApp 22:51, 04/12/2026):** một nút điều tiết CHUYÊN poll trạng thái Snapgen theo chu kỳ — tai nghe thường trực của khối Muse với trạm sinh ảnh, thay cho việc mỗi lượt sản xuất tự dò trạng thái rời rạc.
+
+- **Vòng nó lắng nghe (đúng vòng của trạm):** `submit → ghi uuid → poll → ảnh về → QC` — nguồn sự thật là `loop-state/*.json` + `manifest.json` của từng asset trong trạm (`hidden_files/snapgen-runner/`): uuid đang mở · trạng thái poll · phân loại lỗi (HARD = policy, dừng asset · INFRA = status 3 / System error / high-traffic / proxy / 429-5xx, backoff không tính trần QC) · số lượt QC đã dùng / trần 5 · credit key#2/#3.
+- **Chu kỳ poll:** bám nhịp poll của trạm (25 phút + rescue 15 phút cho mỗi uuid) và nhịp rà tổng 30 phút (cron `image-task-recheck-30m` hiện đóng vai trò listener này; GĐ2 chính thức hoá thành nút có số đo độ trễ riêng như mọi synapse khác).
+- **Sự kiện nó phát vào hệ (theo bảng (a)):** `asset_qc_pass` (ảnh đạt → upscale + Drive OUTBOX + trình room) · `asset_qc_fail` (kèm lớp lỗi → sửa prompt theo `prompt_fix_rules.json`) · `asset_ceiling` (chạm trần 5 lượt QC → dừng asset, ghi vào tổng kết) · `infra_stall` (uuid treo quá ngưỡng / chuỗi INFRA liên tiếp → báo ghế sở hữu, không để asset chìm) · `credit_low` (credit key chạm ngưỡng → báo trước khi cạn, không để trạm chết giữa lô).
+- **Luật điều tiết cứng của nút này:** (1) có uuid đang mở thì TUYỆT ĐỐI không submit mới cho cùng asset (chống trùng + chống đốt credit); (2) lỗi INFRA không bao giờ tính vào trần QC và không kích hoạt sửa prompt; (3) nút chỉ NGHE + PHÁT sự kiện + điều tiết nhịp — không tự QC thay lớp QC, không tự khóa asset thay verdict Founder; (4) mọi chuyển trạng thái nó quan sát được đều ghi 1 dòng `neural-events.jsonl` để vòng học trọng số (Mục 2.2d) dùng lại.
+- **Vì sao cần nút riêng:** các sự cố trạm đã gặp (uuid mồ côi · poll high-traffic kéo dài · credit cạn giữa lô · submit trùng) đều là lỗi "không ai nghe thấy kịp" — synapse này biến trạm từ hộp đen thành một đầu vào có nhịp, có số đo, có báo động như mọi synapse khác của hệ.
 
 ---
 
@@ -466,9 +494,10 @@ Mỗi cặp (đích × mục) có một bài test riêng. "Đạt" cho đích n�
 4. **Nhiều đích = nhiều cổng độc lập:** một mục gắn 3 đích thì có 3 bản ghi verdict riêng; đạt ở `dang-page-chu` không mở cổng ở `in-ao` (đây chính là trường hợp nhóm đạo lý K-71: đạt Page chữ, chặn in áo).
 5. **Ai chấm chuẩn:** ghế sản xuất chấm lần đầu (tự chấm + ghi evidence là kết quả test cụ thể, vd biên bản test "à! + cười" theo K-73) → **QC chéo** của ghế khác/người rà độc lập xác nhận → **verdict Founder là chuẩn cuối**: verdict của Founder ghi đè trạng thái cổng của mục cho đích đó (chọn = mở/ khóa đạt; xóa = chặn + ghi lý do), và mọi thay đổi trạng thái cổng đều ghi lại `updated_by / updated_at` (10.5).
 6. **Đổi luật đích chỉ ở tầng luật:** họ được phép / họ chặn cứng / bài test của một đích chỉ đổi được bằng lệnh Founder hoặc quyết CEO — người chọn, người rà, người chấm đều không tự nới cổng trong lúc chọn.
-7. **Cổng thứ tự text → ảnh (Founder chốt tin 1239, 22:26):** text phải được Founder ✅ trước khi sản xuất ảnh từ nó. Order ảnh chỉ được phát khi câu text đã có verdict CHỌN; câu chưa có verdict = cổng chặn ở bước sản xuất ảnh (không phải ở bước chọn text). Verdict ảnh (✅/🗑 trên tin ảnh) là cổng riêng của ảnh, không thay thế verdict text.
+7. **Cổng thứ tự text → ảnh (Founder chốt tin 1239, 22:26; tinh chỉnh 22:49):** text phải được Founder ✅ trước khi sản xuất ảnh từ nó. Order ảnh chỉ được phát khi câu text đã có verdict CHỌN; câu chưa có verdict = cổng chặn ở bước sản xuất ảnh (không phải ở bước chọn text). Verdict ảnh (✅/🗑 trên tin ảnh) là cổng riêng của ảnh, không thay thế verdict text. **Ngoại lệ miễn cổng (Founder chốt WhatsApp 22:49, 04/12): content học từ nguồn ĐÃ WIN — có nguồn + số tương tác đã kiểm chứng (vd Phần 8 của K-71) — được MIỄN duyệt text vì thị trường đã duyệt thay, đi thẳng vào sản xuất. Cổng duyệt text chỉ áp cho lô TỰ LÀM/sáng tác mới. Thứ tự dùng (chốt 22:48): lô win dùng trước, lô tự làm dùng sau — không đảo.**
 8. **Chuẩn nói lái cùng nghĩa (Founder chốt tin 1232, 22:25):** họ `noi-lai-doc-nguoc` chia hai nhánh khi chấm: (a) `noi-lai` — hai vế đọc xuôi/ngược CÙNG 1 NGHĨA (hoán vị tạo cụm có nghĩa tương đương, vd điểm tâm/tâm điểm); (b) `doc-nguoc` — hai lớp nghĩa khác nhau, lớp 2 bật nghĩa mới (vd mẫu neo "xịch vào Châu"). Chỉ nhánh (a) được gọi là nói lái và được ưu tiên sản xuất trước (tin 1235); nhánh (b) không bị xóa, chấm cổng riêng theo test của nó.
-9. **Bảng cầm thống nhất một màu chữ (Founder chốt tin 1240, 22:26):** chữ trên mọi bảng cầm dùng đúng 1 màu (đen trên bảng trắng; cụm trục nhấn bằng IN ĐẬM, không đổi màu) — quy chuẩn thể hiện của đích `in-ao` biến thể cầm bảng, áp từ đợt ảnh 1 trở đi.
+9. **Bảng cầm — màu chữ thường thống nhất + nhấn 3 lớp cho từ trục (Founder chốt tin 1240, 22:26; CẬP NHẬT quy tắc nhấn WhatsApp 22:58):** phần chữ thường trên mọi bảng cầm dùng đúng 1 màu (đen trên giấy 1 màu phẳng); riêng TỪ QUAN TRỌNG (cụm trục) áp BỘ BA NHẤN: **IN ĐẬM + TO HƠN + MÀU NỔI HƠN** các từ còn lại — quy tắc này THAY quy tắc cũ "cụm trục chỉ in đậm, không đổi màu" của tin 1240. Text trên giấy dạng CHỮ NỔI (có chiều sâu/nổi khối), giấy 1 màu phẳng duy nhất (chuẩn design bảng giấy, chốt 22:58).
+10. **Ưu tiên text ngắn cho đích `in-ao` (Founder chốt WhatsApp 22:49):** khi chọn/lọc cho in áo và biến thể cầm bảng, ưu tiên mẫu NGẮN — ngắn, gọn, đọc một liếc là bắt được lớp nghĩa. Mẫu dài không qua ưu tiên này: chuyển đích khác (`dang-page-chu` · `caption-kol`) hoặc rút gọn rồi chấm lại cổng.
 
 ### 10.4. Ánh xạ neuron (dẫn chiếu Mục 2 — không viết lại, không ngược nghĩa)
 
@@ -528,6 +557,88 @@ Quy ước trường: `family` ∈ bảng 10.2a · `dest` ∈ bảng 10.2b · `s
 - **Điều kiện nghiệm thu (gate đóng chuỗi):** **từng ghế xác nhận đã nhận + đã áp dụng** — xác nhận phải có bằng chứng áp dụng (ghế đã gắn nhãn/chấm cổng cho kho/đợt chọn đầu tiên của mình theo schema mới, hoặc đã ghi sự kiện `classification_gate_*` đầu tiên), không tính xác nhận bằng phản ứng/đã đọc. Ghế nào chưa xác nhận thì giai đoạn này **chưa xong**, watchdog/hub giữ việc ở trạng thái mở và nhắc theo nhịp hiện hành; không đóng chuỗi bằng báo cáo của riêng ghế Muse.
 - **Báo cáo Founder là bước đóng chuỗi:** chỉ sau khi đủ xác nhận của các ghế, ghế Muse (hoặc CEO theo phân công tại thời điểm đó) báo cáo Founder 1 lượt đóng chuỗi: bản cập nhật đã đẩy gồm gì · ghế nào đã xác nhận kèm bằng chứng · KPI K8/K9 số đầu tiên sau cập nhật. Báo cáo này mới là mốc kết thúc chuỗi build theo lệnh 22:17.
 
+### 10.9. FLOW SẢN XUẤT + CHECKLIST QC — BẢN CHỐT 23:00, 04/12/2026: TẠO TỪ KHÂU TIỀN KỲ (Founder định nghĩa WhatsApp 23:00, 04/12 — thay bản 22:59)
+
+> **Nguyên lý gốc: mọi thứ KHÓA Ở TIỀN KỲ.** Câu chữ (đã qua cổng) → sinh ref → sinh PROMPT ĐỒNG BỘ chứa trọn spec → sinh ảnh hoàn chỉnh MỘT LẦN → QC. **Không còn khâu vá ở hậu kỳ** — ảnh lỗi thì quay về tiền kỳ sửa prompt rồi sinh lại; tuyệt đối không sửa vá trên ảnh đã sinh.
+
+**TIỀN KỲ 1 — KHÓA CÂU CHỮ (qua cổng 10.3):**
+- Thứ tự dùng (22:48): **lô WIN trước** (Phần 8 K-71 — mẫu thắng thật có nguồn/số; **miễn cổng duyệt text** theo 10.3.7) → **lô TỰ LÀM sau** (Phần 7 + sáng tác từ công thức win; **bắt buộc ✅ Founder trên room** mới qua tiền kỳ 2).
+- Tiêu chí lọc: đúng họ của đích · **TEXT NGẮN** (TC7 của K-74: in áo toàn câu ≤10 chữ · ≤2 dòng · cụm trục ≤3 chữ; bảng cầm ≤2 dòng, đọc 1 liếc ~2 giây bắt cả hai vế) · qua test của đích (cười cho đố/nói lái · WIN THẬT cho kéo comment) · chuẩn design K-75 cho in áo (2–7 từ · bố cục phân cấp · font sans extra-bold viết hoa).
+- Đầu ra của tiền kỳ 1: câu chữ NGUYÊN VĂN đã khóa + xác định rõ cụm trục + đích dùng. Không đổi chữ sau điểm này (đổi = quay lại cổng).
+
+**TIỀN KỲ 2 — SINH REF:**
+- Đủ **4 ref có nhãn** theo thứ tự cố định: **Ảnh 1 = CHARACTER SHEET đã khóa · Ảnh 2 = QUẦN ÁO · Ảnh 3 = BỐI CẢNH** (ref ánh sáng xếp sau bối cảnh). Thiếu ref = không qua tiền kỳ 3.
+- Trang phục bám concept sheet của nhân vật, **ngắn hơn** theo thông số 22:57 — vẫn mainstream. Nhân vật chỉ dùng sheet ĐÃ KHÓA. Ref chưa có thì SINH REF ở bước này (không mượn ref lạ ngoài kho refs-win).
+
+**TIỀN KỲ 3 — SINH PROMPT ĐỒNG BỘ (prompt = bản spec duy nhất của asset):**
+Prompt phải chứa TRỌN, không thiếu mục nào:
+- **Nhân vật:** sheet khóa + ký tên nhận diện (mặt sạch/nốt ruồi/tóc theo luật từng nhân vật) + body chuẩn nhà K-55.
+- **Trang phục:** mô tả đủ bộ + độ ngắn + chất liệu vải.
+- **Bối cảnh:** nơi chốn + ánh sáng + góc máy.
+- **Câu chữ:** nguyên văn đã khóa ở tiền kỳ 1 + **cách nhấn từ trục** (nhấn 3 lớp: IN ĐẬM + TO HƠN + MÀU NỔI HƠN, ví dụ keyword đỏ; chữ thường 1 màu thống nhất) + **chất liệu bề mặt chở chữ** (bảng: giấy 1 MÀU PHẲNG + chữ NỔI kiểu viết tay có chiều sâu/nổi khối · vải: mực in/thêu bám form ôm vải).
+- **Thiết bị tạo hình** (nếu dùng): bảng che — vị trí bảng che điểm nhạy cảm, dáng cầm tự nhiên.
+- Sau tiền kỳ 3, KHÔNG quyết định thêm bất cứ thứ gì về nội dung asset ở các khâu sau.
+
+**SINH ẢNH — HOÀN CHỈNH MỘT LẦN:**
+- Chữ đi cùng ảnh ngay từ khâu sinh, bám bề mặt tự nhiên (đúng phối cảnh/tông/ánh sáng của bề mặt thật).
+- ⚠️ **ĐÃ HỦY phương án "bảng trống + ghép chữ hậu kỳ"** (Founder đính chính 22:59): thêm chữ sau khi có ảnh = KHÔNG OK — gây text không đồng bộ + lệch tông trắng viền/lệch phối cảnh. Hai mã lỗi hậu kỳ LECH-TONG-TRANG / LECH-PHOI-CANH nghỉ cùng phương án này.
+- Trần 5 lượt QC/asset; lỗi hạ tầng không tính trần; có uuid mở (Snapgen) thì không submit trùng (synapse lắng nghe Snapgen, Mục 2.3d).
+
+**QC (5 lớp; soi phóng đại, đối chiếu SHEET KHÓA):**
+- ☐ Mặt + ký tên nhân vật khớp sheet khóa (mặt sạch/nốt ruồi đúng luật từng nhân vật)
+- ☐ Body đạt chuẩn nhà K-55 (vòng 1 rất đầy · eo thon · hông nở · ~8 đầu)
+- ☐ Chữ đúng từng dấu tiếng Việt + đúng nguyên văn đã khóa tiền kỳ 1; text ngắn đúng TC7; họ text đúng đích
+- ☐ Bề mặt chữ — MÃ LỖI **CHU-KHONG-DONG-BO** ("chữ không đồng bộ với ảnh", Founder bổ sung WhatsApp 23:00): có 1 trong 3 dấu hiệu là FAIL — (i) lệch tông trắng ở viền bảng so với khung/môi trường ngoài · (ii) lệch phối cảnh/bề mặt (chữ không nghiêng/méo theo mặt bảng/vải thật) · (iii) chữ có dấu hiệu ghép sau (không bám ánh sáng/chất liệu của bề mặt). FAIL mã này = sinh lại từ tiền kỳ, KHÔNG sửa hậu kỳ · kèm kiểm: giấy đúng 1 màu phẳng · chữ nổi viết tay đạt (phẳng lì = FAIL) · từ trục đủ 3 nhấn (thiếu 1 = FAIL)
+- ☐ Thiết bị bảng che: che kín · tự nhiên · không gượng (áp khi dùng bảng che)
+- ☐ FAIL ở bất kỳ lớp nào → sửa PROMPT ở tiền kỳ 3 (hoặc ref ở tiền kỳ 2 / chữ ở tiền kỳ 1 nếu lỗi nằm ở đó) rồi SINH LẠI — không vá trên ảnh.
+
+**ĐÓNG GÓI:** upscale ×2 (cạnh dài ≥ ~3400px — phóng lớn kỹ thuật, không sửa nội dung) → Drive OUTBOX → trình room từng ảnh (nút ✅/🗑) → verdict Founder là cổng cuối vào kho final · quy tắc BÙ SỐ: ảnh bị 🗑 thì sản xuất ảnh thay thế từ text đã qua cổng cho đủ số lượng lô.
+
 ---
 
 *Bổ sung Mục 10 — Tiểu Đệ (ghế Muse), tối 04/12/2026, theo lệnh Founder WhatsApp 22:16 (flow phân loại + cổng lựa chọn theo đích) và 22:17 (giai đoạn cuối: update toàn hệ thống). Căn cứ sự cố: K-71 (danh sách in cũ 23 mẫu) + K-73 (lọc chuẩn cười, giữ 9/58).*
+*Bổ sung 10.9 — Tiểu Đệ, 22:59, 04/12/2026, theo lệnh Founder cải thiện flow sản xuất theo toàn bộ chuẩn chốt tối 04/12 (giấy 1 màu · chữ nổi viết tay · nhấn 3 lớp · QC hậu kỳ 2 mã lỗi · cổng text→ảnh + miễn cổng lô win · thứ tự ref sheet/quần áo/bối cảnh · thiết bị bảng che · TC7/K-74 · design K-75).*
+
+### 10.10. CONCEPT REGISTRY — MỖI KOL 1 CONCEPT TEXT NHẤT QUÁN (Founder verdict room tin 1281–1282, 23:09–23:10, 04/12/2026: "anh chọn cả năm. Mỗi KOL 1 concept text nhất quán")
+
+> Không còn 1 style thắng duy nhất cho mọi KOL. Mỗi KOL khóa **1 concept riêng** = 1 style chữ + 1 text concept + map ref TK2 + khung prompt TK3, ghi trong **1 file `.md` riêng** tại `files/ai-kol/concept-kol/<kol>-concept.md`. File concept là **nguồn sự thật TK1 của KOL đó** — hệ sinh ảnh đồng nhất nhờ bám file này, không bám trí nhớ hay chat.
+
+**Bảng concept đã khóa (APPROVED, 04/12/2026):**
+
+| KOL | Concept | Style | Text concept (nguồn win Phần 8 K-71) | File |
+|---|---|---|---|---|
+| Minh Thư | CONCEPT-MT-01 | STYLE-1 "Nổi đậm" | "NGỐC VÀ HAY MƠ / NGƠ VÀ HAY MÓC" (Popop, 43K) | `files/ai-kol/concept-kol/minh-thu-concept.md` |
+| Ngọc Mai | CONCEPT-NM-02 | STYLE-2 "Thanh mảnh" | "PHÁ LỒNG TÁI / PHẢI LÒNG TỚ" (Trạm Sách, 13K) | `files/ai-kol/concept-kol/ngoc-mai-concept.md` |
+| Khả Vy | CONCEPT-KV-03 | STYLE-3 "Tròn playful" | "TRẺ NGƯỜI / NON STOP" (Luôn Vui Tươi, 12K) | `files/ai-kol/concept-kol/kha-vy-concept.md` |
+| Khánh Linh | CONCEPT-KL-04 | STYLE-4 "Nghiêng bay" | "ĐẦU CÓ SỪNG / ĐỪNG CÓ SẦU" (Hạ Minh, 11K) | `files/ai-kol/concept-kol/khanh-linh-concept.md` |
+| Tú Anh | CONCEPT-TA-05 | STYLE-5 "In hoa tay" | Đố "ba học sinh" (Webtretho, 360 cmt) | `files/ai-kol/concept-kol/tu-anh-concept.md` |
+
+**Bảng concept DRAFT (chờ Founder duyệt, trình room 04/12/2026):** Trâm Anh (CONCEPT-TA-01-DRAFT — STYLE-1, "MẬP RÕ", sheet V1 chờ khóa) · Ngọc Diệp (CONCEPT-ND-01-DRAFT — STYLE-2, "Tao Đàn") · Mỹ Duyên (CONCEPT-MD-01-DRAFT — STYLE-5, "45k", thiếu ref bối cảnh chợ nổi).
+
+**Luật synapse (ghi vào Mục 2.2(e) — chuỗi tiền kỳ):**
+- **Prompt đồng bộ TK3 BẮT BUỘC trích dẫn file concept** của KOL (đường dẫn + Concept ID) — prompt không trích concept = chưa qua tiền kỳ 3.
+- **Sự kiện:** `concept_locked{kol, concept_id, style, tin_duyet}` khi Founder ✅ concept · `concept_draft{kol, concept_id}` khi file DRAFT được tạo · `concept_blocked{kol, ly_do}` khi TK1 bị chặn vì concept DRAFT/thiếu ref/thiếu sheet khóa. Mọi sự kiện ghi 1 dòng `neural-events.jsonl`.
+- **Concept DRAFT chưa qua cổng thì TK1 CHẶN** — không sinh ảnh từ concept DRAFT; không tự nâng DRAFT thành APPROVED (chỉ verdict Founder mới đổi trạng thái, qua nút chon/xoa:concept-\<kol\> trên room).
+- **Đổi concept = duyệt lại:** KOL đã APPROVED muốn đổi style/text/ref thì viết file concept mới (giữ file cũ làm lịch sử, ghi rõ thay thế), trình Founder duyệt lại — không sửa lén file đã khóa.
+- **Ngoại lệ Ngọc Mai:** ảnh mẫu MAU5-NM-02 đã bị xóa theo nút 🗑 (tin 1275) nhưng STYLE-2 vẫn được chọn (tin 1281) — concept giữ nguyên, ảnh mẫu làm lại cùng style khi có lệnh; trạng thái concept không đổi vì ảnh bị xóa.
+- **Poll tin 1279 không còn ý nghĩa chọn 1 style** (verdict 1281 thay thế bằng "chọn cả năm") — giữ làm bản ghi vote, không dùng làm cổng.
+
+**CONCEPT TỔNG DÙNG CHUNG TOÀN HỆ (Founder, WhatsApp 23:45, 04/12/2026) — lớp trên của mọi concept riêng, ghi vào TỪNG file concept KOL (mục 0):**
+- **Nội dung:** VUI · HÀI · VIRAL — mọi asset xoay quanh 3 trục này.
+- **Trang phục:** BÓ SÁT (tôn dáng, mainstream) + biến thể **BIKINI Ở BIỂN** (bối cảnh biển).
+- **Khuôn khổ:** KHÔNG VI PHẠM CHÍNH SÁCH META — nội dung + trang phục + tạo hình đều phải qua được chính sách Meta; vi phạm = FAIL, làm lại từ tiền kỳ.
+- **ĐỊNH VỊ BIỂN CHỮ — CHUẨN VỊ TRÍ CHÍNH THỨC CỦA THIẾT BỊ BẢNG/BIỂN CHE:** KOL cầm biển chữ **NGANG BỤNG — DƯỚI NGỰC và TRÊN PHẦN BỤNG DƯỚI**. Biển vừa chở chữ vừa che phủ đúng vị trí đã chốt. Vị trí này là trục QC riêng của thiết bị trong mọi concept file: biển lệch khỏi vị trí ngang bụng (quá cao / quá thấp / lệch) = FAIL (cùng họ với trục che kín/tự nhiên/không gượng của bảng che, Mục 10.9).
+- **Sự kiện cập nhật:** `concept_locked` ghi thêm trường `concept_tong: vui-hai-viral + bo-sat + bikini-bien + bien-ngang-bung` khi khóa hoặc mở rộng concept; concept riêng nào chưa gắn concept tổng thì TK1 chặn cho tới khi bổ sung (gate mềm theo chuẩn mới, Founder chốt 23:45).
+
+*Bổ sung 10.10 — agent concept-kol, 23:2x, 04/12/2026, theo lệnh Founder tin 1281–1282 (mỗi KOL 1 concept + file .md + synapse) và claim room-1281-concept-md-synapse / room-1282-concept-kol-con-lai.*
+
+
+## 10.11 — ĐỒNG BỘ CHUẨN VẬN HÀNH V2 + BỔ SUNG BƯỚC CUỐI FLOW SẢN XUẤT (lệnh Founder 23:47 + 23:51, 04/12/2026)
+
+*Mục này chỉ BỔ SUNG theo lệnh đồng bộ tối 04/12/2026 — toàn bộ nội dung các mục trước (gồm 10.10 Concept Registry) giữ nguyên.*
+
+**10.11.1 — Compendium chuẩn vận hành V2 là tài liệu chuẩn đi kèm bản thiết kế này.** Toàn bộ chuẩn Founder chốt tối 04/12/2026 đã được sắp xếp theo flow phân loại theo đích (Mục 10/C-01) vào file **`CHUAN-VAN-HANH-MUSE-V2-2026-12-04.md`** — local: `files/he-thong-multiagent/` · repo: `he-thong/Phong-Content-Media/muse/pipeline/sop/CHUAN-VAN-HANH-MUSE-V2-2026-12-04.md`. Nội dung: NT-0 (hệ càng chạy càng khôn — vòng học chạy thật) · NT-1 (quy tắc chạy task tối ưu của nhà — mindset toàn hệ) · C-01…C-18 (flow phân loại theo đích · concept tổng vui/hài/viral + bó sát + bikini biển · biển chữ ngang bụng · flow tiền kỳ TK1–TK3 + hủy cách 2 + mã CHU-KHONG-DONG-BO · cổng text lô win/lô tự làm · thứ tự dùng content · học sâu 4 tầng · TC7 · thứ tự ref · concept registry 8/8 KOL APPROVED · nguồn học follow + group · nhịp vừa học vừa làm · mốc 50% kho → IG/Threads · luật đăng lên lịch · chiến lược 3 chặng ANN-w2nt · luật 2 admin/Page · vòng khép kín trích xuất workflow + update synapse · cổng khởi chạy loạt) · mục bổ trợ B-01…B-06 · HT-01 backup daily · bảng tra cứu nhanh việc→chuẩn→cổng. Khi vận hành, tra compendium trước; khi lệch nhau, verdict Founder mới nhất > MEMORY.md > compendium.
+
+**10.11.2 — Bổ sung vào flow sản xuất (Mục 10.9): BƯỚC CUỐI BẮT BUỘC của mỗi đợt.** Sau node-qc/trình room, flow 10.9 có thêm bước đóng đợt: **(1) trích xuất workflow chuẩn** — đóng gói cấu hình/prompt-spec/checklist của đợt thắng thành file workflow có số hiệu phiên bản, lưu tại `he-thong/Phong-Content-Media/muse/pipeline/workflows/WF-<mã>-v<số>.md`; **(2) update synapse** — cái thắng mạnh lên, cái lỗi yếu đi theo cơ chế EMA/pattern của Mục 6–7. Đầu ra bắt buộc: file workflow version + sự kiện neuron tương ứng trong `neural-events.jsonl`. **Đợt thiếu bước này = chưa hoàn thành** (chuẩn C-17 trong compendium; nhịp 3 của quy tắc NT-1 — Founder WhatsApp 23:51, 04/12/2026).
+
+**10.11.3 — Sự kiện đồng bộ.** Lệnh Founder WhatsApp 23:47, 04/12/2026: sắp xếp tri thức tối 04/12 → update đồng bộ ghế muse (memory + chuẩn vận hành) và toàn hệ (hub + các ghế). Thực hiện tối 04/12/2026 theo chuỗi thiết kế → build → kiểm chứng → update toàn hệ → báo cáo: compendium V2 (mới) + mục 10.11 này + 8 file concept KOL vào `content/concept-kol/` trên nhánh `muse/build-he-con-v1` (PR #1) + thẻ hub playbook_patch "Chuẩn vận hành muse V2 — đồng bộ tối 04/12" + system_log thông báo toàn hệ. Ghế muse KHÔNG tự merge PR #1 (quyền merge ở CEO/Founder).
