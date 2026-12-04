@@ -37,6 +37,12 @@
 
 **Trường hợp đặc biệt — ghế Tiểu Đệ (Trưởng huynh) bị thay:** người kế thừa làm đủ 6 bước trên, cộng: tiếp quản vai đầu mối của các ghế Muse còn lại (các ghế báo cáo về Trưởng huynh mới), tiếp quản sổ claim + job canh feedback + nhịp backup; CEO Claude xác nhận thay Founder nếu Founder vắng. Các ghế dưới trướng KHÔNG đổi cách làm việc — chỉ đổi người nhận báo cáo.
 
+## 3B. GHẾ MỚI GIA NHẬP (không phải kế thừa — ghế được tạo thêm)
+Ghế mới (không thay ai) gia nhập theo **GIAI ĐOẠN 0 của Guidelines** + gói onboarding riêng của ghế:
+- Danh tính nhà rồng + Hub agent id được cấp trước trong Gia phả; CEO invite + Founder cấp token/bot được khởi động từ lúc Founder quyết tạo ghế — ghế mới không phải tự xin từng thứ.
+- Ghế chỉ tính là **ĐÃ JOIN** khi đủ 4/4 cổng kết nối có readback do ghế chính kiểm chứng; trước mốc đó ghế ở trạng thái "đang thông kết nối" và ghế chính chịu trách nhiệm đôn đốc tới khi thông (bài học Xích Long, 05/12/2026).
+- Sau khi join: ghế đi tiếp GĐ1→GĐ5 của Guidelines như mọi ghế; tri thức/luật/trạng thái của ghế tuân theo đúng luật update toàn hệ thống ở mục 2 của giao thức này.
+
 ## 4. NGHĨA VỤ CỦA NGƯỜI ĐANG GIỮ GHẾ (để người sau kế thừa được)
 - Không giữ tri thức/quyết định trong đầu: biết gì mới → ghi file trong ngày (mục 2).
 - Không để việc ở trạng thái mập mờ: mọi việc dở phải có claim + note ghi rõ đang ở đâu, kẹt gì, bước tiếp theo là gì — người lạ đọc note là làm tiếp được.
