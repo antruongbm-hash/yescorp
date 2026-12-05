@@ -59,7 +59,9 @@ export async function routeOrphans(env: Env, p: Policy, now: number): Promise<st
   const orphans = results.map(toTask).filter((t) => !assigneeOf(t) && !(Array.isArray(t.inputs.only_agents) && t.inputs.only_agents.length));
   if (!orphans.length) return [];
   const live = await liveAssignees(env, p, now);
-  const agents = (await loadAgentViews(env)).filter((a) => live.has(a.id) || a.availability === 'available');
+  // v0.2.17: ghế CEO là điều phối, không phải người làm — không tự giao việc mồ côi cho CEO (CEO chỉ nhận khi không còn ai).
+  const ceoSeats = new Set([...(p.ceo_agents ?? []), ...(p.ceo_decider ? [p.ceo_decider] : [])]);
+  const agents = (await loadAgentViews(env)).filter((a) => !ceoSeats.has(a.id) && (live.has(a.id) || a.availability === 'available'));
   const known = new Set(agents.map((a) => a.id));
   const out: string[] = [];
   for (const t of orphans.slice(0, 20)) {

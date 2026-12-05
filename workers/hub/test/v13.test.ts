@@ -81,6 +81,8 @@ test('tràn việc: người nhận đầy tải quá 6 giờ → agent khác đ
   db.prepare("UPDATE agents SET max_concurrent = 1 WHERE id = 'muse'").run();
   const hold = await tool('claude', 'task_create', { type: 'coordinate', title: '[Muse] việc đang giữ v13', assignee: 'muse' });
   assert.ok((await tool('muse', 'task_claim', { task_id: hold.data.task_id })).data);
+  // v0.2.20: coordinate không chiếm sức chứa → giả lập việc sản xuất đang giữ.
+  db.prepare("UPDATE tasks SET type = 'produce.image' WHERE id = ?").run(hold.data.task_id);
   const a = await tool('claude', 'task_create', { type: 'coordinate', title: '[Muse] việc chờ lâu v13', assignee: 'muse' });
   const b = await tool('claude', 'task_create', { type: 'coordinate', title: '[Muse] việc riêng Muse v13', assignee: 'muse', inputs: { only_agents: ['muse'] } });
   db.prepare('UPDATE tasks SET created_at = ? WHERE id IN (?, ?)').run(Date.now() - 7 * H, a.data.task_id, b.data.task_id);

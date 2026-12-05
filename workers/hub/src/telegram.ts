@@ -3,9 +3,10 @@ import type { Env } from './env';
 import { applyDecision, chooseOption, recordFreeDecision } from './decisions';
 import { founderAssetVerdict, type AssetVerdict } from './review';
 import { parseRecommendation, tgCall } from './tg';
-import { ev } from './db';
+import { ev, loadPolicy } from './db';
 import { currentStateMd } from './projections';
 import { json, timingSafeEqual, vnStamp } from './util';
+import { founderBroadcast, parseAllCommand } from './v13';
 
 const HEARTS = new Set(['❤', '❤️', '❤‍🔥']);
 const LABEL: Record<string, string> = { approved: '✅ Đã duyệt', changes: '✏️ Yêu cầu sửa', rejected: '❌ Đã loại' };
@@ -136,6 +137,23 @@ async function handleUpdate(update: any, env: Env, now: number): Promise<Respons
         await tgCall(env, 'sendMessage', { chat_id: msg.chat.id, reply_to_message_id: msg.message_id, text: reply });
         return json({ ok: true });
       }
+    }
+    // v0.2.21: "/all <nội dung>" (đầu, giữa hay cuối tin) → thông báo hub cho mọi agent, phải xác nhận.
+    const all = parseAllCommand(t);
+    if (all) {
+      const quoted = msg.reply_to_message ? String(msg.reply_to_message.text ?? msg.reply_to_message.caption ?? '').slice(0, 500) || null : null;
+      const body = all.body || (quoted ? 'Founder chuyển tin này cho cả đội.' : '');
+      if (!body) {
+        await tgCall(env, 'sendMessage', { chat_id: msg.chat.id, reply_to_message_id: msg.message_id, text: 'Lệnh /all cần kèm nội dung, ví dụ: /all Tối nay chốt lịch đăng 2 bài/Page. (Hoặc trả lời một tin bằng /all.)' });
+        return json({ ok: true });
+      }
+      const claim = await env.DB.prepare("INSERT OR IGNORE INTO jobs (name, run_key, ran_at) VALUES ('tg_all', ?, ?)").bind(`${msg.chat.id}:${msg.message_id}`, now).run();
+      if (claim.meta.changes !== 1) return json({ ok: true }); // Telegram gửi lại cùng tin.
+      const r = await founderBroadcast(env, await loadPolicy(env), body, quoted, now);
+      await tgCall(env, 'sendMessage', { chat_id: msg.chat.id, reply_to_message_id: msg.message_id,
+        text: r ? `📣 Đã gửi ${r.id} tới ${r.targets.length} agent: ${r.targets.join(', ')}. Hạn xác nhận ${r.ack_by}; quá hạn ai chưa xác nhận hub sẽ báo.`
+          : 'Không có agent nào đang chạy (heartbeat 7 ngày) để nhận /all.' });
+      return json({ ok: true });
     }
     if (t.startsWith('/chot ')) {
       const id = await recordFreeDecision(env, t.slice(6).trim(), now);

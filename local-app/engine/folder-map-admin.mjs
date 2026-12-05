@@ -66,6 +66,34 @@ const KNOWN_META = {
   '1ONsyNEuyzgh68iHhGCf3qQzKtyoC2C1O': { owner: 'Muse (Tiểu Đệ)', purpose: 'Nhân bản Tiểu Đệ — 06-nhat-ky-va-lich-van-hanh (118 file nhật ký & cron)' },
 };
 
+// v0.2.19 (task 20261201-the-tri-thuc-script-02): FOLDER-MAP gộp còn 1 bản trung tâm; bản ở TRI-THUC-TIEU-DE chỉ còn file trỏ đường.
+const MAY_SINH = 'MÁY SINH - KHÔNG SỬA TAY';
+const KNOWLEDGE_MD = path.join(SO_TONG, 'KNOWLEDGE-MAP.md');
+
+function pointerMd() {
+  return [
+    '# FOLDER-MAP (ĐÃ GỘP)',
+    '',
+    `> **${MAY_SINH}** · Bản này đã gộp vào bản trung tâm duy nhất: \`00-So-tong/FOLDER-MAP.md\` (Drive Hub A ${HUB_A_ID}).`,
+    '> Đọc bản trung tâm. File này chỉ để agent cũ không bị lạc đường.',
+    '',
+  ].join('\n');
+}
+
+/** Lấy KNOWLEDGE-MAP.md do hub sinh (chỉ thẻ đã duyệt vào LEARNED). Cần biến môi trường AICORP_HUB_URL + AICORP_READ_KEY (không ghi vào file). */
+async function cmdKnowledgeMap({ uploadDrive = true } = {}) {
+  const base = (process.env.AICORP_HUB_URL || '').replace(/\/+$/, '');
+  const key = process.env.AICORP_READ_KEY || '';
+  if (!base || !key) return { ok: false, reason: 'Thiếu AICORP_HUB_URL hoặc AICORP_READ_KEY trong biến môi trường' };
+  const res = await fetch(`${base}/api/knowledge-map.md`, { headers: { 'x-read-key': key } });
+  if (!res.ok) return { ok: false, reason: `Hub trả ${res.status}` };
+  const md = await res.text();
+  if (!md.includes(MAY_SINH)) return { ok: false, reason: 'Nội dung hub không có dấu MÁY SINH — không ghi đè' };
+  fs.writeFileSync(KNOWLEDGE_MD, md, 'utf8');
+  const driveId = uploadDrive ? upsertDriveFile(KNOWLEDGE_MD, HUB_A_ID)?.id : null;
+  return { ok: true, file: KNOWLEDGE_MD, bytes: Buffer.byteLength(md), driveId };
+}
+
 function nowVnIso() {
   return new Date(Date.now() + 7 * 3600 * 1000).toISOString().replace('Z', '+07:00').slice(0, 19) + '+07:00';
 }
@@ -200,6 +228,7 @@ function renderMarkdown(reg, isDerivedView = false) {
   const lines = [
     `# FOLDER-MAP — BẢN ĐỒ CÂY THƯ MỤC & ADMIN REGISTRY (AI CORP)`,
     '',
+    `> **${MAY_SINH}** · Sinh bởi \`engine/folder-map-admin.mjs sync-map\` từ Drive thật. Sửa cây → sửa Drive + CHANGELOG, không sửa file này.`,
     banner,
     `> **Cập nhật gần nhất:** ${reg.updatedAt} · **Primary Key:** \`folder_id\` · **Tree Health:** **${health.pct}%** (${health.validCount}/${health.activeCount} ACTIVE hợp lệ · mục tiêu ≥98%)`,
     '',
@@ -285,7 +314,7 @@ function writeAndOptionallyUpload(reg, { uploadDrive = true } = {}) {
     sourceOfTruth: '00-So-tong/folder-map.json',
   };
   fs.writeFileSync(VIEW_JSON, JSON.stringify(derivedPayload, null, 2), 'utf8');
-  fs.writeFileSync(VIEW_MD, renderMarkdown(reg, true), 'utf8');
+  fs.writeFileSync(VIEW_MD, pointerMd(), 'utf8');
 
   const driveIds = {};
   if (uploadDrive) {
@@ -497,11 +526,15 @@ function cmdLifecycleTest() {
 
 const cmd = process.argv[2] || 'sync-map';
 if (cmd === 'sync-map' || cmd === 'init') {
-  console.log(JSON.stringify(cmdSyncMap(), null, 2));
+  const out = cmdSyncMap();
+  out.knowledgeMap = await cmdKnowledgeMap().catch((e) => ({ ok: false, reason: String(e?.message || e) }));
+  console.log(JSON.stringify(out, null, 2));
+} else if (cmd === 'knowledge-map') {
+  console.log(JSON.stringify(await cmdKnowledgeMap({ uploadDrive: !process.argv.includes('--no-upload') }), null, 2));
 } else if (cmd === 'audit') {
   console.log(JSON.stringify(cmdAudit(), null, 2));
 } else if (cmd === 'lifecycle-test') {
   console.log(JSON.stringify(cmdLifecycleTest(), null, 2));
 } else {
-  console.log('Usage: node engine/folder-map-admin.mjs [sync-map|audit|lifecycle-test]');
+  console.log('Usage: node engine/folder-map-admin.mjs [sync-map|knowledge-map|audit|lifecycle-test]');
 }

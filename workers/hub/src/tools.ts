@@ -5,13 +5,14 @@ import { hasCapability } from './auth';
 import { ev, getTask, loadAgentView, loadAgentViews, toTask, type TaskRow } from './db';
 import { liveAssignees, pageStock } from './selfheal';
 import { canActForCeo, ceoIds, delegateCfg, pickReviewer, sheetPack } from './delegate';
+import { r30Check } from './r30';
 import { compilePack, formatCheck, outfitConflict, packHash, validateForProduction, type DnaKind, type DnaRecord } from './dna';
 import { dedupeKey, trendSignal, validateTags } from './knowledge';
 import { assigneeOf, eligibility, inferAssignee, rankCandidates, score, taskFingerprint, type Policy, type Risk } from './policy';
 import { foldVi } from './policy';
 import { notify, sendAssetCard, sendDecisionCard, tgSelfcheck } from './tg';
 import {
-  asStringArray, DAY, hamming64, HOUR, MIN, parseJSON, randomToken, sha256Hex, shortId, slugify, toMs, ToolError, vnDate, vnStamp,
+  asStringArray, DAY, hamming64, HOUR, MIN, parseJSON, randomToken, sha256Hex, shortId, slugify, toMs, ToolError, vnDate, vnIso, vnStamp,
 } from './util';
 import { chooseOption, lockDna } from './decisions';
 import { ceoDigest } from './digest';
@@ -21,6 +22,7 @@ import { usageOf } from './usage';
 import { announce, announceAck, announceHint, announceList, busyAgents, holdersFor, pendingAnnouncements, seatOf } from './v13';
 import { createDecision, createTask, insertTaskStmt, markDone, routeAfterQcPass, scoreOutcome, sendBackToProducer, transition } from './workflow';
 import { evidenceHasLink, looksLocalPath, uriToLink } from './links';
+import { checkRepeatError, errorSignature, hasErrorCardFor, isErrorCard, isRedo, knCfg, knIdsIn, markCited, readErrorFields, suggestPlacement } from './errorcards';
 import { normalizeEvidence, splitLog, validateTaskSpec } from './v14';
 
 export interface Ctx {
@@ -165,9 +167,23 @@ async function mine(ctx: Ctx, seatRaw?: unknown) {
   // v0.2.13: thông báo CEO chưa xác nhận đứng đầu next_action.
   const announcements = await pendingAnnouncements(ctx.env, ctx.actor.id, seatOf(ctx.actor, seatRaw), ctx.now);
   const base = tg_inbox_open ? `Don đang gọi bạn trên Telegram (${tg_inbox_open} tin): tg_inbox rồi tg_reply. Sau đó: ${next_action}` : next_action;
+  // v0.2.18: việc sắp bị thu hồi (trong 2 giờ) và việc hub đã thu hồi của mình 24 giờ qua.
+  const staleH = ctx.policy.stale_progress_hours ?? 0;
+  const reclaim_soon = staleH > 0 ? results.map((t) => {
+    const at = Math.max(t.last_progress_at ?? t.updated_at, Number(parseJSON<Record<string, unknown>>(t.inputs, {}).wait_until) || 0) + staleH * HOUR;
+    return { id: t.id, reclaim_at: at };
+  }).filter((x) => x.reclaim_at - ctx.now < 2 * HOUR).map((x) => ({ id: x.id, reclaim_at: vnStamp(x.reclaim_at) })) : [];
+  const { results: rec } = await ctx.env.DB.prepare(
+    `SELECT e.task_id, e.type, e.ts, t.title, t.state FROM events e JOIN tasks t ON t.id = e.task_id
+     WHERE e.type IN ('STALE_RECLAIMED','LEASE_EXPIRED') AND e.ts > ? AND json_extract(e.payload, '$.owner') = ?
+       AND t.state IN ('NEW','ESCALATED','CLAIMED') AND COALESCE(t.owner_id, '') != ? ORDER BY e.ts DESC LIMIT 10`,
+  ).bind(ctx.now - 24 * HOUR, ctx.actor.id, ctx.actor.id).all<any>();
+  const reclaimed_from_you = rec.map((r) => ({ id: r.task_id, title: String(r.title).slice(0, 120), state: r.state, at: vnStamp(r.ts), reason: r.type === 'STALE_RECLAIMED' ? `không có task_progress quá ${staleH} giờ` : 'hết lease' }));
+  const recHint = (reclaim_soon.length ? `Sắp bị thu hồi: ${reclaim_soon.map((x) => `${x.id} lúc ${x.reclaim_at}`).join('; ')} — gửi task_progress (hoặc wait_until). ` : '')
+    + (reclaimed_from_you.length ? `Hub đã thu hồi việc của bạn: ${reclaimed_from_you.map((x) => `${x.id} (${x.reason}, ${x.at}, đang ${x.state})`).join('; ').slice(0, 400)} — còn làm thì task_claim lại. ` : '');
   const decisions_answered = await answeredDecisions(ctx.env, ctx.actor.id, ctx.now);
   const decHint = decisions_answered.length ? `Quyết định đã chốt: ${decisions_answered.map((d) => `${d.id} → ${d.verdict}`).join('; ').slice(0, 300)}. ` : '';
-  return { claimed, assigned_new, next_action: announceHint(announcements.length, announcements[0]?.id) + decHint + base, tg_inbox_open, ...(announcements.length ? { announcements } : {}), ...(decisions_answered.length ? { decisions_answered } : {}) };
+  return { claimed, assigned_new, next_action: announceHint(announcements.length, announcements[0]?.id) + recHint + decHint + base, tg_inbox_open, ...(announcements.length ? { announcements } : {}), ...(decisions_answered.length ? { decisions_answered } : {}), ...(reclaim_soon.length ? { reclaim_soon } : {}), ...(reclaimed_from_you.length ? { reclaimed_from_you } : {}) };
 }
 
 /** Agent đang dưới ngưỡng quota (tự báo trong 24 giờ qua) hoặc đang nghỉ vì hết quota. */
@@ -349,7 +365,7 @@ const taskCreate: Handler = async (ctx, a) => {
     const why = assignee ? `assignee ${assignee} chưa đủ điều kiện (năng lực/sức chứa/quota)` : `năng lực ${caps.join(', ') || '-'}`;
     await notify(ctx.env, `⚠️ Task mới ${id} chưa có agent nào đủ điều kiện nhận (${why}).`);
   }
-  return { task_id: id, assignee, created_via: via, top_candidates: candidates };
+  return { task_id: id, assignee, created_via: via, deliver_by: vnIso(t?.row.deliver_by ?? null), top_candidates: candidates };
 };
 
 const taskAssign: Handler = async (ctx, a) => {
@@ -416,6 +432,7 @@ const taskUpdate: Handler = async (ctx, a) => {
     ev(ctx.env, ctx.now, ctx.actor.id, 'TASK_UPDATED', t.id, { changed, note }),
   ]);
   return { task_id: t.id, changed, state: t.state,
+    ...(changed.includes('deliver_by') ? { deliver_by: vnIso(vals[sets.indexOf('deliver_by = ?')] as number) } : {}),
     next_action: t.state === 'BLOCKED' || t.state === 'ESCALATED' ? `Đã sửa. Đưa lại bảng: task_requeue {task_id:"${t.id}", note:"đã sửa …"}` : undefined };
 };
 
@@ -508,11 +525,13 @@ const taskListEligible: Handler = async (ctx, a) => {
   const deps = [...new Set(tasks.flatMap((t) => t.depends_on))];
   const done = new Set<string>();
   if (deps.length) {
-    const r = await ctx.env.DB.prepare(`SELECT id FROM tasks WHERE state = 'DONE' AND id IN (${deps.map(() => '?').join(',')})`).bind(...deps).all<{ id: string }>();
-    r.results.forEach((x) => done.add(x.id));
+    // v0.2.21: việc đã huỷ vì gộp vào task khác (inputs.superseded_by) không chặn task nhận gộp.
+    const r = await ctx.env.DB.prepare(`SELECT id, state, json_extract(inputs, '$.superseded_by') AS sup FROM tasks WHERE state IN ('DONE','CANCELLED') AND id IN (${deps.map(() => '?').join(',')})`)
+      .bind(...deps).all<{ id: string; state: string; sup: string | null }>();
+    r.results.forEach((x) => done.add(x.state === 'DONE' ? x.id : `${x.id}>${x.sup}`));
   }
   const out = tasks
-    .filter((t) => t.depends_on.every((d) => done.has(d)))
+    .filter((t) => t.depends_on.every((d) => done.has(d) || done.has(`${d}>${t.id}`)))
     .map((t) => ({ t, el: eligibility(me, t, ctx.policy, knownFor(t, ctx, live, all, busy, low), low) }))
     .filter((x) => x.el.ok)
     .map((x) => ({ ...brief(x.t.row), score: score(me, x.t, ctx.policy) }))
@@ -535,9 +554,13 @@ const taskClaim: Handler = async (ctx, a) => {
   const el = eligibility(me, t, ctx.policy, knownFor(t, ctx, await liveAssignees(ctx.env, ctx.policy, ctx.now), await agentIds(ctx), await busyAgents(ctx.env), lowQ), lowQ);
   need(el.ok, 'not_eligible', `Chưa đủ điều kiện: ${el.reasons.join(', ')}`);
   if (t.depends_on.length) {
-    const r = await ctx.env.DB.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE state = 'DONE' AND id IN (${t.depends_on.map(() => '?').join(',')})`)
-      .bind(...t.depends_on).first<{ n: number }>();
-    need((r?.n ?? 0) === t.depends_on.length, 'blocked_by_dependency', `Còn chờ: ${t.depends_on.join(', ')}`);
+    // v0.2.21: việc phụ thuộc đã huỷ vì gộp vào chính task này (inputs.superseded_by) thì coi như xong.
+    const { results: okDeps } = await ctx.env.DB.prepare(
+      `SELECT id FROM tasks WHERE id IN (${t.depends_on.map(() => '?').join(',')})
+         AND (state = 'DONE' OR (state = 'CANCELLED' AND json_extract(inputs, '$.superseded_by') = ?))`,
+    ).bind(...t.depends_on, t.id).all<{ id: string }>();
+    const waiting = t.depends_on.filter((d) => !okDeps.some((r) => r.id === d));
+    need(waiting.length === 0, 'blocked_by_dependency', `Còn chờ: ${waiting.join(', ')}`);
   }
   const lease = ctx.now + ctx.policy.lease_minutes * MIN;
   // Câu lệnh có điều kiện: hai agent claim cùng lúc thì chỉ một bên đổi được dòng.
@@ -553,11 +576,18 @@ const taskProgress: Handler = async (ctx, a) => {
   const t = await mustGetTask(ctx, a.task_id);
   need(t.state === 'CLAIMED' && t.row.owner_id === ctx.actor.id, 'not_owner', 'Bạn không giữ task này');
   const lease = ctx.now + ctx.policy.lease_minutes * MIN;
+  // v0.2.18: wait_until = việc đang chờ khung giờ (vd chạy lúc 08:30) → hub không thu hồi trước mốc đó (tối đa 24 giờ).
+  let wait: number | null = null;
+  if (a.wait_until !== undefined && a.wait_until !== null && a.wait_until !== '') {
+    wait = toMs(a.wait_until);
+    need(wait && wait > ctx.now && wait <= ctx.now + 24 * HOUR, 'bad_input', 'wait_until phải là mốc trong 24 giờ tới (giờ VN, vd "2026-12-05 08:30").');
+  }
   await ctx.env.DB.batch([
     ctx.env.DB.prepare('UPDATE tasks SET lease_until = ?, last_progress_at = ?, updated_at = ? WHERE id = ? AND owner_id = ?').bind(lease, ctx.now, ctx.now, t.id, ctx.actor.id),
-    ev(ctx.env, ctx.now, ctx.actor.id, 'TASK_PROGRESS', t.id, { note: String(a.note ?? '').slice(0, 1000) }),
+    ...(wait ? [ctx.env.DB.prepare("UPDATE tasks SET inputs = json_set(COALESCE(inputs, '{}'), '$.wait_until', ?) WHERE id = ?").bind(wait, t.id)] : []),
+    ev(ctx.env, ctx.now, ctx.actor.id, 'TASK_PROGRESS', t.id, { note: String(a.note ?? '').slice(0, 1000), ...(wait ? { wait_until: wait } : {}) }),
   ]);
-  return { task_id: t.id, lease_until: vnStamp(lease) };
+  return { task_id: t.id, lease_until: vnStamp(lease), ...(wait ? { wait_until: vnIso(wait) } : {}) };
 };
 
 /**
@@ -629,8 +659,17 @@ const taskDeliver: Handler = async (ctx, a) => {
       + '(hoặc drive:<id>, hoặc AST-xxxxxxxx đã asset_register kèm uri).');
   }
 
+  // v0.2.21: việc làm lại (REDO / QC trả về) chỉ nộp được khi đã có thẻ lỗi gắn task này (hoặc task gốc).
+  if (knCfg(ctx.policy).redo_gate && isRedo(t)) {
+    const related = [t.id, t.row.parent_id ?? '', typeof t.inputs.source_task === 'string' ? t.inputs.source_task : ''];
+    need(await hasErrorCardFor(ctx.env, related), 'missing_error_card',
+      'Việc làm lại phải có thẻ lỗi trước khi nộp. Gọi knowledge_submit với title "BUG: …", task_id = '
+      + `"${t.id}", loi = {trieu_chung, nguyen_nhan_goc, cach_sua, dau_hieu_som, bang_chung}, ma_loi ngắn; rồi task_deliver lại.`);
+  }
+
   const ok = await transition(ctx.env, t, ['CLAIMED'], { state: 'DELIVERED', producer_id: ctx.actor.id, owner_id: null, lease_until: null }, ctx.now);
   need(ok, 'state_changed', 'Task vừa đổi trạng thái (có thể lease đã hết)');
+  await markCited(ctx.env, knIdsIn([a.note ?? '', ...evidence.map((e: any) => `${e.ref} ${e.note ?? ''}`)].join(' ')), ctx.now).catch(() => undefined);
   const onTime = !t.row.deliver_by || ctx.now <= t.row.deliver_by;
   const stmts: D1PreparedStatement[] = evidence.map((e: any) =>
     ctx.env.DB.prepare('INSERT INTO task_evidence (task_id, agent_id, kind, ref, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
@@ -773,7 +812,8 @@ const decisionRequest: Handler = async (ctx, a) => {
 
 // v0.2.5: CEO xem và chốt các quyết định được giao cho mình; việc thuộc nhóm Founder thì đẩy lên.
 // v0.2.8: bot Telegram riêng của từng agent. Founder tag bot → tin vào tg_inbox của agent đó.
-const SECRET_RE = /(sk-|ghp_|xox[bp]-|\d{8,10}:[A-Za-z0-9_-]{30,}|bearer\s+[A-Za-z0-9._-]{20,})/i;
+// v0.2.19: neo \b + độ dài tối thiểu — bản cũ khớp 'sk-' trong TASK-LEDGER, risk-, mask- → secret_detected oan.
+const SECRET_RE = /(\bsk-[A-Za-z0-9_-]{20,}|\bghp_[A-Za-z0-9]{30,}|\bxox[bp]-[A-Za-z0-9-]{10,}|\b\d{8,10}:[A-Za-z0-9_-]{30,}|bearer\s+[A-Za-z0-9._-]{20,})/i;
 const tgInbox: Handler = async (ctx, a) => {
   const isCeo = ctx.actor.isFounder || ctx.actor.id === ctx.policy.ceo_decider;
   const agent = typeof a.agent === 'string' && a.agent ? a.agent : ctx.actor.id;
@@ -842,18 +882,25 @@ export async function answeredDecisions(env: Env, agentId: string, now: number) 
 const decisionResolve: Handler = async (ctx, a) => {
   const isCeo = ctx.actor.id === ctx.policy.ceo_decider;
   const id = reqStr(a.decision_id, 'decision_id', 60);
-  const d = await ctx.env.DB.prepare('SELECT id, task_id, question, options, recommendation, status, requested_by, tier, action FROM decisions WHERE id = ?').bind(id).first<any>();
+  const d = await ctx.env.DB.prepare('SELECT id, task_id, question, options, recommendation, status, requested_by, tier, action, created_at FROM decisions WHERE id = ?').bind(id).first<any>();
   need(d, 'not_found', `Không có quyết định ${id}`);
   const act = parseJSON<Record<string, any>>(d.action, {});
   const route = act.type === 'route' ? act.route : 'founder';
   // v0.2.11: CEO im quá delegate_after_min → agent trusted có năng lực duyệt được chốt thay (không chốt việc mình xin).
   let delegated: { ceo_silent_min: number | null } | null = null;
+  let r30: { mode: string; age_min: number | undefined } | null = null;
   if (!ctx.actor.isFounder && !isCeo) {
     need(route === 'ceo', 'forbidden', 'Quyết định này thuộc Founder; chỉ Founder chốt');
-    const chk = await canActForCeo(ctx.env, ctx.policy, ctx.actor, ctx.now);
-    need(chk.allowed, 'forbidden', `Chỉ CEO hoặc Founder chốt quyết định (${chk.reason})`);
-    need(d.requested_by !== ctx.actor.id, 'separation_of_duties', 'Không tự chốt quyết định mình xin');
-    delegated = { ceo_silent_min: chk.ceo_silent_min };
+    // v0.2.20 R-30: khối Muse chốt sau 90 phút (duyệt chéo; tự chốt khi chỉ còn 1 ghế).
+    const r = await r30Check(ctx.env, ctx.policy, ctx.actor, d, a.note, ctx.now);
+    if (r.allowed && a.escalate !== true) {
+      r30 = { mode: r.mode!, age_min: r.age_min };
+    } else {
+      const chk = await canActForCeo(ctx.env, ctx.policy, ctx.actor, ctx.now);
+      need(chk.allowed, 'forbidden', `Chỉ CEO hoặc Founder chốt quyết định (${chk.reason}${r.reason && r.reason !== 'Không thuộc ghế R-30' ? '; ' + r.reason : ''})`);
+      need(d.requested_by !== ctx.actor.id, 'separation_of_duties', 'Không tự chốt quyết định mình xin');
+      delegated = { ceo_silent_min: chk.ceo_silent_min };
+    }
   }
   need(d.status === 'open', 'bad_state', `Quyết định đã đóng (${d.status})`);
   need(ctx.actor.isFounder || route === 'ceo', 'forbidden', 'Quyết định này thuộc Founder; CEO không chốt thay');
@@ -879,7 +926,11 @@ const decisionResolve: Handler = async (ctx, a) => {
     await ctx.env.DB.prepare('UPDATE decisions SET note = ? WHERE id = ?').bind(`${key}: ${a.note.trim().slice(0, 500)}`, id).run();
   }
   await logDelegated(`choice ${key}`);
-  return { decision_id: id, choice: key, status: 'decided', delegated: !!delegated };
+  if (r30) {
+    await ctx.env.DB.batch([ev(ctx.env, ctx.now, ctx.actor.id, 'R30_APPROVAL', d.task_id ?? null, { decision_id: id, choice: key, mode: r30.mode, requested_by: d.requested_by, age_min: r30.age_min, note: String(a.note).slice(0, 500) })]);
+    await notify(ctx.env, `🟡 R-30 ${r30.mode === 'self' ? 'TỰ DUYỆT' : 'DUYỆT CHÉO'} ${id} → ${key} bởi ${ctx.actor.id} (CEO bác trong 24 giờ)`);
+  }
+  return { decision_id: id, choice: key, status: 'decided', delegated: !!delegated, r30: r30?.mode ?? null };
 };
 
 // ───────── Founder duyệt ảnh qua Telegram ─────────
@@ -914,6 +965,7 @@ const contextPacket: Handler = async (ctx, a) => {
   const houseCards = await ctx.env.DB.prepare(
     "SELECT id, title, body FROM knowledge WHERE status = 'canonical' AND json_extract(tags, '$.luat_nha') = 1 ORDER BY created_at DESC LIMIT 5",
   ).all();
+  await markCited(ctx.env, [...knowledge.results, ...houseCards.results].map((k: any) => String(k.id)), ctx.now).catch(() => undefined);
   const root = DRIVE(ctx.env);
   return {
     memory_tier_1_rules: `${root}/00-HIEN-PHAP/CONSTITUTION.md`,
@@ -1119,6 +1171,20 @@ const assetPublished: Handler = async (ctx, a) => {
 
 // ───────── tri thức tự học ─────────
 const knowledgeSubmit: Handler = async (ctx, a) => {
+  const titleRaw = typeof a.title === 'string' ? a.title : '';
+  // v0.2.21: thẻ BÀI HỌC LỖI — 5 trường bắt buộc, luôn là lesson, có chữ ký lỗi để đếm lặp.
+  const errorCard = isErrorCard(a, titleRaw);
+  let errorFields: Record<string, string> = {};
+  let sig: string | null = null;
+  if (errorCard) {
+    const r = readErrorFields(a);
+    need(r.missing.length === 0, 'missing_error_fields',
+      `Thẻ lỗi thiếu: ${r.missing.join(', ')}. Gửi loi = {trieu_chung, nguyen_nhan_goc, cach_sua, dau_hieu_som, bang_chung} (mỗi trường ≥5 ký tự; bang_chung là link/ID), `
+      + 'thêm ma_loi ngắn (vd "thieu-link-drive") để hub đếm lỗi lặp.');
+    errorFields = r.fields;
+    sig = errorSignature(a, r.fields);
+    a = { ...a, kind: 'lesson', tags: { ...((a.tags && typeof a.tags === 'object') ? a.tags : {}), loai: 'loi', ma_loi: sig } };
+  }
   const kind = reqStr(a.kind, 'kind', 20);
   need(['lesson', 'trend', 'lookalike', 'playbook_patch', 'fact', 'handoff'].includes(kind), 'bad_input', 'kind không hợp lệ. Hợp lệ: lesson, trend, lookalike, playbook_patch, fact, handoff');
   const title = reqStr(a.title, 'title', 200);
@@ -1132,15 +1198,23 @@ const knowledgeSubmit: Handler = async (ctx, a) => {
   const dup = await ctx.env.DB.prepare("SELECT id FROM knowledge WHERE dedupe_key = ? AND status IN ('draft','canonical') LIMIT 1").bind(key).first<{ id: string }>();
   const id = `KN-${vnDate(ctx.now).replace(/-/g, '')}-${shortId(6)}`;
   const ttl = kind === 'trend' || kind === 'lookalike' ? ctx.now + ctx.policy.trend_ttl_days * DAY : null;
+  const placement = suggestPlacement({ kind, title, domain, niche, tags: tags as Record<string, any>, error: errorCard });
+  const evidenceJson = { ...((a.evidence && typeof a.evidence === 'object') ? a.evidence : {}), placement, ...(errorCard ? { loi: errorFields } : {}) };
   await ctx.env.DB.batch([
     ctx.env.DB.prepare(
       `INSERT INTO knowledge (id, kind, title, body, domain, niche, tags, source_type, source_url, evidence, confidence, status, dedupe_key, task_id, submitted_by, expires_at, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?)`,
-    ).bind(id, kind, title, body, domain, niche, JSON.stringify(tags), a.source_type ?? null, a.source_url ?? null, JSON.stringify(a.evidence ?? {}),
+    ).bind(id, kind, title, body, domain, niche, JSON.stringify(tags), a.source_type ?? null, a.source_url ?? null, JSON.stringify(evidenceJson),
       Math.max(0, Math.min(1, Number(a.confidence ?? 0.5))), key, a.task_id ?? null, ctx.actor.id, ttl, ctx.now),
     ev(ctx.env, ctx.now, ctx.actor.id, 'KNOWLEDGE_SUBMITTED', a.task_id ?? null, { id, kind, domain, niche, possible_duplicate: dup?.id ?? null }),
   ]);
-  return { knowledge_id: id, status: 'draft', possible_duplicate: dup?.id ?? null, expires: ttl ? vnStamp(ttl) : null };
+  const repeat = errorCard && sig ? await checkRepeatError(ctx.env, ctx.policy, sig, id, ctx.now) : null;
+  return {
+    knowledge_id: id, status: 'draft', possible_duplicate: dup?.id ?? null, expires: ttl ? vnStamp(ttl) : null,
+    goi_y: placement,
+    note: 'Thẻ là ĐỀ XUẤT cho tới khi QC vùng duyệt (knowledge_review canonical) — chỉ khi đó mới vào LEARNED / KNOWLEDGE-MAP.',
+    ...(repeat ? { loi_lap: { ma_loi: sig, so_the: repeat.count, so_agent: repeat.agents, decision_id: repeat.decision_id } } : {}),
+  };
 };
 
 const knowledgeReview: Handler = async (ctx, a) => {
@@ -1187,6 +1261,7 @@ const knowledgeSearch: Handler = async (ctx, a) => {
   ).bind(...statuses, id, id, by, by, a.domain ?? null, a.domain ?? null, a.niche ?? null, a.niche ?? null, a.kind ?? null, a.kind ?? null, q, q, q,
     Math.max(1, Math.min(50, Number(a.limit ?? 10)))).all();
   const items = results.map((r: any) => ({ ...r, tags: parseJSON(r.tags, {}), at: vnStamp(r.created_at) }));
+  if (id) await markCited(ctx.env, items.map((r: any) => r.id), ctx.now).catch(() => undefined);
   let hint: string | undefined;
   if (!items.length && !statuses.includes('draft')) {
     const n = await ctx.env.DB.prepare("SELECT COUNT(*) AS n FROM knowledge WHERE status = 'draft'").first<{ n: number }>();
@@ -1359,7 +1434,7 @@ const systemLog: Handler = async (ctx, a) => {
   need(ctx.actor.isFounder || ['member', 'trusted'].includes(ctx.actor.trust_tier), 'forbidden', 'Agent probation chưa được ghi SYSTEM-LOG');
   // v0.2.14: dòng dài (≤ 9000 ký tự) tự cắt thành nhiều phần thay vì bị từ chối ở 500.
   const line = reqStr(a.line, 'line', 9000);
-  need(!/(sk-|ghp_|xox[bp]-|\d{8,10}:[A-Za-z0-9_-]{30,}|bearer\s+[A-Za-z0-9._-]{20,})/i.test(line), 'secret_detected', 'Dòng log có vẻ chứa token/secret, không ghi.');
+  need(!SECRET_RE.test(line), 'secret_detected', 'Dòng log có vẻ chứa token/secret, không ghi.');
   const level = ['info', 'warn', 'error'].includes(a.level) ? a.level : 'info';
   const parts = splitLog(line);
   const tid = typeof a.task_id === 'string' ? a.task_id : null;
@@ -1416,7 +1491,7 @@ export const TOOLS: ToolDef[] = [
   { name: 'announce_list', description: 'CEO: các thông báo 7 ngày qua, ai đã/chưa xác nhận (theo tab). Agent khác: thông báo mình còn chờ xác nhận.', handler: announceList,
     inputSchema: schema({ days: num, seat: str }) },
   { name: 'task_claim', description: 'Nhận task (nguyên tử: hai agent cùng claim thì chỉ một bên được). Cấp lease.', handler: taskClaim, inputSchema: schema({ task_id: str }, ['task_id']) },
-  { name: 'task_progress', description: 'Báo tiến độ, gia hạn lease.', handler: taskProgress, inputSchema: schema({ task_id: str, note: str }, ['task_id']) },
+  { name: 'task_progress', description: 'Báo tiến độ, gia hạn lease. Không báo tiến độ quá stale_progress_hours (6 giờ) thì hub thu hồi việc; heartbeat báo trước 2 giờ. Việc chờ khung giờ: gửi wait_until (giờ VN, ≤24 giờ tới) để hub không thu hồi trước mốc đó.', handler: taskProgress, inputSchema: schema({ task_id: str, note: str, wait_until: str }, ['task_id']) },
   { name: 'task_deliver', description: 'Nộp kết quả kèm bằng chứng [{kind, ref, note}]. ' + EVIDENCE_FORMAT, handler: taskDeliver,
     inputSchema: schema({ task_id: str, evidence: { type: 'array', items: schema({ kind: str, ref: str, note: str }, ['kind', 'ref']) }, note: str }, ['task_id', 'evidence']) },
   { name: 'task_block', description: 'Báo chặn có mã lý do. code ∈ missing_credential | missing_input | dependency | other. Thiếu quyền (kèm credential) → tự tạo thẻ xin quyền gửi Founder.', handler: taskBlock,
@@ -1450,7 +1525,7 @@ export const TOOLS: ToolDef[] = [
     inputSchema: schema({ sha256: str, phash: str, kind: str, uri: str, mime: str, width: num, height: num, task_id: str, pack_hash: str, lineage: anyObj }, ['sha256', 'uri']) },
   { name: 'asset_published', description: 'Ghi asset đã đăng và nhật ký dùng look (luật 7 ngày).', handler: assetPublished,
     inputSchema: schema({ asset_id: str, character_id: str, look_id: str, used_on: str, url: str }, ['asset_id']) },
-  { name: 'knowledge_submit', description: 'Nộp tri thức: lesson, trend, lookalike, playbook_patch, fact, handoff. Viết bằng lời của mình, không chép nguyên văn.', handler: knowledgeSubmit,
+  { name: 'knowledge_submit', description: 'Nộp tri thức: lesson, trend, lookalike, playbook_patch, fact, handoff. Viết bằng lời của mình, không chép nguyên văn. Thẻ lỗi (title "BUG: …" hoặc loai="loi"): bắt buộc loi = {trieu_chung, nguyen_nhan_goc, cach_sua, dau_hieu_som, bang_chung} + ma_loi; lỗi lặp ≥2 lần/7 ngày hoặc ≥2 agent → hub tự gửi CEO đề xuất luật. Trả goi_y {loai, pham_vi, file_dich} theo luật phân luồng.', handler: knowledgeSubmit,
     inputSchema: schema({ kind: str, title: str, body: str, domain: str, niche: str, tags: anyObj, source_type: str, source_url: str, evidence: anyObj, confidence: num, task_id: str }, ['kind', 'title', 'body']) },
   { name: 'knowledge_review', description: 'Knowledge Keeper duyệt: canonical | rejected | merged.', handler: knowledgeReview,
     inputSchema: schema({ id: str, verdict: str, merged_into: str }, ['id', 'verdict']) },

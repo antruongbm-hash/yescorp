@@ -3,7 +3,8 @@ import type { Env } from './env';
 import { authenticate, claimedIdMismatch, readKeyOk } from './auth';
 import { runSweep } from './cron';
 import { flushUsage, meteredEnv, type UsageAcc } from './usage';
-import { ev } from './db';
+import { ev, loadPolicy } from './db';
+import { knowledgeMapMd } from './errorcards';
 import { handleMcp } from './mcp';
 import { bantinMd, currentStateMd, ledgerCsv, stateJson } from './projections';
 import { sheetCsv } from './sheets';
@@ -143,7 +144,7 @@ async function handle(req: Request, env: Env, now: number): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname;
     try {
-      if (path === '/' || path === '/health') return json({ ok: true, service: 'aicorp-hub', version: '0.2.16', time: new Date(now).toISOString() });
+      if (path === '/' || path === '/health') return json({ ok: true, service: 'aicorp-hub', version: '0.2.21', time: new Date(now).toISOString() });
       // /mcp dùng header Authorization: Bearer <token>. /mcp/t/<token> cho client không đặt được header (giữ URL như mật khẩu).
       const mcpPath = /^\/mcp(?:\/t\/([A-Za-z0-9_-]{20,}))?$/.exec(path);
       if (mcpPath) {
@@ -171,6 +172,7 @@ async function handle(req: Request, env: Env, now: number): Promise<Response> {
           return body === null ? json({ error: 'not_found' }, 404) : text(body, 200, 'text/csv; charset=utf-8');
         }
         if (path === '/api/current_state.md') return text(await currentStateMd(env, now), 200, 'text/markdown; charset=utf-8');
+        if (path === '/api/knowledge-map.md') return text(await knowledgeMapMd(env, await loadPolicy(env), now), 200, 'text/markdown; charset=utf-8');
       }
       return json({ error: 'not_found' }, 404);
     } catch (e) {
