@@ -1,4 +1,4 @@
-// v0.2.19: thẻ lỗi, lỗi lặp → CEO, REDO cần thẻ lỗi, lưu trữ 30 ngày, KNOWLEDGE-MAP máy sinh, phụ thuộc đã gộp.
+// v0.2.20: thẻ lỗi, lỗi lặp → CEO, REDO cần thẻ lỗi, lưu trữ 30 ngày, KNOWLEDGE-MAP máy sinh, phụ thuộc đã gộp.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index';

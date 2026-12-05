@@ -524,7 +524,7 @@ const taskListEligible: Handler = async (ctx, a) => {
   const deps = [...new Set(tasks.flatMap((t) => t.depends_on))];
   const done = new Set<string>();
   if (deps.length) {
-    // v0.2.19: việc đã huỷ vì gộp vào task khác (inputs.superseded_by) không chặn task nhận gộp.
+    // v0.2.20: việc đã huỷ vì gộp vào task khác (inputs.superseded_by) không chặn task nhận gộp.
     const r = await ctx.env.DB.prepare(`SELECT id, state, json_extract(inputs, '$.superseded_by') AS sup FROM tasks WHERE state IN ('DONE','CANCELLED') AND id IN (${deps.map(() => '?').join(',')})`)
       .bind(...deps).all<{ id: string; state: string; sup: string | null }>();
     r.results.forEach((x) => done.add(x.state === 'DONE' ? x.id : `${x.id}>${x.sup}`));
@@ -553,7 +553,7 @@ const taskClaim: Handler = async (ctx, a) => {
   const el = eligibility(me, t, ctx.policy, knownFor(t, ctx, await liveAssignees(ctx.env, ctx.policy, ctx.now), await agentIds(ctx), await busyAgents(ctx.env), lowQ), lowQ);
   need(el.ok, 'not_eligible', `Chưa đủ điều kiện: ${el.reasons.join(', ')}`);
   if (t.depends_on.length) {
-    // v0.2.19: việc phụ thuộc đã huỷ vì gộp vào chính task này (inputs.superseded_by) thì coi như xong.
+    // v0.2.20: việc phụ thuộc đã huỷ vì gộp vào chính task này (inputs.superseded_by) thì coi như xong.
     const { results: okDeps } = await ctx.env.DB.prepare(
       `SELECT id FROM tasks WHERE id IN (${t.depends_on.map(() => '?').join(',')})
          AND (state = 'DONE' OR (state = 'CANCELLED' AND json_extract(inputs, '$.superseded_by') = ?))`,
@@ -658,7 +658,7 @@ const taskDeliver: Handler = async (ctx, a) => {
       + '(hoặc drive:<id>, hoặc AST-xxxxxxxx đã asset_register kèm uri).');
   }
 
-  // v0.2.19: việc làm lại (REDO / QC trả về) chỉ nộp được khi đã có thẻ lỗi gắn task này (hoặc task gốc).
+  // v0.2.20: việc làm lại (REDO / QC trả về) chỉ nộp được khi đã có thẻ lỗi gắn task này (hoặc task gốc).
   if (knCfg(ctx.policy).redo_gate && isRedo(t)) {
     const related = [t.id, t.row.parent_id ?? '', typeof t.inputs.source_task === 'string' ? t.inputs.source_task : ''];
     need(await hasErrorCardFor(ctx.env, related), 'missing_error_card',
@@ -811,7 +811,8 @@ const decisionRequest: Handler = async (ctx, a) => {
 
 // v0.2.5: CEO xem và chốt các quyết định được giao cho mình; việc thuộc nhóm Founder thì đẩy lên.
 // v0.2.8: bot Telegram riêng của từng agent. Founder tag bot → tin vào tg_inbox của agent đó.
-const SECRET_RE = /(sk-|ghp_|xox[bp]-|\d{8,10}:[A-Za-z0-9_-]{30,}|bearer\s+[A-Za-z0-9._-]{20,})/i;
+// v0.2.19: neo \b + độ dài tối thiểu — bản cũ khớp 'sk-' trong TASK-LEDGER, risk-, mask- → secret_detected oan.
+const SECRET_RE = /(\bsk-[A-Za-z0-9_-]{20,}|\bghp_[A-Za-z0-9]{30,}|\bxox[bp]-[A-Za-z0-9-]{10,}|\b\d{8,10}:[A-Za-z0-9_-]{30,}|bearer\s+[A-Za-z0-9._-]{20,})/i;
 const tgInbox: Handler = async (ctx, a) => {
   const isCeo = ctx.actor.isFounder || ctx.actor.id === ctx.policy.ceo_decider;
   const agent = typeof a.agent === 'string' && a.agent ? a.agent : ctx.actor.id;
@@ -1159,7 +1160,7 @@ const assetPublished: Handler = async (ctx, a) => {
 // ───────── tri thức tự học ─────────
 const knowledgeSubmit: Handler = async (ctx, a) => {
   const titleRaw = typeof a.title === 'string' ? a.title : '';
-  // v0.2.19: thẻ BÀI HỌC LỖI — 5 trường bắt buộc, luôn là lesson, có chữ ký lỗi để đếm lặp.
+  // v0.2.20: thẻ BÀI HỌC LỖI — 5 trường bắt buộc, luôn là lesson, có chữ ký lỗi để đếm lặp.
   const errorCard = isErrorCard(a, titleRaw);
   let errorFields: Record<string, string> = {};
   let sig: string | null = null;
@@ -1421,7 +1422,7 @@ const systemLog: Handler = async (ctx, a) => {
   need(ctx.actor.isFounder || ['member', 'trusted'].includes(ctx.actor.trust_tier), 'forbidden', 'Agent probation chưa được ghi SYSTEM-LOG');
   // v0.2.14: dòng dài (≤ 9000 ký tự) tự cắt thành nhiều phần thay vì bị từ chối ở 500.
   const line = reqStr(a.line, 'line', 9000);
-  need(!/(sk-|ghp_|xox[bp]-|\d{8,10}:[A-Za-z0-9_-]{30,}|bearer\s+[A-Za-z0-9._-]{20,})/i.test(line), 'secret_detected', 'Dòng log có vẻ chứa token/secret, không ghi.');
+  need(!SECRET_RE.test(line), 'secret_detected', 'Dòng log có vẻ chứa token/secret, không ghi.');
   const level = ['info', 'warn', 'error'].includes(a.level) ? a.level : 'info';
   const parts = splitLog(line);
   const tid = typeof a.task_id === 'string' ? a.task_id : null;

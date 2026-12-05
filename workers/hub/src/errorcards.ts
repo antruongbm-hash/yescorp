@@ -1,4 +1,4 @@
-// v0.2.19: thẻ BÀI HỌC LỖI, đếm lỗi lặp → đề xuất luật cho CEO, gợi ý chỗ cất tri thức,
+// v0.2.20: thẻ BÀI HỌC LỖI, đếm lỗi lặp → đề xuất luật cho CEO, gợi ý chỗ cất tri thức,
 // lưu trữ thẻ 30 ngày không ai trích dẫn, giới hạn số thẻ mỗi ô, KNOWLEDGE-MAP máy sinh.
 // Task 20261201-the-tri-thuc-script-02 (Huynh 01/12: tự cập nhật tri thức khi sửa lỗi và khi có nguồn mới).
 import type { Env } from './env';
