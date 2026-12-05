@@ -21,6 +21,7 @@ import { usageOf } from './usage';
 import { announce, announceAck, announceHint, announceList, busyAgents, holdersFor, pendingAnnouncements, seatOf } from './v13';
 import { createDecision, createTask, insertTaskStmt, markDone, routeAfterQcPass, scoreOutcome, sendBackToProducer, transition } from './workflow';
 import { evidenceHasLink, looksLocalPath, uriToLink } from './links';
+import { checkRepeatError, errorSignature, hasErrorCardFor, isErrorCard, isRedo, knCfg, knIdsIn, markCited, readErrorFields, suggestPlacement } from './errorcards';
 import { normalizeEvidence, splitLog, validateTaskSpec } from './v14';
 
 export interface Ctx {
@@ -523,11 +524,13 @@ const taskListEligible: Handler = async (ctx, a) => {
   const deps = [...new Set(tasks.flatMap((t) => t.depends_on))];
   const done = new Set<string>();
   if (deps.length) {
-    const r = await ctx.env.DB.prepare(`SELECT id FROM tasks WHERE state = 'DONE' AND id IN (${deps.map(() => '?').join(',')})`).bind(...deps).all<{ id: string }>();
-    r.results.forEach((x) => done.add(x.id));
+    // v0.2.19: việc đã huỷ vì gộp vào task khác (inputs.superseded_by) không chặn task nhận gộp.
+    const r = await ctx.env.DB.prepare(`SELECT id, state, json_extract(inputs, '$.superseded_by') AS sup FROM tasks WHERE state IN ('DONE','CANCELLED') AND id IN (${deps.map(() => '?').join(',')})`)
+      .bind(...deps).all<{ id: string; state: string; sup: string | null }>();
+    r.results.forEach((x) => done.add(x.state === 'DONE' ? x.id : `${x.id}>${x.sup}`));
   }
   const out = tasks
-    .filter((t) => t.depends_on.every((d) => done.has(d)))
+    .filter((t) => t.depends_on.every((d) => done.has(d) || done.has(`${d}>${t.id}`)))
     .map((t) => ({ t, el: eligibility(me, t, ctx.policy, knownFor(t, ctx, live, all, busy, low), low) }))
     .filter((x) => x.el.ok)
     .map((x) => ({ ...brief(x.t.row), score: score(me, x.t, ctx.policy) }))
@@ -550,9 +553,13 @@ const taskClaim: Handler = async (ctx, a) => {
   const el = eligibility(me, t, ctx.policy, knownFor(t, ctx, await liveAssignees(ctx.env, ctx.policy, ctx.now), await agentIds(ctx), await busyAgents(ctx.env), lowQ), lowQ);
   need(el.ok, 'not_eligible', `Chưa đủ điều kiện: ${el.reasons.join(', ')}`);
   if (t.depends_on.length) {
-    const r = await ctx.env.DB.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE state = 'DONE' AND id IN (${t.depends_on.map(() => '?').join(',')})`)
-      .bind(...t.depends_on).first<{ n: number }>();
-    need((r?.n ?? 0) === t.depends_on.length, 'blocked_by_dependency', `Còn chờ: ${t.depends_on.join(', ')}`);
+    // v0.2.19: việc phụ thuộc đã huỷ vì gộp vào chính task này (inputs.superseded_by) thì coi như xong.
+    const { results: okDeps } = await ctx.env.DB.prepare(
+      `SELECT id FROM tasks WHERE id IN (${t.depends_on.map(() => '?').join(',')})
+         AND (state = 'DONE' OR (state = 'CANCELLED' AND json_extract(inputs, '$.superseded_by') = ?))`,
+    ).bind(...t.depends_on, t.id).all<{ id: string }>();
+    const waiting = t.depends_on.filter((d) => !okDeps.some((r) => r.id === d));
+    need(waiting.length === 0, 'blocked_by_dependency', `Còn chờ: ${waiting.join(', ')}`);
   }
   const lease = ctx.now + ctx.policy.lease_minutes * MIN;
   // Câu lệnh có điều kiện: hai agent claim cùng lúc thì chỉ một bên đổi được dòng.
@@ -651,8 +658,17 @@ const taskDeliver: Handler = async (ctx, a) => {
       + '(hoặc drive:<id>, hoặc AST-xxxxxxxx đã asset_register kèm uri).');
   }
 
+  // v0.2.19: việc làm lại (REDO / QC trả về) chỉ nộp được khi đã có thẻ lỗi gắn task này (hoặc task gốc).
+  if (knCfg(ctx.policy).redo_gate && isRedo(t)) {
+    const related = [t.id, t.row.parent_id ?? '', typeof t.inputs.source_task === 'string' ? t.inputs.source_task : ''];
+    need(await hasErrorCardFor(ctx.env, related), 'missing_error_card',
+      'Việc làm lại phải có thẻ lỗi trước khi nộp. Gọi knowledge_submit với title "BUG: …", task_id = '
+      + `"${t.id}", loi = {trieu_chung, nguyen_nhan_goc, cach_sua, dau_hieu_som, bang_chung}, ma_loi ngắn; rồi task_deliver lại.`);
+  }
+
   const ok = await transition(ctx.env, t, ['CLAIMED'], { state: 'DELIVERED', producer_id: ctx.actor.id, owner_id: null, lease_until: null }, ctx.now);
   need(ok, 'state_changed', 'Task vừa đổi trạng thái (có thể lease đã hết)');
+  await markCited(ctx.env, knIdsIn([a.note ?? '', ...evidence.map((e: any) => `${e.ref} ${e.note ?? ''}`)].join(' ')), ctx.now).catch(() => undefined);
   const onTime = !t.row.deliver_by || ctx.now <= t.row.deliver_by;
   const stmts: D1PreparedStatement[] = evidence.map((e: any) =>
     ctx.env.DB.prepare('INSERT INTO task_evidence (task_id, agent_id, kind, ref, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
@@ -936,6 +952,7 @@ const contextPacket: Handler = async (ctx, a) => {
   const houseCards = await ctx.env.DB.prepare(
     "SELECT id, title, body FROM knowledge WHERE status = 'canonical' AND json_extract(tags, '$.luat_nha') = 1 ORDER BY created_at DESC LIMIT 5",
   ).all();
+  await markCited(ctx.env, [...knowledge.results, ...houseCards.results].map((k: any) => String(k.id)), ctx.now).catch(() => undefined);
   const root = DRIVE(ctx.env);
   return {
     memory_tier_1_rules: `${root}/00-HIEN-PHAP/CONSTITUTION.md`,
@@ -1141,6 +1158,20 @@ const assetPublished: Handler = async (ctx, a) => {
 
 // ───────── tri thức tự học ─────────
 const knowledgeSubmit: Handler = async (ctx, a) => {
+  const titleRaw = typeof a.title === 'string' ? a.title : '';
+  // v0.2.19: thẻ BÀI HỌC LỖI — 5 trường bắt buộc, luôn là lesson, có chữ ký lỗi để đếm lặp.
+  const errorCard = isErrorCard(a, titleRaw);
+  let errorFields: Record<string, string> = {};
+  let sig: string | null = null;
+  if (errorCard) {
+    const r = readErrorFields(a);
+    need(r.missing.length === 0, 'missing_error_fields',
+      `Thẻ lỗi thiếu: ${r.missing.join(', ')}. Gửi loi = {trieu_chung, nguyen_nhan_goc, cach_sua, dau_hieu_som, bang_chung} (mỗi trường ≥5 ký tự; bang_chung là link/ID), `
+      + 'thêm ma_loi ngắn (vd "thieu-link-drive") để hub đếm lỗi lặp.');
+    errorFields = r.fields;
+    sig = errorSignature(a, r.fields);
+    a = { ...a, kind: 'lesson', tags: { ...((a.tags && typeof a.tags === 'object') ? a.tags : {}), loai: 'loi', ma_loi: sig } };
+  }
   const kind = reqStr(a.kind, 'kind', 20);
   need(['lesson', 'trend', 'lookalike', 'playbook_patch', 'fact', 'handoff'].includes(kind), 'bad_input', 'kind không hợp lệ. Hợp lệ: lesson, trend, lookalike, playbook_patch, fact, handoff');
   const title = reqStr(a.title, 'title', 200);
@@ -1154,15 +1185,23 @@ const knowledgeSubmit: Handler = async (ctx, a) => {
   const dup = await ctx.env.DB.prepare("SELECT id FROM knowledge WHERE dedupe_key = ? AND status IN ('draft','canonical') LIMIT 1").bind(key).first<{ id: string }>();
   const id = `KN-${vnDate(ctx.now).replace(/-/g, '')}-${shortId(6)}`;
   const ttl = kind === 'trend' || kind === 'lookalike' ? ctx.now + ctx.policy.trend_ttl_days * DAY : null;
+  const placement = suggestPlacement({ kind, title, domain, niche, tags: tags as Record<string, any>, error: errorCard });
+  const evidenceJson = { ...((a.evidence && typeof a.evidence === 'object') ? a.evidence : {}), placement, ...(errorCard ? { loi: errorFields } : {}) };
   await ctx.env.DB.batch([
     ctx.env.DB.prepare(
       `INSERT INTO knowledge (id, kind, title, body, domain, niche, tags, source_type, source_url, evidence, confidence, status, dedupe_key, task_id, submitted_by, expires_at, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?)`,
-    ).bind(id, kind, title, body, domain, niche, JSON.stringify(tags), a.source_type ?? null, a.source_url ?? null, JSON.stringify(a.evidence ?? {}),
+    ).bind(id, kind, title, body, domain, niche, JSON.stringify(tags), a.source_type ?? null, a.source_url ?? null, JSON.stringify(evidenceJson),
       Math.max(0, Math.min(1, Number(a.confidence ?? 0.5))), key, a.task_id ?? null, ctx.actor.id, ttl, ctx.now),
     ev(ctx.env, ctx.now, ctx.actor.id, 'KNOWLEDGE_SUBMITTED', a.task_id ?? null, { id, kind, domain, niche, possible_duplicate: dup?.id ?? null }),
   ]);
-  return { knowledge_id: id, status: 'draft', possible_duplicate: dup?.id ?? null, expires: ttl ? vnStamp(ttl) : null };
+  const repeat = errorCard && sig ? await checkRepeatError(ctx.env, ctx.policy, sig, id, ctx.now) : null;
+  return {
+    knowledge_id: id, status: 'draft', possible_duplicate: dup?.id ?? null, expires: ttl ? vnStamp(ttl) : null,
+    goi_y: placement,
+    note: 'Thẻ là ĐỀ XUẤT cho tới khi QC vùng duyệt (knowledge_review canonical) — chỉ khi đó mới vào LEARNED / KNOWLEDGE-MAP.',
+    ...(repeat ? { loi_lap: { ma_loi: sig, so_the: repeat.count, so_agent: repeat.agents, decision_id: repeat.decision_id } } : {}),
+  };
 };
 
 const knowledgeReview: Handler = async (ctx, a) => {
@@ -1209,6 +1248,7 @@ const knowledgeSearch: Handler = async (ctx, a) => {
   ).bind(...statuses, id, id, by, by, a.domain ?? null, a.domain ?? null, a.niche ?? null, a.niche ?? null, a.kind ?? null, a.kind ?? null, q, q, q,
     Math.max(1, Math.min(50, Number(a.limit ?? 10)))).all();
   const items = results.map((r: any) => ({ ...r, tags: parseJSON(r.tags, {}), at: vnStamp(r.created_at) }));
+  if (id) await markCited(ctx.env, items.map((r: any) => r.id), ctx.now).catch(() => undefined);
   let hint: string | undefined;
   if (!items.length && !statuses.includes('draft')) {
     const n = await ctx.env.DB.prepare("SELECT COUNT(*) AS n FROM knowledge WHERE status = 'draft'").first<{ n: number }>();
@@ -1472,7 +1512,7 @@ export const TOOLS: ToolDef[] = [
     inputSchema: schema({ sha256: str, phash: str, kind: str, uri: str, mime: str, width: num, height: num, task_id: str, pack_hash: str, lineage: anyObj }, ['sha256', 'uri']) },
   { name: 'asset_published', description: 'Ghi asset đã đăng và nhật ký dùng look (luật 7 ngày).', handler: assetPublished,
     inputSchema: schema({ asset_id: str, character_id: str, look_id: str, used_on: str, url: str }, ['asset_id']) },
-  { name: 'knowledge_submit', description: 'Nộp tri thức: lesson, trend, lookalike, playbook_patch, fact, handoff. Viết bằng lời của mình, không chép nguyên văn.', handler: knowledgeSubmit,
+  { name: 'knowledge_submit', description: 'Nộp tri thức: lesson, trend, lookalike, playbook_patch, fact, handoff. Viết bằng lời của mình, không chép nguyên văn. Thẻ lỗi (title "BUG: …" hoặc loai="loi"): bắt buộc loi = {trieu_chung, nguyen_nhan_goc, cach_sua, dau_hieu_som, bang_chung} + ma_loi; lỗi lặp ≥2 lần/7 ngày hoặc ≥2 agent → hub tự gửi CEO đề xuất luật. Trả goi_y {loai, pham_vi, file_dich} theo luật phân luồng.', handler: knowledgeSubmit,
     inputSchema: schema({ kind: str, title: str, body: str, domain: str, niche: str, tags: anyObj, source_type: str, source_url: str, evidence: anyObj, confidence: num, task_id: str }, ['kind', 'title', 'body']) },
   { name: 'knowledge_review', description: 'Knowledge Keeper duyệt: canonical | rejected | merged.', handler: knowledgeReview,
     inputSchema: schema({ id: str, verdict: str, merged_into: str }, ['id', 'verdict']) },

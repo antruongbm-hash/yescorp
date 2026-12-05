@@ -1,5 +1,6 @@
 // Cron 5 phút: thu hồi lease, nhắc/báo quá hạn, phục hồi quota, hết hạn tri thức, việc hằng ngày (chạy đúng một lần).
 import { routeKnowledgeReview, sweepAnnouncements } from './v13';
+import { archiveKnowledge } from './errorcards';
 import type { Env } from './env';
 import { capScoreStmts, ev, loadAgentViews, loadPolicy, toTask, type TaskRow } from './db';
 import { coverage, leaseExpired, nextTrust, slaCheck, type Policy, type Trust } from './policy';
@@ -246,6 +247,11 @@ export async function runSweep(env: Env, now: number): Promise<{ alerts: string[
   // 5) Việc hằng ngày theo giờ Việt Nam
   const today = vnDate(now);
   const hm = vnTime(now);
+  // v0.2.19: thẻ 30 ngày không ai trích + ô vượt trần → LƯU TRỮ (stale), mỗi ngày một lần.
+  await runOnce(env, 'kn_archive', today, now, async () => {
+    const r = await archiveKnowledge(env, p, now);
+    if (r.archived.length + r.capped.length) alerts.push(`🗄 Lưu trữ tri thức: ${r.archived.length} thẻ 30 ngày không trích, ${r.capped.length} thẻ vượt trần`);
+  });
   if (hm >= p.coverage_time_vn) await runOnce(env, 'morning', today, now, () => morning(env, now, p, alerts));
   if (hm >= p.digest_time_vn) await runOnce(env, 'digest', today, now, async () => { await notify(env, await digestText(env, now)); });
 
