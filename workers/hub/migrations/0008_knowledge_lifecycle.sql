@@ -1,4 +1,4 @@
--- 0008 (v0.2.20): thẻ lỗi + lưu trữ tri thức. Task 20261201-the-tri-thuc-script-02. Idempotent.
+-- 0008 (v0.2.21): thẻ lỗi + lưu trữ tri thức. Task 20261201-the-tri-thuc-script-02. Idempotent.
 -- Lần cuối thẻ được trích (context_packet, knowledge_search theo id, KN-id trong task_deliver) — dùng cho lưu trữ 30 ngày.
 CREATE TABLE IF NOT EXISTS knowledge_citations (
   knowledge_id  TEXT PRIMARY KEY,

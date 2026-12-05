@@ -1,6 +1,6 @@
 {
   "name": "aicorp-hub",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
@@ -10,7 +10,7 @@
     "db:migrate": "wrangler d1 migrations apply aicorp-hub --remote",
     "db:seed": "wrangler d1 execute aicorp-hub --remote --file=seed/seed.sql",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "tsx --test test/unit.test.ts test/flow.test.ts test/v2.test.ts test/quota.test.ts test/telegram.test.ts test/v3.test.ts test/sheets.test.ts test/v5.test.ts test/v6.test.ts test/v9.test.ts test/v11.test.ts test/v12.test.ts test/v13.test.ts test/v14.test.ts test/v15.test.ts test/v16.test.ts test/v17.test.ts test/v18.test.ts test/v20.test.ts"
+    "test": "tsx --test test/unit.test.ts test/flow.test.ts test/v2.test.ts test/quota.test.ts test/telegram.test.ts test/v3.test.ts test/sheets.test.ts test/v5.test.ts test/v6.test.ts test/v9.test.ts test/v11.test.ts test/v12.test.ts test/v13.test.ts test/v14.test.ts test/v15.test.ts test/v16.test.ts test/v17.test.ts test/v18.test.ts test/v20.test.ts test/v21.test.ts"
   },
   "devDependencies": {
     "tsx": "^4.19.0",

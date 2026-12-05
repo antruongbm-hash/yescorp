@@ -5,6 +5,7 @@ import { hasCapability } from './auth';
 import { ev, getTask, loadAgentView, loadAgentViews, toTask, type TaskRow } from './db';
 import { liveAssignees, pageStock } from './selfheal';
 import { canActForCeo, ceoIds, delegateCfg, pickReviewer, sheetPack } from './delegate';
+import { r30Check } from './r30';
 import { compilePack, formatCheck, outfitConflict, packHash, validateForProduction, type DnaKind, type DnaRecord } from './dna';
 import { dedupeKey, trendSignal, validateTags } from './knowledge';
 import { assigneeOf, eligibility, inferAssignee, rankCandidates, score, taskFingerprint, type Policy, type Risk } from './policy';
@@ -524,7 +525,7 @@ const taskListEligible: Handler = async (ctx, a) => {
   const deps = [...new Set(tasks.flatMap((t) => t.depends_on))];
   const done = new Set<string>();
   if (deps.length) {
-    // v0.2.20: việc đã huỷ vì gộp vào task khác (inputs.superseded_by) không chặn task nhận gộp.
+    // v0.2.21: việc đã huỷ vì gộp vào task khác (inputs.superseded_by) không chặn task nhận gộp.
     const r = await ctx.env.DB.prepare(`SELECT id, state, json_extract(inputs, '$.superseded_by') AS sup FROM tasks WHERE state IN ('DONE','CANCELLED') AND id IN (${deps.map(() => '?').join(',')})`)
       .bind(...deps).all<{ id: string; state: string; sup: string | null }>();
     r.results.forEach((x) => done.add(x.state === 'DONE' ? x.id : `${x.id}>${x.sup}`));
@@ -553,7 +554,7 @@ const taskClaim: Handler = async (ctx, a) => {
   const el = eligibility(me, t, ctx.policy, knownFor(t, ctx, await liveAssignees(ctx.env, ctx.policy, ctx.now), await agentIds(ctx), await busyAgents(ctx.env), lowQ), lowQ);
   need(el.ok, 'not_eligible', `Chưa đủ điều kiện: ${el.reasons.join(', ')}`);
   if (t.depends_on.length) {
-    // v0.2.20: việc phụ thuộc đã huỷ vì gộp vào chính task này (inputs.superseded_by) thì coi như xong.
+    // v0.2.21: việc phụ thuộc đã huỷ vì gộp vào chính task này (inputs.superseded_by) thì coi như xong.
     const { results: okDeps } = await ctx.env.DB.prepare(
       `SELECT id FROM tasks WHERE id IN (${t.depends_on.map(() => '?').join(',')})
          AND (state = 'DONE' OR (state = 'CANCELLED' AND json_extract(inputs, '$.superseded_by') = ?))`,
@@ -658,7 +659,7 @@ const taskDeliver: Handler = async (ctx, a) => {
       + '(hoặc drive:<id>, hoặc AST-xxxxxxxx đã asset_register kèm uri).');
   }
 
-  // v0.2.20: việc làm lại (REDO / QC trả về) chỉ nộp được khi đã có thẻ lỗi gắn task này (hoặc task gốc).
+  // v0.2.21: việc làm lại (REDO / QC trả về) chỉ nộp được khi đã có thẻ lỗi gắn task này (hoặc task gốc).
   if (knCfg(ctx.policy).redo_gate && isRedo(t)) {
     const related = [t.id, t.row.parent_id ?? '', typeof t.inputs.source_task === 'string' ? t.inputs.source_task : ''];
     need(await hasErrorCardFor(ctx.env, related), 'missing_error_card',
@@ -881,18 +882,25 @@ export async function answeredDecisions(env: Env, agentId: string, now: number) 
 const decisionResolve: Handler = async (ctx, a) => {
   const isCeo = ctx.actor.id === ctx.policy.ceo_decider;
   const id = reqStr(a.decision_id, 'decision_id', 60);
-  const d = await ctx.env.DB.prepare('SELECT id, task_id, question, options, recommendation, status, requested_by, tier, action FROM decisions WHERE id = ?').bind(id).first<any>();
+  const d = await ctx.env.DB.prepare('SELECT id, task_id, question, options, recommendation, status, requested_by, tier, action, created_at FROM decisions WHERE id = ?').bind(id).first<any>();
   need(d, 'not_found', `Không có quyết định ${id}`);
   const act = parseJSON<Record<string, any>>(d.action, {});
   const route = act.type === 'route' ? act.route : 'founder';
   // v0.2.11: CEO im quá delegate_after_min → agent trusted có năng lực duyệt được chốt thay (không chốt việc mình xin).
   let delegated: { ceo_silent_min: number | null } | null = null;
+  let r30: { mode: string; age_min: number | undefined } | null = null;
   if (!ctx.actor.isFounder && !isCeo) {
     need(route === 'ceo', 'forbidden', 'Quyết định này thuộc Founder; chỉ Founder chốt');
-    const chk = await canActForCeo(ctx.env, ctx.policy, ctx.actor, ctx.now);
-    need(chk.allowed, 'forbidden', `Chỉ CEO hoặc Founder chốt quyết định (${chk.reason})`);
-    need(d.requested_by !== ctx.actor.id, 'separation_of_duties', 'Không tự chốt quyết định mình xin');
-    delegated = { ceo_silent_min: chk.ceo_silent_min };
+    // v0.2.20 R-30: khối Muse chốt sau 90 phút (duyệt chéo; tự chốt khi chỉ còn 1 ghế).
+    const r = await r30Check(ctx.env, ctx.policy, ctx.actor, d, a.note, ctx.now);
+    if (r.allowed && a.escalate !== true) {
+      r30 = { mode: r.mode!, age_min: r.age_min };
+    } else {
+      const chk = await canActForCeo(ctx.env, ctx.policy, ctx.actor, ctx.now);
+      need(chk.allowed, 'forbidden', `Chỉ CEO hoặc Founder chốt quyết định (${chk.reason}${r.reason && r.reason !== 'Không thuộc ghế R-30' ? '; ' + r.reason : ''})`);
+      need(d.requested_by !== ctx.actor.id, 'separation_of_duties', 'Không tự chốt quyết định mình xin');
+      delegated = { ceo_silent_min: chk.ceo_silent_min };
+    }
   }
   need(d.status === 'open', 'bad_state', `Quyết định đã đóng (${d.status})`);
   need(ctx.actor.isFounder || route === 'ceo', 'forbidden', 'Quyết định này thuộc Founder; CEO không chốt thay');
@@ -918,7 +926,11 @@ const decisionResolve: Handler = async (ctx, a) => {
     await ctx.env.DB.prepare('UPDATE decisions SET note = ? WHERE id = ?').bind(`${key}: ${a.note.trim().slice(0, 500)}`, id).run();
   }
   await logDelegated(`choice ${key}`);
-  return { decision_id: id, choice: key, status: 'decided', delegated: !!delegated };
+  if (r30) {
+    await ctx.env.DB.batch([ev(ctx.env, ctx.now, ctx.actor.id, 'R30_APPROVAL', d.task_id ?? null, { decision_id: id, choice: key, mode: r30.mode, requested_by: d.requested_by, age_min: r30.age_min, note: String(a.note).slice(0, 500) })]);
+    await notify(ctx.env, `🟡 R-30 ${r30.mode === 'self' ? 'TỰ DUYỆT' : 'DUYỆT CHÉO'} ${id} → ${key} bởi ${ctx.actor.id} (CEO bác trong 24 giờ)`);
+  }
+  return { decision_id: id, choice: key, status: 'decided', delegated: !!delegated, r30: r30?.mode ?? null };
 };
 
 // ───────── Founder duyệt ảnh qua Telegram ─────────
@@ -1160,7 +1172,7 @@ const assetPublished: Handler = async (ctx, a) => {
 // ───────── tri thức tự học ─────────
 const knowledgeSubmit: Handler = async (ctx, a) => {
   const titleRaw = typeof a.title === 'string' ? a.title : '';
-  // v0.2.20: thẻ BÀI HỌC LỖI — 5 trường bắt buộc, luôn là lesson, có chữ ký lỗi để đếm lặp.
+  // v0.2.21: thẻ BÀI HỌC LỖI — 5 trường bắt buộc, luôn là lesson, có chữ ký lỗi để đếm lặp.
   const errorCard = isErrorCard(a, titleRaw);
   let errorFields: Record<string, string> = {};
   let sig: string | null = null;

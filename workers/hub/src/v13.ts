@@ -225,7 +225,7 @@ export async function routeKnowledgeReview(env: Env, p: Policy, now: number): Pr
 export async function busyAgents(env: Env): Promise<Set<string>> {
   const { results } = await env.DB.prepare(
     `SELECT a.id FROM agents a WHERE a.status = 'active' AND a.trust_tier <> 'founder'
-       AND (SELECT COUNT(*) FROM tasks t WHERE t.owner_id = a.id AND t.state = 'CLAIMED') >= a.max_concurrent`,
+       AND (SELECT COUNT(*) FROM tasks t WHERE t.owner_id = a.id AND t.state = 'CLAIMED' AND t.type <> 'coordinate') >= a.max_concurrent`,
   ).all<{ id: string }>();
   return new Set(results.map((r) => r.id));
 }

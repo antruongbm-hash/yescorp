@@ -247,7 +247,7 @@ export async function runSweep(env: Env, now: number): Promise<{ alerts: string[
   // 5) Việc hằng ngày theo giờ Việt Nam
   const today = vnDate(now);
   const hm = vnTime(now);
-  // v0.2.20: thẻ 30 ngày không ai trích + ô vượt trần → LƯU TRỮ (stale), mỗi ngày một lần.
+  // v0.2.21: thẻ 30 ngày không ai trích + ô vượt trần → LƯU TRỮ (stale), mỗi ngày một lần.
   await runOnce(env, 'kn_archive', today, now, async () => {
     const r = await archiveKnowledge(env, p, now);
     if (r.archived.length + r.capped.length) alerts.push(`🗄 Lưu trữ tri thức: ${r.archived.length} thẻ 30 ngày không trích, ${r.capped.length} thẻ vượt trần`);
