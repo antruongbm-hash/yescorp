@@ -143,7 +143,7 @@ async function handle(req: Request, env: Env, now: number): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname;
     try {
-      if (path === '/' || path === '/health') return json({ ok: true, service: 'aicorp-hub', version: '0.2.16', time: new Date(now).toISOString() });
+      if (path === '/' || path === '/health') return json({ ok: true, service: 'aicorp-hub', version: '0.2.18', time: new Date(now).toISOString() });
       // /mcp dùng header Authorization: Bearer <token>. /mcp/t/<token> cho client không đặt được header (giữ URL như mật khẩu).
       const mcpPath = /^\/mcp(?:\/t\/([A-Za-z0-9_-]{20,}))?$/.exec(path);
       if (mcpPath) {

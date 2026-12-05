@@ -183,14 +183,26 @@ export async function runSweep(env: Env, now: number): Promise<{ alerts: string[
   // 1b) v0.2.12: giữ việc lâu không có tiến độ → thu hồi (heartbeat gia hạn lease nên bước 1 không bắt được).
   if (p.stale_progress_hours > 0) {
     const cutoff = now - p.stale_progress_hours * HOUR;
-    const { results: stale } = await env.DB.prepare(
+    // v0.2.18: lấy cả việc sắp tới mốc (trước 2 giờ) để nhắc chủ; inputs.wait_until (đặt qua task_progress) dời mốc tính.
+    const warnMs = 2 * HOUR;
+    const { results: near } = await env.DB.prepare(
       "SELECT * FROM tasks WHERE state = 'CLAIMED' AND COALESCE(last_progress_at, updated_at) < ?",
-    ).bind(cutoff).all<TaskRow>();
+    ).bind(cutoff + warnMs).all<TaskRow>();
+    const stale: TaskRow[] = [];
+    for (const row of near) {
+      const wait = Number(parseJSON<Record<string, unknown>>(row.inputs, {}).wait_until) || 0;
+      const base = Math.max(row.last_progress_at ?? row.updated_at, wait);
+      if (base < cutoff) { stale.push(row); continue; }
+      if (base < cutoff + warnMs) {
+        const warned = await env.DB.prepare("SELECT id FROM events WHERE task_id = ? AND type = 'STALE_WARNING' AND ts > ? LIMIT 1").bind(row.id, base).first();
+        if (!warned) await env.DB.batch([ev(env, now, 'kernel', 'STALE_WARNING', row.id, { owner: row.owner_id, reclaim_at: base + p.stale_progress_hours * HOUR })]);
+      }
+    }
     for (const row of stale) {
       const openDec = await env.DB.prepare("SELECT id FROM decisions WHERE task_id = ? AND status = 'open' LIMIT 1").bind(row.id).first<{ id: string }>();
       if (openDec) continue;
       const t = toTask(row);
-      const idleH = Math.round((now - (row.last_progress_at ?? row.updated_at)) / HOUR);
+      const idleH = Math.round((now - Math.max(row.last_progress_at ?? row.updated_at, Number(parseJSON<Record<string, unknown>>(row.inputs, {}).wait_until) || 0)) / HOUR);
       const reclaims = row.reclaims + 1;
       const escalate = reclaims > p.max_reclaims;
       const note = `Hub thu hồi: ${row.owner_id ?? '?'} giữ ${idleH} giờ không có task_progress. Ai nhận lại thì báo tiến độ ít nhất mỗi ${p.stale_progress_hours} giờ.`;

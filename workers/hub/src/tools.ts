@@ -11,7 +11,7 @@ import { assigneeOf, eligibility, inferAssignee, rankCandidates, score, taskFing
 import { foldVi } from './policy';
 import { notify, sendAssetCard, sendDecisionCard, tgSelfcheck } from './tg';
 import {
-  asStringArray, DAY, hamming64, HOUR, MIN, parseJSON, randomToken, sha256Hex, shortId, slugify, toMs, ToolError, vnDate, vnStamp,
+  asStringArray, DAY, hamming64, HOUR, MIN, parseJSON, randomToken, sha256Hex, shortId, slugify, toMs, ToolError, vnDate, vnIso, vnStamp,
 } from './util';
 import { chooseOption, lockDna } from './decisions';
 import { ceoDigest } from './digest';
@@ -165,9 +165,23 @@ async function mine(ctx: Ctx, seatRaw?: unknown) {
   // v0.2.13: thông báo CEO chưa xác nhận đứng đầu next_action.
   const announcements = await pendingAnnouncements(ctx.env, ctx.actor.id, seatOf(ctx.actor, seatRaw), ctx.now);
   const base = tg_inbox_open ? `Don đang gọi bạn trên Telegram (${tg_inbox_open} tin): tg_inbox rồi tg_reply. Sau đó: ${next_action}` : next_action;
+  // v0.2.18: việc sắp bị thu hồi (trong 2 giờ) và việc hub đã thu hồi của mình 24 giờ qua.
+  const staleH = ctx.policy.stale_progress_hours ?? 0;
+  const reclaim_soon = staleH > 0 ? results.map((t) => {
+    const at = Math.max(t.last_progress_at ?? t.updated_at, Number(parseJSON<Record<string, unknown>>(t.inputs, {}).wait_until) || 0) + staleH * HOUR;
+    return { id: t.id, reclaim_at: at };
+  }).filter((x) => x.reclaim_at - ctx.now < 2 * HOUR).map((x) => ({ id: x.id, reclaim_at: vnStamp(x.reclaim_at) })) : [];
+  const { results: rec } = await ctx.env.DB.prepare(
+    `SELECT e.task_id, e.type, e.ts, t.title, t.state FROM events e JOIN tasks t ON t.id = e.task_id
+     WHERE e.type IN ('STALE_RECLAIMED','LEASE_EXPIRED') AND e.ts > ? AND json_extract(e.payload, '$.owner') = ?
+       AND t.state IN ('NEW','ESCALATED','CLAIMED') AND COALESCE(t.owner_id, '') != ? ORDER BY e.ts DESC LIMIT 10`,
+  ).bind(ctx.now - 24 * HOUR, ctx.actor.id, ctx.actor.id).all<any>();
+  const reclaimed_from_you = rec.map((r) => ({ id: r.task_id, title: String(r.title).slice(0, 120), state: r.state, at: vnStamp(r.ts), reason: r.type === 'STALE_RECLAIMED' ? `không có task_progress quá ${staleH} giờ` : 'hết lease' }));
+  const recHint = (reclaim_soon.length ? `Sắp bị thu hồi: ${reclaim_soon.map((x) => `${x.id} lúc ${x.reclaim_at}`).join('; ')} — gửi task_progress (hoặc wait_until). ` : '')
+    + (reclaimed_from_you.length ? `Hub đã thu hồi việc của bạn: ${reclaimed_from_you.map((x) => `${x.id} (${x.reason}, ${x.at}, đang ${x.state})`).join('; ').slice(0, 400)} — còn làm thì task_claim lại. ` : '');
   const decisions_answered = await answeredDecisions(ctx.env, ctx.actor.id, ctx.now);
   const decHint = decisions_answered.length ? `Quyết định đã chốt: ${decisions_answered.map((d) => `${d.id} → ${d.verdict}`).join('; ').slice(0, 300)}. ` : '';
-  return { claimed, assigned_new, next_action: announceHint(announcements.length, announcements[0]?.id) + decHint + base, tg_inbox_open, ...(announcements.length ? { announcements } : {}), ...(decisions_answered.length ? { decisions_answered } : {}) };
+  return { claimed, assigned_new, next_action: announceHint(announcements.length, announcements[0]?.id) + recHint + decHint + base, tg_inbox_open, ...(announcements.length ? { announcements } : {}), ...(decisions_answered.length ? { decisions_answered } : {}), ...(reclaim_soon.length ? { reclaim_soon } : {}), ...(reclaimed_from_you.length ? { reclaimed_from_you } : {}) };
 }
 
 /** Agent đang dưới ngưỡng quota (tự báo trong 24 giờ qua) hoặc đang nghỉ vì hết quota. */
@@ -349,7 +363,7 @@ const taskCreate: Handler = async (ctx, a) => {
     const why = assignee ? `assignee ${assignee} chưa đủ điều kiện (năng lực/sức chứa/quota)` : `năng lực ${caps.join(', ') || '-'}`;
     await notify(ctx.env, `⚠️ Task mới ${id} chưa có agent nào đủ điều kiện nhận (${why}).`);
   }
-  return { task_id: id, assignee, created_via: via, top_candidates: candidates };
+  return { task_id: id, assignee, created_via: via, deliver_by: vnIso(t?.row.deliver_by ?? null), top_candidates: candidates };
 };
 
 const taskAssign: Handler = async (ctx, a) => {
@@ -416,6 +430,7 @@ const taskUpdate: Handler = async (ctx, a) => {
     ev(ctx.env, ctx.now, ctx.actor.id, 'TASK_UPDATED', t.id, { changed, note }),
   ]);
   return { task_id: t.id, changed, state: t.state,
+    ...(changed.includes('deliver_by') ? { deliver_by: vnIso(vals[sets.indexOf('deliver_by = ?')] as number) } : {}),
     next_action: t.state === 'BLOCKED' || t.state === 'ESCALATED' ? `Đã sửa. Đưa lại bảng: task_requeue {task_id:"${t.id}", note:"đã sửa …"}` : undefined };
 };
 
@@ -553,11 +568,18 @@ const taskProgress: Handler = async (ctx, a) => {
   const t = await mustGetTask(ctx, a.task_id);
   need(t.state === 'CLAIMED' && t.row.owner_id === ctx.actor.id, 'not_owner', 'Bạn không giữ task này');
   const lease = ctx.now + ctx.policy.lease_minutes * MIN;
+  // v0.2.18: wait_until = việc đang chờ khung giờ (vd chạy lúc 08:30) → hub không thu hồi trước mốc đó (tối đa 24 giờ).
+  let wait: number | null = null;
+  if (a.wait_until !== undefined && a.wait_until !== null && a.wait_until !== '') {
+    wait = toMs(a.wait_until);
+    need(wait && wait > ctx.now && wait <= ctx.now + 24 * HOUR, 'bad_input', 'wait_until phải là mốc trong 24 giờ tới (giờ VN, vd "2026-12-05 08:30").');
+  }
   await ctx.env.DB.batch([
     ctx.env.DB.prepare('UPDATE tasks SET lease_until = ?, last_progress_at = ?, updated_at = ? WHERE id = ? AND owner_id = ?').bind(lease, ctx.now, ctx.now, t.id, ctx.actor.id),
-    ev(ctx.env, ctx.now, ctx.actor.id, 'TASK_PROGRESS', t.id, { note: String(a.note ?? '').slice(0, 1000) }),
+    ...(wait ? [ctx.env.DB.prepare("UPDATE tasks SET inputs = json_set(COALESCE(inputs, '{}'), '$.wait_until', ?) WHERE id = ?").bind(wait, t.id)] : []),
+    ev(ctx.env, ctx.now, ctx.actor.id, 'TASK_PROGRESS', t.id, { note: String(a.note ?? '').slice(0, 1000), ...(wait ? { wait_until: wait } : {}) }),
   ]);
-  return { task_id: t.id, lease_until: vnStamp(lease) };
+  return { task_id: t.id, lease_until: vnStamp(lease), ...(wait ? { wait_until: vnIso(wait) } : {}) };
 };
 
 /**
@@ -1416,7 +1438,7 @@ export const TOOLS: ToolDef[] = [
   { name: 'announce_list', description: 'CEO: các thông báo 7 ngày qua, ai đã/chưa xác nhận (theo tab). Agent khác: thông báo mình còn chờ xác nhận.', handler: announceList,
     inputSchema: schema({ days: num, seat: str }) },
   { name: 'task_claim', description: 'Nhận task (nguyên tử: hai agent cùng claim thì chỉ một bên được). Cấp lease.', handler: taskClaim, inputSchema: schema({ task_id: str }, ['task_id']) },
-  { name: 'task_progress', description: 'Báo tiến độ, gia hạn lease.', handler: taskProgress, inputSchema: schema({ task_id: str, note: str }, ['task_id']) },
+  { name: 'task_progress', description: 'Báo tiến độ, gia hạn lease. Không báo tiến độ quá stale_progress_hours (6 giờ) thì hub thu hồi việc; heartbeat báo trước 2 giờ. Việc chờ khung giờ: gửi wait_until (giờ VN, ≤24 giờ tới) để hub không thu hồi trước mốc đó.', handler: taskProgress, inputSchema: schema({ task_id: str, note: str, wait_until: str }, ['task_id']) },
   { name: 'task_deliver', description: 'Nộp kết quả kèm bằng chứng [{kind, ref, note}]. ' + EVIDENCE_FORMAT, handler: taskDeliver,
     inputSchema: schema({ task_id: str, evidence: { type: 'array', items: schema({ kind: str, ref: str, note: str }, ['kind', 'ref']) }, note: str }, ['task_id', 'evidence']) },
   { name: 'task_block', description: 'Báo chặn có mã lý do. code ∈ missing_credential | missing_input | dependency | other. Thiếu quyền (kèm credential) → tự tạo thẻ xin quyền gửi Founder.', handler: taskBlock,
