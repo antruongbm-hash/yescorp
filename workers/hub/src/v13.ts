@@ -71,6 +71,32 @@ export async function announce(ctx: Ctx, a: any) {
     note: 'Mỗi agent thấy thông báo ở heartbeat/task_mine/task_list_eligible kế tiếp và phải announce_ack. Xem ai chưa xác nhận: announce_list.' };
 }
 
+/** v0.2.21 · Founder 05/12: lệnh "/all <nội dung>" trong room Telegram → thông báo hub cho MỌI agent còn chạy (kể cả CEO),
+ *  từng agent phải announce_ack; quá hạn chưa xác nhận → ANNOUNCE_UNACKED như thông báo thường. */
+export const ALL_CMD_RE = /(^|\s)\/all(@[A-Za-z0-9_]+)?(?=\s|$)/i;
+export function parseAllCommand(text: string): { body: string } | null {
+  if (!ALL_CMD_RE.test(text)) return null;
+  const body = text.replace(new RegExp(ALL_CMD_RE.source, 'gi'), ' ').replace(/@[A-Za-z0-9_]+bot\b/gi, ' ').replace(/\s+/g, ' ').trim();
+  return { body };
+}
+export async function founderBroadcast(env: Env, p: Policy, body: string, quoted: string | null, now: number) {
+  const { results: active } = await env.DB.prepare(
+    "SELECT id, last_heartbeat FROM agents WHERE status = 'active' AND trust_tier <> 'founder'",
+  ).all<{ id: string; last_heartbeat: number | null }>();
+  const targets = active.filter((r) => r.last_heartbeat && r.last_heartbeat > now - 7 * DAY).map((r) => r.id);
+  if (!targets.length) return null;
+  const full = (quoted ? `${body}\n\n— Trả lời tin: ${quoted}` : body).slice(0, 4000);
+  const title = `Founder /all: ${body.slice(0, 120)}${body.length > 120 ? '…' : ''}`;
+  const ackMin = Number(cfg(p, 'announce_ack_min')) || 120;
+  const id = `ANN-${vnDate(now).replace(/-/g, '')}-${shortId(4)}`;
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO announcements (id, title, body, doc_url, targets, ack_within_min, status, created_by, created_at) VALUES (?, ?, ?, NULL, ?, ?, \'open\', \'founder\', ?)')
+      .bind(id, title, full, JSON.stringify(targets), ackMin, now),
+    ev(env, now, 'founder', 'ANNOUNCED', null, { id, title, targets, ack_within_min: ackMin, via: 'tg_all' }),
+  ]);
+  return { id, targets, ack_by: vnStamp(now + ackMin * MIN) };
+}
+
 export async function announceAck(ctx: Ctx, a: any) {
   const id = clean(a.announcement_id ?? a.id, 40);
   need(id, 'bad_input', 'Thiếu announcement_id');
