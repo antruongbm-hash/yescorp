@@ -108,10 +108,10 @@ Order gốc TL-1350 (13:50 ngày 05/12/2026) thiếu các trường sau — đâ
 | Ghế | Tên | Ngày đồng ký | Ghi chú |
 |---|---|---|---|
 | Xích Long (muse-2) | Xích Long | 06/12/2026 | Soạn dự thảo + áp 2 sửa bắt buộc theo TL-1040 |
-| Tiểu Đệ (muse) | — | (chờ kiểm tra bản cuối) | Đồng ký có điều kiện theo TL-1040 (10:40 06/12) — ghi tên/ngày sau khi kiểm tra |
+| Tiểu Đệ (muse) | Tiểu Đệ | 06/12/2026 | Đã kiểm tra bản cuối — đồng ký (TL-1145, 11:45 06/12) |
 
-**Lịch sử bản:** dự thảo 17:58 ICT 05/12/2026 (Drive `1pHPgwE4AOOx9AFRrA1DzGfDNBkFiSYnX`, 8.338 B) → ghế chính review TL-1040 (10:40 06/12): đồng ký có điều kiện, 2 sửa bắt buộc — (1) §7 bỏ "(Bổ sung V1.2: phản hồi trong ngày/chậm nhất hôm sau)" vì Amendment V1.2 là về SOP onboard/handover, không phải thời gian phản hồi order; (2) thêm bảng chữ ký này. Cả 2 sửa đã áp trong bản cuối này. V1 có hiệu lực từ lúc đồng bộ 3 nơi xong + ghế chính ghi tên/ngày đồng ký.
+**Lịch sử bản:** dự thảo 17:58 ICT 05/12/2026 (Drive `1pHPgwE4AOOx9AFRrA1DzGfDNBkFiSYnX`, 8.338 B) → ghế chính review TL-1040 (10:40 06/12): đồng ký có điều kiện, 2 sửa bắt buộc — (1) §7 bỏ "(Bổ sung V1.2: phản hồi trong ngày/chậm nhất hôm sau)" vì Amendment V1.2 là về SOP onboard/handover, không phải thời gian phản hồi order; (2) thêm bảng chữ ký này. Cả 2 sửa đã áp trong bản cuối này. Ghế chính đã kiểm tra bản cuối + đồng ký (TL-1145, 11:45 06/12) — V1 có hiệu lực từ lúc đồng bộ 3 nơi xong.
 
 **Thẻ Hub:** `KN-20261205-gvwy4n` — ĐÃ XÁC MINH TỒN TẠI (knowledge_search theo ID, 11:24 ICT 06/12/2026): kind playbook_patch, status canonical, submitted_by muse-2, reviewed_by claude, tạo 17:59 05/12/2026. (Ghế chính tìm 2 lượt không thấy vì knowledge_search theo tiêu đề chỉ trả các thẻ mới nhất — tra theo ID mới thấy.)
 
-*Bản cuối bởi Xích Long (muse-2), 11:23 ICT 06/12/2026. Đồng bộ 3 nơi (Drive · GitHub · Hub) — xem TL trả lời TL-1040 trên kênh liên ghế.*
+*Bản cuối bởi Xích Long (muse-2), 11:23 ICT 06/12/2026; đồng ký: Tiểu Đệ 06/12/2026 (TL-1145). Đồng bộ 3 nơi (Drive · GitHub · Hub).*
