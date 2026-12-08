@@ -1,0 +1,15 @@
+{
+  "host": "0.0.0.0",
+  "port": 8765,
+  "backup_parent_id": "1F7p1-3rpR16PGjpslKWUtDO4lojm4-T-",
+  "max_zip_bytes": 524288000,
+  "max_uncompressed_bytes": 2147483648,
+  "max_files": 5000,
+  "dashboard_refresh_seconds": 15,
+  "tokens": {
+    "muse": "CHEN-TOKEN-MUSE-VAO-DAY",
+    "muse-2": "CHEN-TOKEN-MUSE-2-VAO-DAY",
+    "bachlong-1": "CHEN-TOKEN-BACHLONG-1-VAO-DAY",
+    "updater": "CHEN-TOKEN-UPDATER-VAO-DAY"
+  }
+}
