@@ -95,6 +95,10 @@ test('Vòng chính: tạo → claim nguyên tử → nộp → QC trượt → s
   assert.equal(state(task_id).owner_id, winner);
   assert.equal(state(task_id).revisions, 1);
 
+  // v0.2.21: QC trả về → phải có thẻ lỗi gắn task trước khi nộp lần 2.
+  assert.equal((await tool(winner, 'task_deliver', { task_id, evidence: [{ kind: 'asset', ref: 'AST-22222222' }] })).error.error, 'missing_error_card');
+  await ok(winner, 'knowledge_submit', { kind: 'lesson', title: 'BUG: mặt lệch master', body: 'Ảnh lệch mặt so với master v2.', task_id, ma_loi: 'lech-master',
+    loi: { trieu_chung: 'QC báo mặt lệch master v2', nguyen_nhan_goc: 'Không nạp pack DNA trước khi sinh', cach_sua: 'Gọi dna_get_pack rồi sinh lại', dau_hieu_som: 'pack_hash trống khi asset_register', bang_chung: 'AST-11111111' } });
   const d2 = await ok(winner, 'task_deliver', { task_id, evidence: [{ kind: 'asset', ref: 'AST-22222222' }] });
   await ok('muse', 'task_claim', { task_id: d2.qc_tasks[0] });
   await ok('muse', 'qc_verdict', { task_id: d2.qc_tasks[0], verdict: 'pass' });

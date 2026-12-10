@@ -97,12 +97,13 @@ async function buildViews(env: Env, agents: AgentRow[]): Promise<AgentView[]> {
   if (!agents.length) return [];
   const ids = agents.map((a) => a.id);
   const marks = ids.map(() => '?').join(',');
+  // v0.2.20: task coordinate (giấy tờ/điều phối, báo đã đọc) không chiếm sức chứa — sức chứa chỉ giữ cho việc sản xuất/QC.
   const [caps, creds, active, trials] = await Promise.all([
     env.DB.prepare(`SELECT agent_id, capability_id, declared, quality, on_time, tasks_done FROM agent_capabilities WHERE agent_id IN (${marks})`)
       .bind(...ids).all<{ agent_id: string; capability_id: string } & CapStat>(),
     env.DB.prepare(`SELECT agent_id, credential FROM agent_credentials WHERE agent_id IN (${marks})`)
       .bind(...ids).all<{ agent_id: string; credential: string }>(),
-    env.DB.prepare(`SELECT owner_id, COUNT(*) AS n FROM tasks WHERE state = 'CLAIMED' AND owner_id IN (${marks}) GROUP BY owner_id`)
+    env.DB.prepare(`SELECT owner_id, COUNT(*) AS n FROM tasks WHERE state = 'CLAIMED' AND type <> 'coordinate' AND owner_id IN (${marks}) GROUP BY owner_id`)
       .bind(...ids).all<{ owner_id: string; n: number }>(),
     env.DB.prepare(`SELECT substr(id, 7, length(id) - 6) AS rest, state FROM tasks WHERE id LIKE 'TRIAL-%' AND state NOT IN ('DONE','CANCELLED')`)
       .all<{ rest: string; state: string }>(),

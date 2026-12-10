@@ -116,6 +116,8 @@ test('Nộp muộn: lease vừa hết, chưa ai nhận lại → chủ cũ vẫn
   const t2 = await ok('claude', 'task_create', { type: 'coordinate', title: 'Việc nộp muộn 2' });
   await ok('muse', 'task_claim', { task_id: t2.task_id });
   await runSweep(env, Date.now() + 91 * 60_000);
+  // v0.2.17: router không còn tự giao việc mồ côi cho ghế CEO → bỏ người nhận tự động để claude nhận lại được.
+  db.prepare("UPDATE tasks SET inputs = json_remove(inputs, '$.assignee') WHERE id = ?").run(t2.task_id);
   await ok('claude', 'task_claim', { task_id: t2.task_id });
   const late = await tool('muse', 'task_deliver', { task_id: t2.task_id, evidence: [{ kind: 'url', ref: 'https://x/2' }] });
   assert.ok(late.error);

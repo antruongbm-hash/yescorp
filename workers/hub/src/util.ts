@@ -98,10 +98,24 @@ export function toMs(value: unknown): number | null {
   if (value === null || value === undefined || value === '') return null;
   if (typeof value === 'number' && Number.isFinite(value)) return value;
   if (typeof value === 'string') {
-    const t = Date.parse(value);
+    // v0.2.17: chuỗi giờ không ghi múi giờ = giờ Việt Nam (+07:00), không phải UTC.
+    // "2026-12-05 12:00" → 12:00 ICT; "2026-12-05" → 23:59 ICT (hết ngày); chuỗi có Z/±hh:mm giữ nguyên.
+    let v = value.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) v += 'T23:59:00+07:00';
+    else if (/^\d{4}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(v)) {
+      const [d, tm] = v.split(/[ T]/);
+      v = `${d}T${tm.length === 4 ? '0' + tm : tm}+07:00`;
+    }
+    const t = Date.parse(v);
     return Number.isFinite(t) ? t : null;
   }
   return null;
+}
+
+/** v0.2.17: đọc lại mốc giờ dạng ISO kèm múi giờ VN, vd 2026-12-05T12:00:00+07:00. */
+export function vnIso(ms: number | null | undefined): string | null {
+  if (ms === null || ms === undefined) return null;
+  return new Date(ms + 7 * 3600_000).toISOString().slice(0, 19) + '+07:00';
 }
 
 export class HttpError extends Error {
