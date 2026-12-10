@@ -22,6 +22,7 @@ Nguồn sự thật cho **code và hệ thống** của AI CORP: hub điều ph�
 
 - `main` là bản đang chạy thật. Không push thẳng lên `main`.
 - Mỗi việc một nhánh: `claude/<viec>`, `antigravity/<viec>`, `muse/<viec>`. Mở Pull Request, ghi mã task hub (vd `20261201-github-repo-hub-01`) trong mô tả.
+- QC chéo PR (Founder 05/12/2026 12:02): PR của Muse do CEO (Claude) review, PR của CEO do Muse review; PR của Antigravity do CEO review. Không tự merge PR của mình. Người review ghi nhận xét trên PR + 1 dòng lên hub (task id).
 - Hub: PR phải chạy test xanh; deploy chỉ sau khi Founder bấm duyệt trên Telegram (luật hiện hành).
 - `he-thong/`: sửa luật/quy trình qua PR để có lịch sử ai đổi gì, khi nào. Drive vẫn là nơi agent đọc hằng ngày cho tới khi có đồng bộ tự động.
 
